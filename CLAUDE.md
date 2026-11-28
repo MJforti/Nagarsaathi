@@ -22,4 +22,7 @@ City directory for Tinsukia, Assam. A static single-page site in `public/` (all 
 
 ## Backend
 
-- `server.js` (Express plus a `data.json` file) runs the news-channel login locally only. It is not deployed on Vercel, because it needs a database first. The channel login button stays hidden until `/api/news` answers.
+- The news-channel API lives in `lib/app.js` (Express). On Vercel it runs as the function `api/index.js`; `vercel.json` rewrites `/api/*` to it. Locally `npm start` runs `server.js`, which serves `public/` plus the same API.
+- Storage (`lib/store.js`) is a private Vercel Blob store (`nagarsaathi-news`, Mumbai) holding one JSON file, used whenever `BLOB_READ_WRITE_TOKEN` is set. Otherwise it falls back to `data.json`. Writes use ETag checks and retry on conflict.
+- Production needs the `ADMIN_PASSWORD` and `TOKEN_SECRET` environment variables (set as sensitive on the Vercel project). Without them, admin and login routes return 503. Locally the admin password defaults to `admin123`.
+- Everything else on the site (listings, job seekers, donors) is still stored in each visitor's browser.

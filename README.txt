@@ -31,6 +31,7 @@ STYLES
       npm run build:css
 
 VERCEL
- vercel.json deploys public/ as a static site. The News Channel login (server.js) is not
- deployed there: it needs a database before it can run on Vercel. Its button stays hidden
- until /api/news answers.
+ vercel.json deploys public/ as a static site plus one function, api/index.js, which runs
+ the News Channel API from lib/app.js. Channels and news are stored in a private Vercel Blob
+ store. The project needs ADMIN_PASSWORD and TOKEN_SECRET environment variables; change the
+ admin password in Vercel: Project > Settings > Environment Variables, then redeploy.
