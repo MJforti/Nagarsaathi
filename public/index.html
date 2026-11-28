@@ -12,7 +12,7 @@
 <meta name="description" content="NagarSaathi: find trusted doctors, hospitals, schools, electricians, jobs, blood donors, local news and city services in Tinsukia, Assam — all in one place.">
 <meta name="keywords" content="Tinsukia, NagarSaathi, Tinsukia directory, Tinsukia doctors, Tinsukia jobs, blood donors Tinsukia, local services Tinsukia, Assam">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#047857">
+<meta name="theme-color" content="#f7f4ee">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NagarSaathi">
 <meta property="og:title" content="NagarSaathi — Tinsukia City Services, Jobs, News & Directory">
@@ -20,313 +20,447 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"NagarSaathi","description":"City services, jobs, blood donors and local news directory for Tinsukia, Assam, India.","inLanguage":"en-IN","about":{"@type":"City","name":"Tinsukia","containedInPlace":{"@type":"State","name":"Assam"}}}</script>
 
-<!-- Google Fonts: Inter & Plus Jakarta Sans -->
+<!-- Google Fonts: Figtree + IBM Plex Mono -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-<!-- Font Awesome 6 Icons -->
+<link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-<!-- Tailwind CSS -->
-
-<script src="https://cdn.tailwindcss.com"></script>
-
-<script>
-
-  tailwind.config = {
-
-    darkMode: 'class',
-
-    theme: {
-
-      extend: {
-
-        fontFamily: {
-
-          sans: ['Inter', 'sans-serif'],
-
-          display: ['Plus Jakarta Sans', 'sans-serif'],
-
-        },
-
-        colors: {
-
-          darkbg: '#12171d',
-
-          darksurface: '#161c24',
-
-          darkcard: '#1e2630',
-
-          darkborder: '#2d3748',
-
-          brand: {
-
-            50: '#ecfdf5',
-
-            100: '#d1fae5',
-
-            400: '#34d399',
-
-            500: '#10b981',
-
-            600: '#059669',
-
-            700: '#047857',
-
-            900: '#064e3b',
-
-          },
-
-          accent: {
-
-            500: '#f59e0b',
-
-            600: '#d97706',
-
-          }
-
-        }
-
-      }
-
-    }
-
-  }
-
-</script>
+<link rel="stylesheet" href="/assets/tailwind.css" />
 
 <style>
-
-  html, body {
-
-    max-width: 100%;
-
-    overflow-x: hidden;
-
-  }
-
-  .no-scrollbar::-webkit-scrollbar { display: none; }
-
-  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-  .fade-in { animation: fadeIn 0.25s ease-out; }
-
-  @keyframes fadeIn {
-
-    from { opacity: 0; transform: translateY(6px); }
-
-    to { opacity: 1; transform: translateY(0); }
-
-  }
-
-  /* Light-mode surface overrides when user toggles Light Theme */
-
-  html:not(.dark) body { background-color: #f8fafc; color: #1e293b; }
-
-  html:not(.dark) .apna-topbar { background-color: #0f172a; color: #e2e8f0; border-color: #1e293b; }
-
-  html:not(.dark) .apna-header { background-color: rgba(255, 255, 255, 0.96); border-color: #e2e8f0; }
-
-  html:not(.dark) .apna-card { background-color: #ffffff; border-color: #e2e8f0; color: #0f172a; }
-
-  html:not(.dark) .apna-card:hover { border-color: #10b981; background-color: #f0fdf4; }
-
-  html:not(.dark) .apna-surface { background-color: #ffffff; border-color: #e2e8f0; }
-
-  html:not(.dark) .apna-subbox { background-color: #f8fafc; border-color: #e2e8f0; color: #334155; }
-
-  html:not(.dark) .apna-input { background-color: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
-
-  html:not(.dark) .apna-text-main { color: #0f172a; }
-
-  html:not(.dark) .apna-text-sub { color: #475569; }
-
-  html:not(.dark) .apna-text-muted { color: #64748b; }
-
-  html:not(.dark) .apna-nav-pill { color: #475569; }
-
-  html:not(.dark) .apna-nav-pill:hover { background-color: #f1f5f9; color: #0f172a; }
-
-  html:not(.dark) .apna-nav-pill-active { background-color: #d1fae5 !important; color: #047857 !important; }
-
-
-/* =========================================================
-   NagarSaathi responsive/mobile layout improvements
-   ========================================================= */
+:root {
+  --bg: #f7f4ee; --surface: #fdfbf7; --raised: #efe9df; --input: #ffffff;
+  --line: rgba(31,27,22,.10); --line-strong: rgba(31,27,22,.18);
+  --text: #1f1b16; --text-2: #5e554a; --muted: #776e62;
+  --accent: #2f6b3f; --accent-hover: #285b35; --accent-ink: #2a6239; --accent-soft: #e4ebdf; --on-accent: #ffffff;
+  --danger: #b42318; --danger-hover: #9b1e14; --danger-ink: #a3211a; --danger-soft: #f7e7e2;
+  --shadow-sm: 0 1px 2px rgba(31,27,22,.05); --shadow-lg: 0 8px 24px rgba(31,27,22,.08);
+  --ease: cubic-bezier(.22,1,.36,1);
+  color-scheme: light;
+}
+html.dark {
+  --bg: #161513; --surface: #1c1a18; --raised: #262421; --input: #12110f;
+  --line: rgba(239,233,222,.09); --line-strong: rgba(239,233,222,.16);
+  --text: #efe9de; --text-2: #aaa398; --muted: #8f897f;
+  --accent: #86c597; --accent-hover: #9ad1a8; --accent-ink: #94cda3; --accent-soft: #23301f; --on-accent: #0f1d12;
+  --danger: #d8483f; --danger-hover: #e25d55; --danger-ink: #f08b84; --danger-soft: #35201d;
+  --shadow-sm: none; --shadow-lg: 0 8px 24px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
 *, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
+html body { background: var(--bg); color: var(--text); font-family: 'Figtree', system-ui, sans-serif; font-size: 15px; line-height: 1.5; }
 img, video, iframe { max-width: 100%; }
-button, input, select, textarea { max-width: 100%; }
+button, input, select, textarea { max-width: 100%; font-family: inherit; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.fade-in { animation: nsFade .32s var(--ease); }
+@keyframes nsFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* ---- surfaces ---- */
+html .apna-surface { background-color: var(--surface); border-color: var(--line); color: var(--text); }
+html .apna-card { background-color: var(--surface); border-color: var(--line); color: var(--text); }
+html .apna-card:hover { border-color: var(--line-strong); }
+html .apna-subbox { background-color: var(--raised); border-color: var(--line); color: var(--text-2); }
+html .apna-input, html main input:not([type=checkbox]):not([type=radio]):not([type=range]), html main select, html main textarea,
+html .fixed input:not([type=checkbox]):not([type=radio]), html .fixed select, html .fixed textarea {
+  background-color: var(--input); border-color: var(--line-strong); color: var(--text);
+}
+html input::placeholder, html textarea::placeholder { color: var(--muted); }
+html .apna-text-main { color: var(--fg, var(--text)); }
+html .apna-text-sub { color: var(--fg, var(--text-2)); }
+html .apna-text-muted { color: var(--fg, var(--muted)); }
+
+/* ---- type ---- */
+html .font-display { font-family: 'Figtree', system-ui, sans-serif; }
+html .font-black, html .font-extrabold { font-weight: 600; }
+html .font-bold, html .font-semibold { font-weight: 500; }
+html .uppercase { text-transform: none; }
+html .tracking-wide, html .tracking-wider, html .tracking-widest { letter-spacing: 0; }
+html .tracking-tight { letter-spacing: 0; }
+html .italic { font-style: normal; }
+html [class~="text-[9px]"], html [class~="text-[10px]"], html [class~="text-[11px]"] { font-size: 12px; line-height: 16px; }
+html .font-mono, .ns-num { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+html h1, html h2, html h3 { text-wrap: balance; }
+
+/* ---- details ---- */
+html [class~="shadow-sm"], html [class~="shadow"], html [class~="shadow-md"] { box-shadow: var(--shadow-sm); }
+html [class~="shadow-lg"], html [class~="shadow-xl"], html [class~="shadow-2xl"] { box-shadow: var(--shadow-lg); }
+html button[class~="rounded-xl"], html a[class~="rounded-xl"], html input[class~="rounded-xl"], html select[class~="rounded-xl"], html textarea[class~="rounded-xl"] { border-radius: 10px; }
+html [class~="px-3.5"] { padding-left: 16px; padding-right: 16px; }
+html [class~="py-2.5"] { padding-top: 10px; padding-bottom: 10px; }
+html [class~="transition"], html [class~="transition-all"], html [class~="transition-colors"] {
+  transition-property: color, background-color, border-color, opacity, transform; transition-duration: 150ms; transition-timing-function: var(--ease);
+}
+html [class~="animate-pulse"], html [class~="animate-ping"], html [class~="animate-bounce"] { animation: none; }
+html [class*="hover:scale"]:hover, html .group:hover [class*="group-hover:scale"] { transform: none; }
+html button:active:not(:disabled) { transform: scale(.98); }
+.ns-i { font-size: 14px; width: 1.15em; text-align: center; color: var(--fg, var(--muted)); flex: none; }
+button .ns-i, a .ns-i { color: inherit; opacity: .85; }
+html .border-dashed { border-color: var(--line-strong); }
+html ::selection { background: var(--accent); color: var(--on-accent); }
+
+/* ---- palette mapping: every Tailwind hue collapses onto the tea/paper tokens ---- */
+html [class^="bg-emerald-"], html [class*=" bg-emerald-"],
+html [class^="bg-green-"], html [class*=" bg-green-"],
+html [class^="bg-teal-"], html [class*=" bg-teal-"],
+html [class^="bg-cyan-"], html [class*=" bg-cyan-"],
+html [class^="bg-sky-"], html [class*=" bg-sky-"],
+html [class^="bg-blue-"], html [class*=" bg-blue-"],
+html [class^="bg-indigo-"], html [class*=" bg-indigo-"],
+html [class^="bg-violet-"], html [class*=" bg-violet-"],
+html [class^="bg-purple-"], html [class*=" bg-purple-"],
+html [class^="bg-amber-"], html [class*=" bg-amber-"],
+html [class^="bg-orange-"], html [class*=" bg-orange-"],
+html [class^="bg-yellow-"], html [class*=" bg-yellow-"],
+html [class^="bg-lime-"], html [class*=" bg-lime-"],
+html [class^="bg-fuchsia-"], html [class*=" bg-fuchsia-"],
+html [class^="bg-pink-"], html [class*=" bg-pink-"],
+html [class^="bg-slate-"], html [class*=" bg-slate-"],
+html [class^="bg-gray-"], html [class*=" bg-gray-"],
+html [class^="bg-zinc-"], html [class*=" bg-zinc-"],
+html [class^="bg-neutral-"], html [class*=" bg-neutral-"],
+html [class^="bg-stone-"], html [class*=" bg-stone-"] { background-color: var(--raised); }
+html [class^="bg-rose-"], html [class*=" bg-rose-"],
+html [class^="bg-red-"], html [class*=" bg-red-"] { background-color: var(--danger-soft); }
+html [class^="bg-emerald-"], html [class*=" bg-emerald-"],
+html [class^="bg-green-"], html [class*=" bg-green-"],
+html [class^="bg-teal-"], html [class*=" bg-teal-"] { background-color: var(--accent-soft); }
+html [class~="bg-white/10"], html [class~="bg-white/20"], html [class~="bg-black/20"], html [class*="bg-[#"] { background-color: var(--raised); }
+html [class*="bg-gradient-"] { background-image: none !important; background-color: var(--surface); }
+html [class~="bg-emerald-400"],
+html [class~="bg-emerald-500"],
+html [class~="bg-emerald-600"],
+html [class~="bg-emerald-700"],
+html [class~="bg-green-400"],
+html [class~="bg-green-500"],
+html [class~="bg-green-600"],
+html [class~="bg-green-700"],
+html [class~="bg-teal-400"],
+html [class~="bg-teal-500"],
+html [class~="bg-teal-600"],
+html [class~="bg-teal-700"],
+html [class~="bg-cyan-400"],
+html [class~="bg-cyan-500"],
+html [class~="bg-cyan-600"],
+html [class~="bg-cyan-700"],
+html [class~="bg-sky-400"],
+html [class~="bg-sky-500"],
+html [class~="bg-sky-600"],
+html [class~="bg-sky-700"],
+html [class~="bg-blue-400"],
+html [class~="bg-blue-500"],
+html [class~="bg-blue-600"],
+html [class~="bg-blue-700"],
+html [class~="bg-indigo-400"],
+html [class~="bg-indigo-500"],
+html [class~="bg-indigo-600"],
+html [class~="bg-indigo-700"],
+html [class~="bg-violet-400"],
+html [class~="bg-violet-500"],
+html [class~="bg-violet-600"],
+html [class~="bg-violet-700"],
+html [class~="bg-purple-400"],
+html [class~="bg-purple-500"],
+html [class~="bg-purple-600"],
+html [class~="bg-purple-700"],
+html [class~="bg-amber-400"],
+html [class~="bg-amber-500"],
+html [class~="bg-amber-600"],
+html [class~="bg-amber-700"],
+html [class~="bg-orange-400"],
+html [class~="bg-orange-500"],
+html [class~="bg-orange-600"],
+html [class~="bg-orange-700"],
+html [class~="bg-yellow-400"],
+html [class~="bg-yellow-500"],
+html [class~="bg-yellow-600"],
+html [class~="bg-yellow-700"],
+html [class~="bg-lime-400"],
+html [class~="bg-lime-500"],
+html [class~="bg-lime-600"],
+html [class~="bg-lime-700"],
+html [class~="bg-fuchsia-400"],
+html [class~="bg-fuchsia-500"],
+html [class~="bg-fuchsia-600"],
+html [class~="bg-fuchsia-700"],
+html [class~="bg-pink-400"],
+html [class~="bg-pink-500"],
+html [class~="bg-pink-600"],
+html [class~="bg-pink-700"] { background-color: var(--accent); --fg: var(--on-accent); color: var(--on-accent); }
+html [class~="bg-rose-500"],
+html [class~="bg-rose-600"],
+html [class~="bg-rose-700"],
+html [class~="bg-red-500"],
+html [class~="bg-red-600"],
+html [class~="bg-red-700"] { background-color: var(--danger); --fg: #fff; color: #fff; }
+html [class~="hover:bg-emerald-300"],
+html [class~="hover:bg-emerald-400"],
+html [class~="hover:bg-emerald-500"],
+html [class~="hover:bg-emerald-600"],
+html [class~="hover:bg-green-300"],
+html [class~="hover:bg-green-400"],
+html [class~="hover:bg-green-500"],
+html [class~="hover:bg-green-600"],
+html [class~="hover:bg-teal-300"],
+html [class~="hover:bg-teal-400"],
+html [class~="hover:bg-teal-500"],
+html [class~="hover:bg-teal-600"],
+html [class~="hover:bg-cyan-300"],
+html [class~="hover:bg-cyan-400"],
+html [class~="hover:bg-cyan-500"],
+html [class~="hover:bg-cyan-600"],
+html [class~="hover:bg-sky-300"],
+html [class~="hover:bg-sky-400"],
+html [class~="hover:bg-sky-500"],
+html [class~="hover:bg-sky-600"],
+html [class~="hover:bg-blue-300"],
+html [class~="hover:bg-blue-400"],
+html [class~="hover:bg-blue-500"],
+html [class~="hover:bg-blue-600"],
+html [class~="hover:bg-indigo-300"],
+html [class~="hover:bg-indigo-400"],
+html [class~="hover:bg-indigo-500"],
+html [class~="hover:bg-indigo-600"],
+html [class~="hover:bg-violet-300"],
+html [class~="hover:bg-violet-400"],
+html [class~="hover:bg-violet-500"],
+html [class~="hover:bg-violet-600"],
+html [class~="hover:bg-purple-300"],
+html [class~="hover:bg-purple-400"],
+html [class~="hover:bg-purple-500"],
+html [class~="hover:bg-purple-600"],
+html [class~="hover:bg-amber-300"],
+html [class~="hover:bg-amber-400"],
+html [class~="hover:bg-amber-500"],
+html [class~="hover:bg-amber-600"],
+html [class~="hover:bg-orange-300"],
+html [class~="hover:bg-orange-400"],
+html [class~="hover:bg-orange-500"],
+html [class~="hover:bg-orange-600"],
+html [class~="hover:bg-yellow-300"],
+html [class~="hover:bg-yellow-400"],
+html [class~="hover:bg-yellow-500"],
+html [class~="hover:bg-yellow-600"],
+html [class~="hover:bg-lime-300"],
+html [class~="hover:bg-lime-400"],
+html [class~="hover:bg-lime-500"],
+html [class~="hover:bg-lime-600"],
+html [class~="hover:bg-fuchsia-300"],
+html [class~="hover:bg-fuchsia-400"],
+html [class~="hover:bg-fuchsia-500"],
+html [class~="hover:bg-fuchsia-600"],
+html [class~="hover:bg-pink-300"],
+html [class~="hover:bg-pink-400"],
+html [class~="hover:bg-pink-500"],
+html [class~="hover:bg-pink-600"] { }
+html [class~="bg-accent-500"], html [class~="bg-brand-600"], html [class~="bg-brand-500"] { --fg: var(--on-accent); color: var(--on-accent); }
+html [class~="bg-emerald-400"]:hover,html [class~="bg-emerald-500"]:hover,html [class~="bg-emerald-600"]:hover,html [class~="bg-emerald-700"]:hover,html [class~="bg-green-400"]:hover,html [class~="bg-green-500"]:hover,html [class~="bg-green-600"]:hover,html [class~="bg-green-700"]:hover,html [class~="bg-teal-400"]:hover,html [class~="bg-teal-500"]:hover,html [class~="bg-teal-600"]:hover,html [class~="bg-teal-700"]:hover,html [class~="bg-cyan-400"]:hover,html [class~="bg-cyan-500"]:hover,html [class~="bg-cyan-600"]:hover,html [class~="bg-cyan-700"]:hover,html [class~="bg-sky-400"]:hover,html [class~="bg-sky-500"]:hover,html [class~="bg-sky-600"]:hover,html [class~="bg-sky-700"]:hover,html [class~="bg-blue-400"]:hover,html [class~="bg-blue-500"]:hover,html [class~="bg-blue-600"]:hover,html [class~="bg-blue-700"]:hover,html [class~="bg-indigo-400"]:hover,html [class~="bg-indigo-500"]:hover,html [class~="bg-indigo-600"]:hover,html [class~="bg-indigo-700"]:hover,html [class~="bg-violet-400"]:hover,html [class~="bg-violet-500"]:hover,html [class~="bg-violet-600"]:hover,html [class~="bg-violet-700"]:hover,html [class~="bg-purple-400"]:hover,html [class~="bg-purple-500"]:hover,html [class~="bg-purple-600"]:hover,html [class~="bg-purple-700"]:hover,html [class~="bg-amber-400"]:hover,html [class~="bg-amber-500"]:hover,html [class~="bg-amber-600"]:hover,html [class~="bg-amber-700"]:hover,html [class~="bg-orange-400"]:hover,html [class~="bg-orange-500"]:hover,html [class~="bg-orange-600"]:hover,html [class~="bg-orange-700"]:hover,html [class~="bg-yellow-400"]:hover,html [class~="bg-yellow-500"]:hover,html [class~="bg-yellow-600"]:hover,html [class~="bg-yellow-700"]:hover,html [class~="bg-lime-400"]:hover,html [class~="bg-lime-500"]:hover,html [class~="bg-lime-600"]:hover,html [class~="bg-lime-700"]:hover,html [class~="bg-fuchsia-400"]:hover,html [class~="bg-fuchsia-500"]:hover,html [class~="bg-fuchsia-600"]:hover,html [class~="bg-fuchsia-700"]:hover,html [class~="bg-pink-400"]:hover,html [class~="bg-pink-500"]:hover,html [class~="bg-pink-600"]:hover,html [class~="bg-pink-700"]:hover { background-color: var(--accent-hover); }
+html [class~="bg-rose-500"]:hover,html [class~="bg-rose-600"]:hover,html [class~="bg-rose-700"]:hover,html [class~="bg-red-500"]:hover,html [class~="bg-red-600"]:hover,html [class~="bg-red-700"]:hover { background-color: var(--danger-hover); }
+
+html [class^="border-emerald-"], html [class*=" border-emerald-"],
+html [class^="border-green-"], html [class*=" border-green-"],
+html [class^="border-teal-"], html [class*=" border-teal-"],
+html [class^="border-cyan-"], html [class*=" border-cyan-"],
+html [class^="border-sky-"], html [class*=" border-sky-"],
+html [class^="border-blue-"], html [class*=" border-blue-"],
+html [class^="border-indigo-"], html [class*=" border-indigo-"],
+html [class^="border-violet-"], html [class*=" border-violet-"],
+html [class^="border-purple-"], html [class*=" border-purple-"],
+html [class^="border-amber-"], html [class*=" border-amber-"],
+html [class^="border-orange-"], html [class*=" border-orange-"],
+html [class^="border-yellow-"], html [class*=" border-yellow-"],
+html [class^="border-lime-"], html [class*=" border-lime-"],
+html [class^="border-fuchsia-"], html [class*=" border-fuchsia-"],
+html [class^="border-pink-"], html [class*=" border-pink-"],
+html [class^="border-rose-"], html [class*=" border-rose-"],
+html [class^="border-red-"], html [class*=" border-red-"],
+html [class^="border-slate-"], html [class*=" border-slate-"],
+html [class^="border-gray-"], html [class*=" border-gray-"],
+html [class^="border-white-"], html [class*=" border-white-"] { border-color: var(--line); }
+html [class*="hover:border-"]:hover { border-color: var(--line-strong); }
+
+html [class~="text-white"], html [class~="text-slate-950"], html [class~="text-slate-900"] { color: var(--fg, var(--text)); }
+html [class~="text-slate-100"], html [class~="text-slate-200"] { color: var(--fg, var(--text)); }
+html [class~="text-slate-300"], html [class~="text-slate-400"] { color: var(--fg, var(--text-2)); }
+html [class~="text-slate-500"], html [class~="text-slate-600"] { color: var(--fg, var(--muted)); }
+html [class^="text-amber-"], html [class*=" text-amber-"],
+html [class^="text-orange-"], html [class*=" text-orange-"],
+html [class^="text-yellow-"], html [class*=" text-yellow-"],
+html [class^="text-sky-"], html [class*=" text-sky-"],
+html [class^="text-blue-"], html [class*=" text-blue-"],
+html [class^="text-cyan-"], html [class*=" text-cyan-"],
+html [class^="text-indigo-"], html [class*=" text-indigo-"],
+html [class^="text-violet-"], html [class*=" text-violet-"],
+html [class^="text-purple-"], html [class*=" text-purple-"],
+html [class^="text-fuchsia-"], html [class*=" text-fuchsia-"],
+html [class^="text-pink-"], html [class*=" text-pink-"],
+html [class^="text-lime-"], html [class*=" text-lime-"] { color: var(--fg, var(--text)); }
+html [class^="text-emerald-"], html [class*=" text-emerald-"],
+html [class^="text-green-"], html [class*=" text-green-"],
+html [class^="text-teal-"], html [class*=" text-teal-"] { color: var(--fg, var(--accent-ink)); }
+html [class^="text-rose-"], html [class*=" text-rose-"],
+html [class^="text-red-"], html [class*=" text-red-"] { color: var(--fg, var(--danger-ink)); }
+html button[class*="hover:text-"]:hover, html a[class*="hover:text-"]:hover { color: var(--fg, var(--text)); }
+html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
+
+
+/* ---- layout primitives ---- */
+.ns-wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 640px) { .ns-wrap { padding: 0 24px; } }
+@media (min-width: 1024px) { .ns-wrap { padding: 0 32px; } }
+.ns-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 10px; font-weight: 500; font-size: 15px; border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease); }
+.ns-btn-primary { background: var(--accent); color: var(--on-accent); }
+.ns-btn-primary:hover { background: var(--accent-hover); }
+.ns-btn-secondary { background: var(--surface); color: var(--text); border-color: var(--line-strong); }
+.ns-btn-secondary:hover { background: var(--raised); }
+.ns-textlink { background: none; border: 0; padding: 0; color: var(--accent-ink); font-weight: 500; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.ns-textlink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ns-iconbtn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-2); cursor: pointer; transition: background-color 150ms var(--ease); }
+.ns-iconbtn:hover { background: var(--raised); color: var(--text); }
+.ns-label { font-size: 13px; color: var(--text-2); display: inline-flex; align-items: center; gap: 8px; }
+.ns-meta { font-size: 13px; color: var(--muted); }
+.ns-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.ns-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.ns-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.ns-h2 { font-size: 22px; line-height: 28px; font-weight: 500; color: var(--text); }
+
+/* ---- top bar + header ---- */
+.ns-topbar { background: var(--surface); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--text-2); }
+.ns-topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 36px; }
+.ns-city { display: inline-flex; align-items: center; gap: 6px; }
+.ns-city select { background: transparent; border: 0; color: var(--text); font-size: 13px; font-weight: 500; padding: 4px 2px; cursor: pointer; }
+.ns-city select option { color: #1f1b16; }
+.ns-topbar-actions { display: flex; align-items: center; gap: 16px; white-space: nowrap; }
+.ns-topbar-actions .ns-textlink { font-size: 13px; color: var(--text-2); }
+.ns-topbar-actions .ns-textlink:hover { color: var(--text); }
+.ns-topbar-sos strong { color: var(--text); font-weight: 500; }
+.ns-header { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid var(--line); }
+.ns-header-row { display: flex; align-items: center; gap: 24px; height: 60px; }
+.ns-brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; cursor: pointer; padding: 0; text-align: left; flex: none; }
+.ns-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
+.ns-wordmark { display: block; font-size: 17px; line-height: 20px; font-weight: 600; color: var(--text); }
+.ns-edition { display: block; font-size: 12px; line-height: 16px; color: var(--muted); }
+.ns-nav { display: flex; align-items: center; gap: 2px; overflow-x: auto; flex: 1; justify-content: flex-end; }
+.ns-nav .nav-btn { height: 36px; padding: 0 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--text-2); background: transparent; border: 0; white-space: nowrap; flex: none; cursor: pointer; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+.ns-nav .nav-btn:hover { background: var(--raised); color: var(--text); }
+.ns-nav .nav-btn.is-active { background: var(--accent-soft); color: var(--accent-ink); }
+.ns-nav .ns-soon { margin-left: 6px; font-size: 12px; color: var(--muted); font-weight: 400; }
+@media (max-width: 1023px) {
+  .ns-header-row { height: auto; flex-wrap: wrap; gap: 4px 16px; padding: 10px 0 6px; }
+  .ns-nav { flex: 0 0 100%; justify-content: flex-start; padding: 0 0 2px; }
+}
+@media (max-width: 640px) { .ns-topbar-sos, .ns-topbar-actions .ns-advertise { display: none; } }
+
+/* ---- hero ---- */
+.ns-hero { padding: 48px 0 32px; }
+.ns-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.ns-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--text-2); margin-bottom: 16px; }
+.ns-h1 { font-size: 52px; line-height: 1.06; letter-spacing: -0.025em; font-weight: 500; color: var(--text); max-width: 15ch; }
+.ns-sub { margin-top: 16px; font-size: 18px; line-height: 28px; color: var(--text-2); max-width: 34rem; }
+.ns-search { margin-top: 32px; display: flex; align-items: center; gap: 8px; background: var(--input); border: 1px solid var(--line-strong); border-radius: 12px; padding: 4px 4px 4px 16px; max-width: 34rem; box-shadow: var(--shadow-sm); }
+.ns-search:focus-within { border-color: var(--accent); }
+.ns-search input { flex: 1; min-width: 0; border: 0 !important; background: transparent !important; height: 44px; font-size: 16px; color: var(--text); outline: none; padding: 0; }
+.ns-search .ns-search-clear { background: none; border: 0; color: var(--muted); width: 32px; height: 32px; cursor: pointer; }
+.ns-hero-actions { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.ns-sos { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
+.ns-sos::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--danger); }
+.ns-sos-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.ns-sos-head h2 { font-size: 18px; font-weight: 500; color: var(--text); }
+.ns-sos-list { display: flex; flex-direction: column; }
+.ns-sos-row { display: grid; grid-template-columns: 1fr auto 40px; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.ns-sos-row:first-child { border-top: 0; }
+.ns-sos-label { font-size: 15px; color: var(--text-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ns-sos-num { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 40px; line-height: 1; font-weight: 500; color: var(--danger-ink); letter-spacing: -0.02em; }
+.ns-sos-call { width: 40px; height: 40px; border-radius: 10px; background: var(--danger-soft); color: var(--danger-ink); display: inline-flex; align-items: center; justify-content: center; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+.ns-sos-row:hover .ns-sos-call { background: var(--danger); color: #fff; }
+.ns-sos-foot { margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+@media (max-width: 1023px) {
+  .ns-hero { padding: 32px 0 24px; }
+  .ns-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .ns-h1 { font-size: 38px; max-width: 18ch; }
+  .ns-sub { font-size: 17px; line-height: 26px; }
+  .ns-sos-num { font-size: 32px; }
+}
+
+/* ---- strip: news + weather ---- */
+.ns-strip { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; padding-bottom: 40px; }
+.ns-news-title { font-size: 18px; line-height: 26px; font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ns-card-actions { display: flex; align-items: center; gap: 12px; }
+.ns-weather-body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ns-wx { background: var(--raised); border-radius: 10px; padding: 10px; }
+.ns-wx-day { font-size: 12px; color: var(--muted); }
+.ns-wx-temp { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 18px; color: var(--text); margin-top: 4px; }
+.ns-wx-temp small { font-size: 13px; color: var(--muted); }
+.ns-wx-desc { font-size: 12px; color: var(--text-2); display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.ns-wx-desc i { color: var(--muted); }
+@media (max-width: 1023px) { .ns-strip { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- category tiles ---- */
+#categories-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.ns-cat { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 12px 8px 8px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--text); font-size: 14px; line-height: 18px; text-align: left; cursor: pointer; transition: background-color 150ms var(--ease), border-color 150ms var(--ease); }
+.ns-cat:hover { border-color: var(--line-strong); background: var(--raised); }
+.ns-cat-ic { width: 40px; height: 40px; flex: none; border-radius: 8px; background: var(--raised); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+.ns-cat:hover .ns-cat-ic { background: var(--accent-soft); }
+.ns-cat-name { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 1279px) { #categories-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 767px) { #categories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---- ticker ---- */
+.ns-ticker { display: flex; align-items: stretch; border-radius: 12px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); color: var(--text); }
+.ns-ticker-label { flex: none; padding: 8px 12px; background: var(--raised); font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--text-2); }
+.ns-ticker-track { flex: 1; overflow: hidden; position: relative; }
+.ns-ticker-inner { display: inline-block; white-space: nowrap; padding: 9px 0 9px 100%; animation: nsTick var(--dur, 40s) linear infinite; font-size: 14px; }
+.ns-ticker-track:hover .ns-ticker-inner, .ns-ticker-track:active .ns-ticker-inner { animation-play-state: paused; }
+.ns-ticker-inner a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.ns-ticker-inner .sep { margin: 0 20px; color: var(--muted); }
+@keyframes nsTick { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .ns-ticker-inner { animation: none; padding-left: 0; } .ns-ticker-track { overflow-x: auto; } }
+
+/* ---- footer ---- */
+.ns-footer { background: var(--surface); border-top: 1px solid var(--line); margin-top: 48px; color: var(--text-2); font-size: 14px; }
+.ns-footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding: 48px 0 32px; }
+.ns-footer h4 { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 12px; }
+.ns-footer ul { display: flex; flex-direction: column; gap: 8px; }
+.ns-footer li button { background: none; border: 0; padding: 0; color: var(--text-2); cursor: pointer; text-align: left; font-size: 14px; }
+.ns-footer li button:hover { color: var(--text); }
+.ns-footer-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.ns-footer-account { display: flex; align-items: center; gap: 8px; }
+.ns-chip-btn { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-2); font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.ns-chip-btn:hover { background: var(--raised); color: var(--text); }
+@media (max-width: 1023px) { .ns-footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .ns-footer-grid { grid-template-columns: 1fr; gap: 24px; } }
+
+/* ---- mobile behaviour kept from the original build ---- */
 @media (max-width: 767px) {
-  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
   body { min-width: 320px; }
-
-  /* Header: place brand/actions on first row and navigation below */
-  .apna-header > div > div {
-    height: auto !important;
-    min-height: 58px;
-    padding-top: 8px;
-    padding-bottom: 8px;
-    flex-wrap: wrap;
-    row-gap: 8px;
-  }
-  .apna-header > div > div > nav {
-    order: 3;
-    flex: 0 0 100%;
-    width: 100%;
-    max-width: 100%;
-    justify-content: flex-start !important;
-    padding: 2px 0 4px;
-    margin: 0;
-  }
-  .apna-header > div > div > nav button { min-height: 36px; }
-  .apna-header > div > div > div:last-child {
-    margin-left: auto;
-    max-width: 58%;
-  }
-  .apna-header > div > div > div:last-child button {
-    font-size: 11px;
-    padding: 7px 8px;
-  }
-
-  /* Avoid narrow side gutters and cramped cards */
-  main .max-w-7xl { max-width: 100%; }
-  main .apna-surface { min-width: 0; }
-  main section > .max-w-7xl,
-  main section > div.max-w-7xl { padding-left: 12px; padding-right: 12px; }
-  .apna-card, .apna-surface { overflow-wrap: anywhere; }
-
-  /* Mobile forms and controls */
-  input, select, textarea { min-width: 0; width: 100%; font-size: 16px !important; }
+  main section > .max-w-7xl, main section > div.max-w-7xl { padding-left: 16px; padding-right: 16px; }
+  .apna-card, .apna-surface { overflow-wrap: anywhere; min-width: 0; }
+  input, select, textarea { min-width: 0; font-size: 16px !important; }
+  main input:not([type=checkbox]):not([type=radio]), main select, main textarea { width: 100%; }
+  .ns-search input { width: auto; }
   button { touch-action: manipulation; }
-  label { overflow-wrap: anywhere; }
-  #service-modal .grid.grid-cols-2,
-  #jobseeker-modal .grid.grid-cols-2,
-  #service-modal .grid.grid-cols-3,
-  #jobseeker-modal .grid.grid-cols-3 { grid-template-columns: minmax(0, 1fr) !important; }
+  #service-modal .grid.grid-cols-2, #jobseeker-modal .grid.grid-cols-2, #service-modal .grid.grid-cols-3, #jobseeker-modal .grid.grid-cols-3 { grid-template-columns: minmax(0, 1fr) !important; }
   #service-modal .grid.grid-cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-
-  /* Dialogs should fit the screen and scroll internally */
-  .fixed.inset-0.z-50,
-  .fixed.inset-0.z-\[60\] {
-    align-items: flex-start !important;
-    justify-content: center !important;
-    padding: 8px !important;
-    overflow-y: auto !important;
-  }
-  #service-modal > div,
-  #jobseeker-modal > div,
-  #profile-modal > div,
-  #advertise-modal > div,
-  #email-login-modal > div {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    max-height: calc(100dvh - 16px) !important;
-    border-radius: 14px;
-  }
-  #service-modal .max-h-\[82vh\],
-  #jobseeker-modal .max-h-\[82vh\],
-  #profile-modal .max-h-\[80vh\] {
-    max-height: calc(100dvh - 150px) !important;
-    overflow-y: auto !important;
-  }
-
-  /* Search/filter bars and action groups wrap instead of clipping */
-  .flex.items-center.gap-2.overflow-x-auto,
-  .flex.items-center.gap-1\.5.overflow-x-auto { max-width: 100%; }
-  .flex.flex-wrap { min-width: 0; }
-  .grid { min-width: 0; }
-  .grid > * { min-width: 0; }
-  .overflow-x-auto { max-width: 100%; }
+  .fixed.inset-0.z-50, .fixed.inset-0.z-\[60\] { align-items: flex-start !important; justify-content: center !important; padding: 8px !important; overflow-y: auto !important; }
+  #service-modal > div, #jobseeker-modal > div, #profile-modal > div, #advertise-modal > div, #email-login-modal > div { width: 100% !important; max-width: 100% !important; margin: 0 !important; max-height: calc(100dvh - 16px) !important; border-radius: 16px; }
+  #service-modal .max-h-\[82vh\], #jobseeker-modal .max-h-\[82vh\], #profile-modal .max-h-\[80vh\] { max-height: calc(100dvh - 150px) !important; overflow-y: auto !important; }
+  .grid, .grid > *, .flex.flex-wrap { min-width: 0; }
+  .overflow-x-auto { max-width: 100%; -webkit-overflow-scrolling: touch; }
   table { white-space: nowrap; }
-
-  /* Better readable spacing on smaller screens */
-  h1 { font-size: clamp(1.35rem, 6vw, 1.9rem); line-height: 1.2; }
-  h2 { line-height: 1.25; }
-  .p-6 { padding: 1rem; }
-  .px-6 { padding-left: 1rem; padding-right: 1rem; }
-  .text-4xl { font-size: 1.9rem; }
-  .text-3xl { font-size: 1.6rem; }
-  .toast-container { left: 8px; right: 8px; width: auto; }
-}
-
-@media (max-width: 420px) {
-  .apna-header > div > div > div:last-child { max-width: 62%; }
-  #user-auth-btn span { font-size: 10px; }
-  #categories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .grid.grid-cols-2:not(#categories-grid) { column-gap: 8px; }
-  .rounded-2xl { border-radius: 14px; }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  .apna-header > div > div { flex-wrap: wrap; height: auto !important; padding-top: 8px; padding-bottom: 8px; }
-  .apna-header > div > div > nav { order: 3; flex: 0 0 100%; width: 100%; justify-content: center; }
-}
-
-
-
-/* =========================================================
-   Final responsive polish: light-first homepage + compact weather
-   ========================================================= */
-html:not(.dark) { color-scheme: light; }
-html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important; }
-
-/* Weather banner: approximately half the previous vertical footprint */
-#google-weather-link {
-  min-height: 38px !important;
-  padding: 5px 9px !important;
-  gap: 7px !important;
-  border-radius: 10px !important;
-}
-#google-weather-link > div { gap: 7px !important; }
-#google-weather-link > div > span:first-child { font-size: 16px !important; line-height: 1 !important; }
-#google-weather-link > div > div { line-height: 1.15 !important; }
-#google-weather-link > div > div p:last-child { font-size: 9px !important; }
-#google-weather-link > span:last-child { padding: 4px 7px !important; font-size: 9px !important; }
-
-/* Consistent, touch-friendly category tiles */
-#categories-grid { align-items: stretch; }
-#categories-grid > button { min-width: 0; min-height: 112px; padding: 16px 9px !important; }
-#categories-grid > button > span:last-child { overflow-wrap: anywhere; }
-
-@media (max-width: 767px) {
-  body { min-width: 320px; }
-  .apna-topbar > div { align-items: center; gap: 8px; }
-  .apna-topbar > div > div:last-child { gap: 7px; }
-  .apna-header { position: sticky; top: 0; }
-  .apna-header > div { padding-left: 10px !important; padding-right: 10px !important; }
-  .apna-header > div > div { align-items: center; }
-  .apna-header nav { overflow-x: auto; scrollbar-width: none; }
-  .apna-header nav::-webkit-scrollbar { display: none; }
-  main { width: 100%; min-width: 0; }
-  main section, main > div { min-width: 0; }
-  #categories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
-  #categories-grid > button { min-height: 100px; padding: 13px 7px !important; gap: 9px !important; }
-  #categories-grid > button > span:first-child { font-size: 30px !important; }
-  #categories-grid > button > span:last-child { font-size: 12px !important; }
-  #google-weather-link { min-height: 34px !important; padding: 4px 7px !important; }
-  .grid.grid-cols-1.lg\:grid-cols-3 { grid-template-columns: minmax(0, 1fr) !important; }
-  .apna-card, .apna-surface { min-width: 0; }
+  main h1 { font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.2; }
+  main .ns-h1 { font-size: 36px; line-height: 1.08; }
   .flex.items-center.justify-between { flex-wrap: wrap; }
-  .overflow-x-auto { -webkit-overflow-scrolling: touch; }
-  input, select, textarea { max-width: 100%; }
+  #toast-container { left: 8px; right: 8px; width: auto; }
 }
-@media (max-width: 380px) {
-  #categories-grid { gap: 7px !important; }
-  #categories-grid > button { min-height: 92px; }
-  .apna-topbar { padding-left: 8px !important; padding-right: 8px !important; }
-  .apna-topbar > div > div:last-child button { padding-left: 6px; padding-right: 6px; }
-}
-@media (min-width: 768px) and (max-width: 1023px) {
-  #categories-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-}
-
 </style>
 
 </head>
@@ -341,159 +475,46 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
 
 
-<!-- Top Utility Bar (City Switcher + Emergency Numbers + Theme Toggle + Advertise) -->
-
-<div class="apna-topbar bg-[#0d1117] text-slate-300 text-xs py-2 px-4 border-b border-slate-800/80">
-
-  <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 overflow-x-auto no-scrollbar whitespace-nowrap">
-
-    <div class="flex items-center gap-2 shrink-0">
-
-      <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider">📍 Active City</span>
-
-      <select id="city-location-switcher" onchange="switchActiveCity(this.value)" aria-label="City Switcher" class="bg-darkcard text-slate-200 font-semibold px-2.5 py-0.5 rounded border border-darkborder text-[11px] focus:outline-none">
-
-        <option value="Tinsukia" selected>Tinsukia, Assam (Default)</option>
-
-        <option value="Dibrugarh">Dibrugarh, Assam (Coming Soon)</option>
-
-        <option value="Sivasagar">Sivasagar, Assam (Coming Soon)</option>
-
-        <option value="Jorhat">Jorhat, Assam (Coming Soon)</option>
-
-        <option value="Guwahati">Guwahati, Assam (Coming Soon)</option>
-
+<!-- Top bar: city, emergency numbers, theme, advertise -->
+<div class="ns-topbar">
+  <div class="ns-wrap ns-topbar-row">
+    <label class="ns-city"><i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i><span class="sr-only">City</span>
+      <select id="city-location-switcher" onchange="switchActiveCity(this.value)" aria-label="City">
+        <option value="Tinsukia" selected>Tinsukia, Assam</option>
+        <option value="Dibrugarh">Dibrugarh (coming soon)</option>
+        <option value="Sivasagar">Sivasagar (coming soon)</option>
+        <option value="Jorhat">Jorhat (coming soon)</option>
+        <option value="Guwahati">Guwahati (coming soon)</option>
       </select>
-
+    </label>
+    <div class="ns-topbar-actions">
+      <span class="ns-topbar-sos">Emergency <strong id="top-bar-emergency" class="ns-num">112 Police · 101 Fire · 108 Ambulance</strong></span>
+      <button onclick="toggleColorTheme()" id="theme-toggle-btn" class="ns-textlink">Dark theme</button>
+      <button onclick="openAdvertiseModal()" class="ns-textlink ns-advertise">Advertise</button>
     </div>
-
-
-
-    <div class="flex items-center gap-3.5 shrink-0">
-
-      <span class="text-[11px] text-slate-400 hidden sm:inline">🚨 <strong id="top-bar-emergency" class="text-slate-200">101 (Fire) • 112 (Police) • 108 (Ambulance)</strong></span>
-
-      <button onclick="toggleColorTheme()" id="theme-toggle-btn" class="bg-darkcard hover:bg-slate-700 text-slate-200 border border-darkborder px-2.5 py-0.5 rounded text-[11px] font-semibold transition">
-
-        🌙 Dark
-
-      </button>
-
-      <button onclick="openAdvertiseModal()" class="text-amber-400 hover:text-amber-300 font-bold underline underline-offset-2 text-[11px]">
-
-        📢 Advertise With Us
-
-      </button>
-
-    </div>
-
   </div>
-
 </div>
 
-
-
-<!-- Sticky Header -->
-
-<header class="apna-header sticky top-0 z-40 bg-darksurface/95 backdrop-blur-md border-b border-darkborder shadow-md">
-
-  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-
-    <div class="flex items-center justify-between h-14 sm:h-16 gap-2.5">
-
-      <!-- Brand Logo -->
-
-      <div class="flex items-center gap-2 cursor-pointer shrink-0" onclick="switchTab('home')">
-
-        <span id="header-brand-emoji" class="text-xl sm:text-2xl leading-none">🏙️</span>
-
-        <div class="leading-tight">
-
-          <span id="header-brand-title" class="font-display font-extrabold text-base sm:text-xl tracking-tight text-emerald-400 whitespace-nowrap block">NagarSaathi</span>
-
-          <span id="header-city-subtitle" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Tinsukia Edition</span>
-
-        </div>
-
-      </div>
-
-
-
-      <!-- Horizontally Scrollable Pill Tabs -->
-
-      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 flex-grow sm:justify-center">
-
-        <button onclick="switchTab('home')" id="nav-home" class="nav-btn apna-nav-pill-active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-emerald-950/90 text-emerald-400 border border-emerald-700/40 whitespace-nowrap shrink-0">
-
-          Home
-
-        </button>
-
-        <button onclick="switchTab('news')" id="nav-news" class="nav-btn apna-nav-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:bg-darkcard hover:text-white transition-all whitespace-nowrap shrink-0">
-
-          📰 News
-
-        </button>
-
-        <button onclick="switchTab('directory')" id="nav-directory" class="nav-btn apna-nav-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:bg-darkcard hover:text-white transition-all whitespace-nowrap shrink-0">
-
-          🔍 Find Services
-
-        </button>
-
-        <button onclick="switchTab('community')" id="nav-community" class="nav-btn apna-nav-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-amber-400 hover:bg-darkcard hover:text-amber-300 transition-all whitespace-nowrap shrink-0">
-
-          🗣️ Community Forum <span class="ml-1 text-[9px] font-extrabold bg-amber-500 text-slate-950 px-1.5 py-0.5 rounded-full align-middle">SOON</span>
-
-        </button>
-
-        
-
-        <button onclick="switchTab('centres')" id="nav-centres" class="nav-btn apna-nav-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:bg-darkcard hover:text-white transition-all whitespace-nowrap shrink-0">
-
-          🏢 Service Centres
-
-        </button>
-
-        <button onclick="switchTab('cityguide')" id="nav-cityguide" class="nav-btn apna-nav-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:bg-darkcard hover:text-white transition-all whitespace-nowrap shrink-0">
-
-          🗺️ City Guide
-
-        </button>
-
-        <button onclick="switchTab('contributor')" id="nav-contributor" class="nav-btn apna-nav-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-cyan-400 hover:bg-darkcard hover:text-cyan-300 transition-all whitespace-nowrap shrink-0">
-
-          🤝 Become a Contributor
-
-        </button>
-
-      </nav>
-
-
-
-      <!-- Compact Right Action Controls -->
-
-      <div class="flex items-center gap-1.5 shrink-0">
-
-        
-
-        
-
-      </div>
-
-    </div>
-
+<header class="apna-header ns-header">
+  <div class="ns-wrap ns-header-row">
+    <button type="button" class="ns-brand" onclick="switchTab('home')" aria-label="NagarSaathi home">
+      <span id="header-brand-emoji" class="ns-mark" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span>
+      <span>
+        <span id="header-brand-title" class="ns-wordmark">NagarSaathi</span>
+        <span id="header-city-subtitle" class="ns-edition">Tinsukia edition</span>
+      </span>
+    </button>
+    <nav class="ns-nav no-scrollbar" aria-label="Main">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn is-active">Home</button>
+      <button onclick="switchTab('news')" id="nav-news" class="nav-btn">News</button>
+      <button onclick="switchTab('directory')" id="nav-directory" class="nav-btn">Find services</button>
+      <button onclick="switchTab('centres')" id="nav-centres" class="nav-btn">Service centres</button>
+      <button onclick="switchTab('cityguide')" id="nav-cityguide" class="nav-btn">City guide</button>
+      <button onclick="switchTab('community')" id="nav-community" class="nav-btn">Community<span class="ns-soon">soon</span></button>
+      <button onclick="switchTab('contributor')" id="nav-contributor" class="nav-btn">Contribute</button>
+    </nav>
   </div>
-
 </header>
-
-
-
-<!-- Dashed Divider Line Under Header -->
-
-<div class="border-b border-dashed border-slate-700/80"></div>
-
-
 
 <!-- MAIN CONTENT AREA -->
 
@@ -504,181 +525,77 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
   <!-- ==================== VIEW 1: HOME ==================== -->
 
   <section id="view-home" class="fade-in">
-    <div id="home-ticker-wrap" class="hidden max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-3">
-      <div class="ns-ticker"><span class="ns-ticker-label">📢 HIGHLIGHTS</span><div class="ns-ticker-track"><div id="ns-ticker-inner" class="ns-ticker-inner"></div></div></div>
+    <div id="home-ticker-wrap" class="hidden ns-wrap" style="padding-top:16px">
+      <div class="ns-ticker"><span class="ns-ticker-label"><i class="fa-solid fa-bullhorn ns-i" aria-hidden="true"></i>Highlights</span><div class="ns-ticker-track"><div id="ns-ticker-inner" class="ns-ticker-inner"></div></div></div>
     </div>
 
-
-
-    <!-- TOP IMPORTANT EMERGENCY NUMBERS STRIP (POLICE, FIRE BRIGADE, AMBULANCE) -->
-
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4">
-
-      <div class="apna-surface bg-gradient-to-r from-rose-950/90 via-darksurface to-slate-900 border border-rose-500/40 rounded-2xl p-3 sm:p-3.5 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-2.5">
-
-        <div class="flex items-center gap-2 shrink-0">
-
-          <span class="text-lg">🚨</span>
-
-          <span class="text-xs sm:text-sm font-extrabold text-white uppercase tracking-wide">Emergency Numbers (<span class="active-city-label">Tinsukia</span>):</span>
-
-        </div>
-
-        <div id="top-home-emergency-pills" class="flex flex-wrap items-center gap-2 w-full md:w-auto">
-
-          <a href="tel:112" class="bg-sky-600/25 hover:bg-sky-600/40 border border-sky-400/50 text-sky-200 text-xs font-extrabold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
-
-            <span>🚓 Police: 112</span>
-
-          </a>
-
-          <a href="tel:101" class="bg-rose-600/25 hover:bg-rose-600/40 border border-rose-400/50 text-rose-200 text-xs font-extrabold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
-
-            <span>🚒 Fire Brigade: 101</span>
-
-          </a>
-
-          <a href="tel:108" class="bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
-
-            <span>🚑 Ambulance: 108</span>
-
-          </a>
-
-        </div>
-
-      </div>
-
-    </div>
-
-
-
-    <!-- HOME PAGE DEDICATED APPLY JOB & LIST SERVICE ACTION BAR -->
-
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-3">
-
-      <div class="apna-surface bg-darksurface border border-darkborder rounded-2xl p-3.5 sm:p-4 shadow-md flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-
-        <div class="flex items-center gap-2.5">
-
-          <span class="text-xl">⚡</span>
-
-          <div>
-
-            <p class="apna-text-main text-xs sm:text-sm font-extrabold text-white">Quick Home Actions for <span class="active-city-label">Tinsukia</span> Citizens & Businesses</p>
-
-            <p class="apna-text-muted text-[11px] text-slate-400">List a service, look for a job, or hire staff directly from Home</p>
-
+    <div class="ns-hero">
+      <div class="ns-wrap ns-hero-grid">
+        <div>
+          <p class="ns-eyebrow"><i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i><span><span class="active-city-label">Tinsukia</span>, Assam</span></p>
+          <h1 class="ns-h1">Trusted local services in <span class="active-city-label">Tinsukia</span></h1>
+          <p class="ns-sub">Doctors, schools, electricians, drivers, jobs, blood donors and city news, gathered in one directory for the people who live here</p>
+          <form class="ns-search" role="search" onsubmit="event.preventDefault(); triggerHeroSearchAction();">
+            <i class="fa-solid fa-magnifying-glass ns-i" aria-hidden="true"></i>
+            <input id="hero-search-input" type="search" autocomplete="off" placeholder="Doctor, electrician, school" aria-label="Search services" oninput="handleHeroSearch(this.value)" />
+            <button type="button" id="clear-hero-search" class="hidden ns-search-clear" onclick="clearHeroSearch()" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
+            <select id="hero-locality-select" class="hidden" aria-hidden="true" tabindex="-1"><option value="ALL" selected>All areas</option></select>
+            <button type="submit" class="ns-btn ns-btn-primary">Search</button>
+          </form>
+          <div class="ns-hero-actions">
+            <button onclick="openServiceModal()" class="ns-btn ns-btn-secondary"><i class="fa-solid fa-plus ns-i" aria-hidden="true"></i>List your service</button>
+            <button onclick="openJobSeekerModal()" class="ns-textlink">Looking for work</button>
+            <button onclick="switchTab('jobs')" class="ns-textlink">Hiring staff</button>
           </div>
-
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-
-          <button onclick="openJobSeekerModal()" class="flex-1 sm:flex-initial bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm">
-
-            <span>📝 Are you searching job?</span>
-
-          </button>
-          <button onclick="switchTab('jobs')" class="flex-1 sm:flex-initial bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl transition flex items-center justify-center gap-1.5">
-            <span>👥 I need to hire staff</span>
-          </button>
-
-          <button onclick="openServiceModal()" class="flex-1 sm:flex-initial bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm">
-
-            <span>➕ List Service</span>
-
-          </button>
-
-        </div>
-
-      </div>
-
-    </div>
-
-
-
-    <!-- NEWS BANNER + CHECK WEATHER (GOOGLE LINKED) BANNER -->
-
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-3 pb-1 grid grid-cols-1 lg:grid-cols-3 gap-3">
-
-      <!-- News Banner -->
-
-      <div class="lg:col-span-2 apna-surface bg-gradient-to-r from-rose-950/90 via-darksurface to-slate-900 border border-rose-500/40 rounded-2xl p-3.5 sm:p-4 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-
-        <div class="flex items-start sm:items-center gap-3 min-w-0">
-
-          <span class="bg-rose-600 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg shrink-0">
-
-            📰 <span class="active-city-label">Tinsukia</span> News
-
-          </span>
-
-          <div class="min-w-0">
-
-            <p id="home-news-banner-headline" class="apna-text-main text-xs sm:text-sm font-extrabold text-white truncate">
-
-              No news headlines published yet — Admin can add local news links anytime.
-
-            </p>
-
-            <p id="home-news-banner-meta" class="apna-text-muted text-[11px] text-slate-300 truncate">
-
-              NagarSaathi City Bulletin & Local Updates
-
-            </p>
-
+        <aside class="ns-sos" aria-labelledby="ns-sos-title">
+          <div class="ns-sos-head">
+            <h2 id="ns-sos-title">Emergency in <span class="active-city-label">Tinsukia</span></h2>
+            <span class="ns-meta">Tap to call</span>
           </div>
-
-        </div>
-
-        <div class="flex items-center gap-2 shrink-0 self-end sm:self-auto">
-
-          <button onclick="cycleNewsBanner()" title="Next Headline" class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
-
-            Next ↻
-
-          </button>
-
-          <button onclick="switchTab('news')" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-lg transition whitespace-nowrap">
-
-            Read News →
-
-          </button>
-
-        </div>
-
+          <div id="top-home-emergency-pills" class="ns-sos-list">
+            <a href="tel:112" class="ns-sos-row"><span class="ns-sos-label">Police</span><span class="ns-sos-num">112</span><span class="ns-sos-call"><i class="fa-solid fa-phone"></i></span></a>
+            <a href="tel:101" class="ns-sos-row"><span class="ns-sos-label">Fire brigade</span><span class="ns-sos-num">101</span><span class="ns-sos-call"><i class="fa-solid fa-phone"></i></span></a>
+            <a href="tel:108" class="ns-sos-row"><span class="ns-sos-label">Ambulance</span><span class="ns-sos-num">108</span><span class="ns-sos-call"><i class="fa-solid fa-phone"></i></span></a>
+          </div>
+          <div class="ns-sos-foot">
+            <button type="button" onclick="openWelfareModal('need_blood')" class="ns-textlink" style="color:var(--danger-ink)">Need blood urgently</button>
+            <button type="button" onclick="document.getElementById('home-emergency-grid').scrollIntoView({behavior:'smooth', block:'center'})" class="ns-textlink">All helplines</button>
+          </div>
+        </aside>
       </div>
-
-
-
-      <!-- Check Weather Banner Linked to Google -->
-
-      <div id="home-weather" class="apna-surface bg-gradient-to-r from-sky-950 via-darksurface to-cyan-950 border border-sky-500/40 rounded-xl p-2.5 sm:p-3 shadow-sm">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">🌦️ Live Weather • <span class="active-city-label">Tinsukia</span></span>
-          <a id="weather-more-link" href="https://www.google.com/search?q=weather+Tinsukia" target="_blank" rel="noopener noreferrer" class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-[10px] font-extrabold px-2 py-1 rounded-md shrink-0 transition">Details ↗</a>
-        </div>
-        <div id="weather-body" class="grid grid-cols-3 gap-2 text-center"><p class="col-span-3 text-[11px] text-slate-400 py-3">Loading live weather…</p></div>
-        <p id="weather-updated" class="text-[9px] text-slate-500 mt-1.5 text-right"></p>
-      </div>
-
     </div>
 
+    <div class="ns-wrap ns-strip">
+      <div class="ns-card">
+        <div class="ns-card-head">
+          <span class="ns-label"><i class="fa-solid fa-newspaper ns-i" aria-hidden="true"></i><span><span class="active-city-label">Tinsukia</span> news</span></span>
+          <div class="ns-card-actions">
+            <button onclick="cycleNewsBanner()" title="Next headline" aria-label="Next headline" class="ns-iconbtn"><i class="fa-solid fa-arrow-right"></i></button>
+            <button onclick="switchTab('news')" class="ns-textlink">All news</button>
+          </div>
+        </div>
+        <p id="home-news-banner-headline" class="ns-news-title">No news published yet</p>
+        <p id="home-news-banner-meta" class="ns-meta" style="margin-top:4px">NagarSaathi city bulletin</p>
+      </div>
+      <div id="home-weather" class="ns-card">
+        <div class="ns-card-head">
+          <span class="ns-label"><span>Weather in <span class="active-city-label">Tinsukia</span></span></span>
+          <a id="weather-more-link" href="https://www.google.com/search?q=weather+Tinsukia" target="_blank" rel="noopener noreferrer" class="ns-textlink">Forecast <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px"></i></a>
+        </div>
+        <div id="weather-body" class="ns-weather-body"><p class="ns-meta" style="grid-column:1/-1">Loading weather</p></div>
+        <p id="weather-updated" class="ns-meta" style="margin-top:8px"></p>
+      </div>
+    </div>
 
-
-    <!-- Front-Page Categories Grid (27 Categories) -->
-
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 pb-6">
-
-      <div id="categories-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
-
+    <!-- Front-Page Categories Grid -->
+    <div class="ns-wrap" style="padding-bottom:40px">
+      <div class="ns-section-head"><h2 class="ns-h2">Browse by category</h2><button onclick="switchTab('directory')" class="ns-textlink">Full directory</button></div>
+      <div id="categories-grid">
         <!-- Populated dynamically -->
-
       </div>
-
     </div>
-
-
 
     <!-- SOCIAL WELFARE BANNERS: DONATE BLOOD, NEED BLOOD & HELP THE NEEDY -->
 
@@ -693,21 +610,17 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
             <div class="flex items-center justify-between mb-2">
 
-              <span class="text-3xl">🩸</span>
+              </div>
 
-              <span class="bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Save a Life</span>
+            <h3 class="apna-text-main text-base sm:text-lg font-extrabold text-white">Donate blood</h3>
 
-            </div>
-
-            <h3 class="apna-text-main text-base sm:text-lg font-extrabold text-white">Do you want to donate Blood?</h3>
-
-            <p class="apna-text-sub text-xs text-slate-300 mt-1">Register your Blood Group & phone number to help emergency patients in <span class="active-city-label">Tinsukia</span>.</p>
+            <p class="apna-text-sub text-xs text-slate-300 mt-1">Add your blood group and phone number so patients in <span class="active-city-label">Tinsukia</span> can reach you</p>
 
           </div>
 
-          <button type="button" class="mt-4 w-full bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs transition">
+          <button type="button" class="ns-btn ns-btn-secondary mt-4 w-full">
 
-            🩸 Click Here to Fill Donor Form →
+            Register as a donor
 
           </button>
 
@@ -723,21 +636,17 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
             <div class="flex items-center justify-between mb-2">
 
-              <span class="text-3xl">🆘</span>
+              </div>
 
-              <span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Urgent Request</span>
+            <h3 class="apna-text-main text-base sm:text-lg font-extrabold text-white">Request blood</h3>
 
-            </div>
-
-            <h3 class="apna-text-main text-base sm:text-lg font-extrabold text-white">Do you want Blood?</h3>
-
-            <p class="apna-text-sub text-xs text-slate-300 mt-1">Submit patient name, hospital, required blood group & units for urgent local donor alert.</p>
+            <p class="apna-text-sub text-xs text-slate-300 mt-1">Share the patient name, hospital, blood group and units needed so local donors are alerted</p>
 
           </div>
 
-          <button type="button" class="mt-4 w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 px-4 rounded-xl text-xs transition">
+          <button type="button" class="ns-btn mt-4 w-full bg-rose-600 hover:bg-rose-500 text-white">
 
-            🆘 Click Here to Request Blood →
+            Request blood
 
           </button>
 
@@ -749,25 +658,21 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
         <div onclick="openWelfareModal('need_help')" class="cursor-pointer apna-surface bg-gradient-to-br from-emerald-950 via-darksurface to-teal-950 border border-emerald-500/50 hover:border-emerald-400 rounded-2xl p-5 shadow-md transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-3xl">🆘</span>
-              <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Social Workers</span>
-            </div>
+              </div>
             <h3 class="apna-text-main text-base sm:text-lg font-extrabold text-white">I need help</h3>
-            <p class="apna-text-sub text-xs text-slate-300 mt-1">Fill the form so that social workers can find you and reach out to help.</p>
+            <p class="apna-text-sub text-xs text-slate-300 mt-1">Fill in the form so social workers can find you and reach out</p>
           </div>
-          <button type="button" class="mt-4 w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs transition">Fill the Help Form →</button>
+          <button type="button" class="ns-btn ns-btn-secondary mt-4 w-full">Ask for help</button>
         </div>
         <!-- Banner 4: Orphanages -->
         <div onclick="filterByCategory('Orphanages')" class="cursor-pointer apna-surface bg-gradient-to-br from-indigo-950 via-darksurface to-violet-950 border border-indigo-500/50 hover:border-indigo-400 rounded-2xl p-5 shadow-md transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-3xl">🏠</span>
-              <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Care Homes</span>
-            </div>
+              </div>
             <h3 class="apna-text-main text-base sm:text-lg font-extrabold text-white">Orphanages in your city</h3>
-            <p class="apna-text-sub text-xs text-slate-300 mt-1">See the list of orphanages and how you can support the children.</p>
+            <p class="apna-text-sub text-xs text-slate-300 mt-1">See the orphanages in the city and how you can support the children</p>
           </div>
-          <button type="button" class="mt-4 w-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs transition">🏠 View Orphanage List →</button>
+          <button type="button" class="ns-btn ns-btn-secondary mt-4 w-full">See orphanages</button>
         </div>
       </div>
     </div>
@@ -776,10 +681,10 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
       <div class="apna-surface bg-darksurface border border-rose-500/30 rounded-2xl p-4 sm:p-5 shadow-md">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div>
-            <h2 class="apna-text-main text-base sm:text-lg font-extrabold text-white">🩸 Blood Donors in <span class="active-city-label">Tinsukia</span></h2>
-            <p class="apna-text-sub text-xs text-slate-400">Donors who filled the form and agreed to be listed. Tap a blood group to filter.</p>
+            <h2 class="apna-text-main text-base sm:text-lg font-extrabold text-white">Blood donors in <span class="active-city-label">Tinsukia</span></h2>
+            <p class="apna-text-sub text-xs text-slate-400">People who registered and agreed to be listed. Filter by blood group</p>
           </div>
-          <button onclick="openWelfareModal('donate_blood')" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold px-4 py-2 rounded-xl transition">Become a Donor</button>
+          <button onclick="openWelfareModal('donate_blood')" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold px-4 py-2 rounded-xl transition">Become a donor</button>
         </div>
         <div id="home-blood-filters" class="flex flex-wrap gap-1.5 mb-3"></div>
         <div id="home-blood-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
@@ -788,30 +693,30 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
     <!-- HOME: HELP REQUESTS FOR SOCIAL WORKERS -->
     <div id="home-help-section" class="hidden max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pb-6">
       <div class="apna-surface bg-darksurface border border-emerald-500/30 rounded-2xl p-4 sm:p-5 shadow-md">
-        <h2 class="apna-text-main text-base sm:text-lg font-extrabold text-white">🤝 People Who Need Help <span class="text-xs font-bold text-emerald-400">(for Social Workers)</span></h2>
-        <p class="apna-text-sub text-xs text-slate-400 mb-3">Verified requests from citizens. Social workers can contact them directly.</p>
+        <h2 class="apna-text-main text-base sm:text-lg font-extrabold text-white">People who need help</h2>
+        <p class="apna-text-sub text-xs text-slate-400 mb-3">Verified requests from citizens. Social workers can contact them directly</p>
         <div id="home-help-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
     </div>
         <!-- HOME: TESTIMONIALS (videos) -->
     <div id="home-testimonials-section" class="hidden max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pb-6">
       <div class="apna-surface bg-darksurface border border-purple-500/30 rounded-2xl p-4 sm:p-5 shadow-md">
-        <h2 class="apna-text-main text-base sm:text-lg font-extrabold text-white">🎬 Testimonials</h2>
-        <p class="apna-text-sub text-xs text-slate-400">Real people sharing their experience with NagarSaathi.</p>
+        <h2 class="apna-text-main text-base sm:text-lg font-extrabold text-white">Testimonials</h2>
+        <p class="apna-text-sub text-xs text-slate-400">People from Tinsukia on using NagarSaathi</p>
         <div id="home-testimonials-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3"></div>
       </div>
     </div>
     <!-- HOME: SITE REVIEWS + SUGGESTION BOX -->
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pb-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
       <div id="home-site-reviews" class="apna-surface bg-darksurface border border-amber-500/30 rounded-2xl p-4 sm:p-5 shadow-md">
-        <h2 class="apna-text-main text-base sm:text-lg font-extrabold text-white">⭐ Rate NagarSaathi</h2>
+        <h2 class="apna-text-main text-base sm:text-lg font-extrabold text-white">Rate NagarSaathi</h2>
         <div id="sr-summary" class="text-xs text-slate-400 mt-0.5"></div>
         <div id="sr-form" class="mt-3"></div>
         <div id="sr-list" class="mt-4 space-y-2 max-h-80 overflow-y-auto"></div>
       </div>
       <div id="home-suggestion-box" class="apna-surface bg-darksurface border border-sky-500/30 rounded-2xl p-4 sm:p-5 shadow-md">
-        <h2 class="apna-text-main text-base sm:text-lg font-extrabold text-white">💡 Suggestion Box</h2>
-        <p class="apna-text-sub text-xs text-slate-400">Tell us how to make NagarSaathi better. Name and contact are optional.</p>
+        <h2 class="apna-text-main text-base sm:text-lg font-extrabold text-white">Suggestions</h2>
+        <p class="apna-text-sub text-xs text-slate-400">Tell us what to fix or add. Name and contact are optional</p>
         <form onsubmit="submitSuggestion(event)" class="space-y-2.5 mt-3">
           <select id="sg-type" class="apna-input w-full px-3 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white">
             <option>Suggestion</option><option>New feature idea</option><option>Complaint</option><option>Report a wrong listing</option><option>Other</option>
@@ -822,7 +727,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
             <input id="sg-contact" maxlength="80" placeholder="Phone / email (optional)" class="apna-input px-3 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white" />
           </div>
           <input id="sg-website" tabindex="-1" autocomplete="off" class="hidden" />
-          <button type="submit" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-extrabold py-2.5 rounded-xl text-sm transition">Send Suggestion</button>
+          <button type="submit" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-extrabold py-2.5 rounded-xl text-sm transition">Send suggestion</button>
         </form>
       </div>
     </div>
@@ -834,21 +739,17 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <div class="flex items-start gap-3">
 
-          <span class="text-3xl leading-none shrink-0">🤝</span>
-
           <div>
-
-            <span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">+10 Points Per Approved Service</span>
 
             <h2 class="apna-text-main text-base sm:text-lg font-extrabold text-white mt-1.5">
 
-              Become a Contributor — Help Us Adding Information!
+              Become a contributor
 
             </h2>
 
             <p class="apna-text-sub text-xs text-slate-300 mt-0.5">
 
-              Register to get your <strong class="text-cyan-300">Unique Contributor Name</strong> and earn <strong class="text-amber-300">10 Points</strong> every time Admin approves your submitted form.
+              Register for a contributor name and earn 10 points each time an admin approves a listing you submit
 
             </p>
 
@@ -860,7 +761,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
           <button onclick="switchTab('contributor')" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-xs transition shadow">
 
-            🤝 Register & Earn Points →
+            Register as a contributor
 
           </button>
 
@@ -874,21 +775,17 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <div class="flex items-start gap-3">
 
-          <span class="text-3xl leading-none shrink-0">🗣️</span>
-
           <div>
-
-            <span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">Coming Soon</span>
 
             <h2 class="apna-text-main text-base sm:text-lg font-extrabold text-white mt-1.5">
 
-              <span class="active-city-label">Tinsukia</span> Community Problem Forum
+              <span class="active-city-label">Tinsukia</span> community forum
 
             </h2>
 
             <p class="apna-text-sub text-xs text-slate-300 mt-0.5">
 
-              Soon you can post road, drainage, electricity, traffic, or civic problems in <span class="active-city-label">Tinsukia</span> and discuss solutions.
+              Post road, drainage, electricity, traffic and civic problems in <span class="active-city-label">Tinsukia</span> and discuss fixes with neighbours
 
             </p>
 
@@ -898,7 +795,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <div>
 
-          <span class="inline-block bg-slate-700 text-slate-300 font-extrabold px-4 py-2 rounded-xl text-xs">🚧 Coming Soon</span>
+          <span class="text-sm text-slate-500">Coming soon</span>
 
         </div>
 
@@ -918,7 +815,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
           <div class="flex items-center gap-2">
 
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            
 
             <h2 id="hero-search-summary" class="apna-text-main font-bold text-white text-base sm:text-lg">Search Results</h2>
 
@@ -926,7 +823,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
           <button onclick="clearHeroSearch()" class="text-xs font-semibold text-slate-300 hover:text-rose-400 px-3 py-1.5 rounded-lg bg-darkcard border border-darkborder">
 
-            Close Results ✕
+            Close
 
           </button>
 
@@ -946,17 +843,17 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
 
-        <span class="apna-text-muted text-[11px] font-bold uppercase tracking-wider text-slate-400">📢 Sponsored City Posters</span>
+        <span class="apna-text-muted text-[11px] font-bold uppercase tracking-wider text-slate-400">Sponsored</span>
 
         <div class="flex items-center gap-3">
 
           <span id="home-ad-pricing-badge" class="text-[11px] font-semibold text-slate-300 bg-darkcard border border-darkborder px-2.5 py-1 rounded-lg">
 
-            Home Banner: ₹2,500/mo • ₹20,000/yr | Profile Banner: ₹30,000/yr
+            Home banner ₹2,500/month or ₹20,000/year · Profile banner ₹30,000/year
 
           </span>
 
-          <button onclick="openAdvertiseModal()" class="text-xs font-bold text-amber-400 hover:underline">Advertise With Us →</button>
+          <button onclick="openAdvertiseModal()" class="text-xs font-bold text-amber-400 hover:underline">Advertise</button>
 
         </div>
 
@@ -982,13 +879,13 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
           <div class="flex items-center gap-3">
 
-            <span class="text-2xl">🚨</span>
+            <span class="text-2xl"><i class="fa-solid fa-circle-exclamation ns-i" aria-hidden="true"></i> </span>
 
             <div>
 
-              <h2 class="apna-text-main text-base sm:text-lg font-extrabold text-white">Important & Emergency Contact Numbers</h2>
+              <h2 class="apna-text-main text-base sm:text-lg font-extrabold text-white">Emergency and helpline numbers</h2>
 
-              <p class="apna-text-muted text-[11px] text-slate-400">Fire Brigade, Police, Ambulance & 24x7 Helplines • Tap any card to call</p>
+              <p class="apna-text-muted text-[11px] text-slate-400">Police, fire, ambulance and 24-hour helplines. Tap a number to call</p>
 
             </div>
 
@@ -996,7 +893,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
           <button onclick="switchTab('admin'); switchAdminSubTab('emergency')" class="self-start sm:self-auto text-xs font-bold text-amber-400 hover:text-amber-300 bg-darkcard px-3.5 py-2 rounded-xl border border-darkborder transition shrink-0">
 
-            ✏️ Admin: Update Numbers
+            Edit numbers
 
           </button>
 
@@ -1026,15 +923,15 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
             <span class="inline-block bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase">
 
-              💼 Separate Employment Facility
+              Jobs
 
             </span>
 
-            <h2 class="apna-text-main text-lg sm:text-2xl font-extrabold text-white mt-2">Are you searching for a job?</h2>
+            <h2 class="apna-text-main text-lg sm:text-2xl font-extrabold text-white mt-2">Looking for work</h2>
 
             <p class="apna-text-sub text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
 
-              Fill up the form now so that employers can find you. Share your name, address, qualification, driving licence, contact details, languages, past job info, experience & current job status.
+              Add your profile so employers in Tinsukia can find you: qualification, experience, languages, driving licence and how to reach you
 
             </p>
 
@@ -1044,13 +941,13 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
             <button onclick="openJobSeekerModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition">
 
-              📝 Fill the form now
+              Add your profile
 
             </button>
 
             <button onclick="switchTab('jobs')" class="apna-card bg-darkcard hover:border-emerald-500 text-slate-200 border border-darkborder font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition">
 
-              👥 I need to hire staff
+              Hire staff
 
             </button>
 
@@ -1064,9 +961,9 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
           <div class="flex items-center justify-between mb-3">
 
-            <span class="apna-text-muted text-xs font-bold uppercase tracking-wider text-slate-400">Verified Job Seekers Ready for Employers</span>
+            <span class="apna-text-muted text-xs font-bold uppercase tracking-wider text-slate-400">Verified job seekers</span>
 
-            <button onclick="switchTab('jobs')" class="text-xs font-bold text-emerald-400 hover:underline">Browse All →</button>
+            <button onclick="switchTab('jobs')" class="text-xs font-bold text-emerald-400 hover:underline">See all</button>
 
           </div>
 
@@ -1092,15 +989,15 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <div>
 
-          <span class="text-xs font-bold uppercase tracking-wider text-rose-400">📰 <span class="active-city-label">Tinsukia</span> News Bulletin</span>
+          <span class="text-sm text-slate-500"><span class="active-city-label">Tinsukia</span> news bulletin</span>
 
-          <h2 class="apna-text-main text-lg sm:text-2xl font-extrabold text-white mt-0.5">Latest City News & Updates</h2>
+          <h2 class="apna-text-main text-lg sm:text-2xl font-extrabold text-white mt-0.5">Latest news</h2>
 
         </div>
 
         <button onclick="switchTab('news')" class="text-xs sm:text-sm font-bold text-emerald-400 hover:underline self-start sm:self-auto">
 
-          View All News Links →
+          All news
 
         </button>
 
@@ -1126,15 +1023,15 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
           <div>
 
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">🏢 Official Brand Warranty & Care</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Brand warranty and repairs</span>
 
-            <h2 class="apna-text-main text-lg sm:text-2xl font-extrabold text-white mt-0.5">Authorised Service Centres in <span class="active-city-label">Tinsukia</span></h2>
+            <h2 class="apna-text-main text-lg sm:text-2xl font-extrabold text-white mt-0.5">Authorised service centres in <span class="active-city-label">Tinsukia</span></h2>
 
           </div>
 
           <button onclick="switchTab('centres')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition self-start sm:self-auto shrink-0">
 
-            View All Centres →
+            All centres
 
           </button>
 
@@ -1160,15 +1057,15 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <div>
 
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">✅ Admin Verified Profiles</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Verified by admin</span>
 
-          <h2 class="apna-text-main text-lg sm:text-2xl font-extrabold text-white mt-0.5">Verified Services & Professionals in <span class="active-city-label">Tinsukia</span></h2>
+          <h2 class="apna-text-main text-lg sm:text-2xl font-extrabold text-white mt-0.5">Verified services in <span class="active-city-label">Tinsukia</span></h2>
 
         </div>
 
         <button onclick="switchTab('directory')" class="text-xs sm:text-sm font-bold text-emerald-400 hover:underline self-start sm:self-auto">
 
-          Open Full Directory →
+          Full directory
 
         </button>
 
@@ -1194,15 +1091,15 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <div>
 
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">🗺️ Tinsukia City Information</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">City guide</span>
 
-          <h2 class="apna-text-main text-lg sm:text-2xl font-extrabold text-white mt-0.5">Famous Places, Markets & Government Offices</h2>
+          <h2 class="apna-text-main text-lg sm:text-2xl font-extrabold text-white mt-0.5">Places, markets and government offices</h2>
 
         </div>
 
         <button onclick="switchTab('cityguide')" class="text-xs sm:text-sm font-bold text-emerald-400 hover:underline self-start sm:self-auto">
 
-          Explore Full City Guide →
+          Open city guide
 
         </button>
 
@@ -1216,15 +1113,13 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
           <div>
 
-            <span class="text-3xl mb-3 block">🛕</span>
-
             <h3 class="apna-text-main text-base sm:text-lg font-extrabold text-white mb-1">Famous Places</h3>
 
             <p class="apna-text-sub text-xs text-slate-400 mb-3">Tilinga Mandir (Bell Temple), Dibru-Saikhowa National Park & Maguri Motapung Beel.</p>
 
           </div>
 
-          <span class="text-xs font-bold text-emerald-400">View Tourist Spots →</span>
+          <span class="text-xs font-bold text-emerald-400">Places to visit</span>
 
         </div>
 
@@ -1234,15 +1129,13 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
           <div>
 
-            <span class="text-3xl mb-3 block">🛍️</span>
-
             <h3 class="apna-text-main text-base sm:text-lg font-extrabold text-white mb-1">Local Markets</h3>
 
             <p class="apna-text-sub text-xs text-slate-400 mb-3">Tinsukia Daily Bazaar, GNB Road Market & Hijuguri Commercial Market timings.</p>
 
           </div>
 
-          <span class="text-xs font-bold text-emerald-400">View Market Timings →</span>
+          <span class="text-xs font-bold text-emerald-400">Market timings</span>
 
         </div>
 
@@ -1252,15 +1145,13 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
           <div>
 
-            <span class="text-3xl mb-3 block">🏛️</span>
-
             <h3 class="apna-text-main text-base sm:text-lg font-extrabold text-white mb-1">Government Offices</h3>
 
             <p class="apna-text-sub text-xs text-slate-400 mb-3">DC Office Tinsukia, Tinsukia Municipal Board (TMB) & District Transport Office (DTO).</p>
 
           </div>
 
-          <span class="text-xs font-bold text-emerald-400">Check Office Contacts →</span>
+          <span class="text-xs font-bold text-emerald-400">Office contacts</span>
 
         </div>
 
@@ -1280,7 +1171,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
       <div>
 
-        <h1 class="apna-text-main text-xl sm:text-3xl font-extrabold text-white">🔍 Find Services & Professionals in Tinsukia</h1>
+        <h1 class="apna-text-main text-xl sm:text-3xl font-extrabold text-white"><i class="fa-solid fa-magnifying-glass ns-i" aria-hidden="true"></i> Find Services & Professionals in Tinsukia</h1>
 
         <p class="apna-text-sub text-xs sm:text-sm text-slate-400 mt-1">Filter across all 28 categories, Doctor specializations, and Tinsukia localities.</p>
 
@@ -1288,7 +1179,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
       <button onclick="openServiceModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl self-start md:self-auto shrink-0">
 
-        ➕ Register Your Service
+        <i class="fa-solid fa-plus ns-i" aria-hidden="true"></i> Register Your Service
 
       </button>
 
@@ -1302,7 +1193,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
       <div class="relative">
 
-        <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm">🔍</span>
+        <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm"><i class="fa-solid fa-magnifying-glass ns-i" aria-hidden="true"></i> </span>
 
         <input type="text" id="dir-search" oninput="renderDirectory()" placeholder="Search name, ENT, veterinary, dentist..." class="apna-input w-full pl-10 pr-4 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500" />
 
@@ -1374,7 +1265,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
       <div class="flex items-center gap-3">
 
-        <button onclick="renderDirectory()" class="text-xs font-bold text-amber-400 hover:underline">🔀 Shuffle Profiles</button>
+        <button onclick="renderDirectory()" class="text-xs font-bold text-amber-400 hover:underline"><i class="fa-solid fa-shuffle ns-i" aria-hidden="true"></i> Shuffle Profiles</button>
 
         <button onclick="resetDirectoryFilters()" class="text-xs font-bold text-emerald-400 hover:underline">Reset Filters</button>
 
@@ -1399,7 +1290,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
   <section id="view-community" class="hidden fade-in max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-7">
     <div class="max-w-xl mx-auto text-center apna-surface bg-darksurface border border-amber-500/40 rounded-2xl p-8 shadow-md">
-      <div class="text-5xl mb-3">🚧</div>
+      <div class="text-5xl mb-3"><i class="fa-solid fa-person-digging ns-i" aria-hidden="true"></i> </div>
       <h2 class="apna-text-main text-xl font-extrabold text-white">Community Forum — Coming Soon</h2>
       <p class="apna-text-sub text-sm text-slate-300 mt-2">We are building a space where citizens can raise road, drainage, electricity and other civic problems and discuss solutions. It will open very soon.</p>
       <button onclick="switchTab('home')" class="mt-5 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold px-5 py-2.5 rounded-xl">← Back to Home</button>
@@ -1412,7 +1303,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase">
 
-          🗣️ Public Civic & Citizen Forum
+          <i class="fa-solid fa-comments ns-i" aria-hidden="true"></i> Public Civic & Citizen Forum
 
         </span>
 
@@ -1434,7 +1325,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <button onclick="openEmailLoginModal()" id="forum-login-status-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl transition">
 
-          👤 Login with Email to Post
+          <i class="fa-solid fa-user ns-i" aria-hidden="true"></i> Login with Email to Post
 
         </button>
 
@@ -1454,7 +1345,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <p id="forum-logged-email-note" class="text-xs text-amber-400 font-semibold mb-4">
 
-          ⚠️ Please login with your Email ID first to publish a post.
+          <i class="fa-solid fa-triangle-exclamation ns-i" aria-hidden="true"></i> Please login with your Email ID first to publish a post.
 
         </p>
 
@@ -1514,7 +1405,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
           <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-sm transition">
 
-            📢 Publish Problem Post
+            <i class="fa-solid fa-bullhorn ns-i" aria-hidden="true"></i> Publish Problem Post
 
           </button>
 
@@ -1557,7 +1448,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase">Official Warranty & Care</span>
 
-        <h1 class="apna-text-main text-xl sm:text-3xl font-extrabold text-white mt-2">🏢 Authorised Service Centres in Tinsukia</h1>
+        <h1 class="apna-text-main text-xl sm:text-3xl font-extrabold text-white mt-2"><i class="fa-solid fa-building ns-i" aria-hidden="true"></i> Authorised Service Centres in Tinsukia</h1>
 
         <p class="apna-text-sub text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
 
@@ -1569,7 +1460,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
       <button onclick="switchTab('admin'); switchAdminSubTab('centres')" class="apna-card bg-darkcard hover:border-emerald-500 border border-darkborder text-slate-200 text-xs font-bold px-4 py-2.5 rounded-xl transition whitespace-nowrap shrink-0">
 
-        🛡️ Admin: Manage Centres
+        <i class="fa-solid fa-shield-halved ns-i" aria-hidden="true"></i> Admin: Manage Centres
 
       </button>
 
@@ -1579,7 +1470,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
     <div class="apna-surface bg-darksurface p-4 rounded-2xl border border-darkborder mb-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
 
-      <input type="text" id="centre-search" oninput="renderServiceCentres()" placeholder="🔍 Search brand (HP, Lenovo, Epson, Canon, Samsung, Maruti)..." class="apna-input px-4 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500" />
+      <input type="text" id="centre-search" oninput="renderServiceCentres()" placeholder="Search brand (HP, Lenovo, Epson, Canon, Samsung, Maruti)..." class="apna-input px-4 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500" />
 
       <select id="centre-category-filter" onchange="renderServiceCentres()" class="apna-input px-3.5 py-2 bg-darkcard border border-darkborder rounded-xl text-sm font-medium text-slate-200 focus:outline-none focus:border-emerald-500">
 
@@ -1621,7 +1512,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <span class="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase">Independent Candidate Portal</span>
 
-        <h1 class="apna-text-main text-xl sm:text-3xl font-extrabold text-white mt-2">👥 Hire Staff — Registered Job Seekers in Tinsukia</h1>
+        <h1 class="apna-text-main text-xl sm:text-3xl font-extrabold text-white mt-2"><i class="fa-solid fa-user-group ns-i" aria-hidden="true"></i> Hire Staff — Registered Job Seekers in Tinsukia</h1>
 
         <p class="apna-text-sub text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
 
@@ -1633,7 +1524,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
       <button onclick="openJobSeekerModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-5 py-3 rounded-xl whitespace-nowrap text-xs sm:text-sm shrink-0">
 
-        📝 Fill the form now
+        <i class="fa-solid fa-file-pen ns-i" aria-hidden="true"></i> Fill the form now
 
       </button>
 
@@ -1643,7 +1534,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
     <div class="apna-surface bg-darksurface p-4 rounded-2xl border border-darkborder mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
 
-      <input type="text" id="job-search" oninput="renderJobSeekers()" placeholder="🔍 Search name, skill, language..." class="apna-input px-4 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500" />
+      <input type="text" id="job-search" oninput="renderJobSeekers()" placeholder="Search name, skill, language..." class="apna-input px-4 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500" />
 
       <select id="job-filter-status" onchange="renderJobSeekers()" class="apna-input px-3.5 py-2 bg-darkcard border border-darkborder rounded-xl text-sm font-medium text-slate-200 focus:outline-none focus:border-emerald-500">
 
@@ -1707,7 +1598,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <span class="bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase">Tinsukia Bulletin</span>
 
-        <h1 class="apna-text-main text-xl sm:text-3xl font-extrabold text-white mt-2">📰 City News, Notices & Headlines</h1>
+        <h1 class="apna-text-main text-xl sm:text-3xl font-extrabold text-white mt-2"><i class="fa-solid fa-newspaper ns-i" aria-hidden="true"></i> City News, Notices & Headlines</h1>
 
         <p class="apna-text-sub text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">Curated local news links, civic updates, job notifications, and weather alerts managed by the Admin.</p>
 
@@ -1715,7 +1606,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
       <button onclick="switchTab('admin'); switchAdminSubTab('news')" class="apna-card bg-darkcard hover:border-emerald-500 border border-darkborder text-slate-200 text-xs font-bold px-4 py-2.5 rounded-xl transition shrink-0">
 
-        ➕ Admin: Add News Link
+        <i class="fa-solid fa-plus ns-i" aria-hidden="true"></i> Admin: Add News Link
 
       </button>
 
@@ -1755,7 +1646,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
     <div class="mb-6">
 
-      <h1 class="apna-text-main text-xl sm:text-3xl font-extrabold text-white">🗺️ Tinsukia City Information Guide</h1>
+      <h1 class="apna-text-main text-xl sm:text-3xl font-extrabold text-white"><i class="fa-solid fa-map ns-i" aria-hidden="true"></i> Tinsukia City Information Guide</h1>
 
       <p class="apna-text-sub text-xs sm:text-sm text-slate-400 mt-1">Famous tourist places, local markets & bazaars, and government office contact details.</p>
 
@@ -1799,7 +1690,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <span class="bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase">
 
-          🤝 NagarSaathi Data Champions
+          <i class="fa-solid fa-handshake ns-i" aria-hidden="true"></i> NagarSaathi Data Champions
 
         </span>
 
@@ -1821,7 +1712,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <button onclick="openServiceModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition">
 
-          ➕ Add Service (+10 Pts)
+          <i class="fa-solid fa-plus ns-i" aria-hidden="true"></i> Add Service (+10 Pts)
 
         </button>
 
@@ -1883,7 +1774,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <div id="contributor-generated-card" class="hidden mt-5 bg-cyan-950/60 border border-cyan-500/50 rounded-2xl p-4 text-center fade-in">
 
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300">🎉 Your Unique Contributor Name</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300"><i class="fa-solid fa-circle-check ns-i" aria-hidden="true"></i> Your Unique Contributor Name</span>
 
           <p id="generated-contrib-handle" class="text-xl font-display font-extrabold text-white mt-1 select-all">@rahul_tsk01</p>
 
@@ -1893,13 +1784,13 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
             <button type="button" onclick="copyContributorHandle()" class="bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/40 text-xs font-bold px-3 py-1.5 rounded-lg">
 
-              📋 Copy Name
+              <i class="fa-solid fa-clipboard ns-i" aria-hidden="true"></i> Copy Name
 
             </button>
 
             <button type="button" onclick="openServiceModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
 
-              ➕ Submit Data Now
+              <i class="fa-solid fa-plus ns-i" aria-hidden="true"></i> Submit Data Now
 
             </button>
 
@@ -1939,7 +1830,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
           <div class="apna-card bg-darkcard border border-darkborder rounded-2xl p-4">
 
-            <span class="text-2xl">🏆</span>
+            <span class="text-2xl"><i class="fa-solid fa-trophy ns-i" aria-hidden="true"></i> </span>
 
             <h3 class="apna-text-main font-extrabold text-white text-sm mt-1.5">+10 Points Per Approval</h3>
 
@@ -1957,7 +1848,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
             <div>
 
-              <h2 class="apna-text-main text-lg font-extrabold text-white">🏆 Registered Contributors & Points Leaderboard</h2>
+              <h2 class="apna-text-main text-lg font-extrabold text-white"><i class="fa-solid fa-trophy ns-i" aria-hidden="true"></i> Registered Contributors & Points Leaderboard</h2>
 
               <p class="apna-text-muted text-xs text-slate-400">10 Points awarded automatically after Admin approves each submitted form</p>
 
@@ -1993,7 +1884,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
     <div id="admin-lock-screen" class="apna-surface max-w-md mx-auto bg-darksurface rounded-2xl border border-darkborder shadow-xl p-6 sm:p-8 text-center my-6">
 
-      <div class="text-4xl mb-3">🛡️</div>
+      <div class="text-4xl mb-3"><i class="fa-solid fa-shield-halved ns-i" aria-hidden="true"></i> </div>
 
       <h2 class="apna-text-main text-xl sm:text-2xl font-extrabold text-white">Admin Backend Access</h2>
 
@@ -2039,7 +1930,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
             <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3 py-0.5 rounded-full text-[11px] font-bold">
 
-              🔓 Admin Control Center Unlocked
+              <i class="fa-solid fa-lock-open ns-i" aria-hidden="true"></i> Admin Control Center Unlocked
 
             </span>
 
@@ -2053,15 +1944,15 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
             <button onclick="lockAdmin()" class="apna-card bg-darkcard hover:border-amber-500 text-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl border border-darkborder transition">
 
-              🔒 Lock Panel
+              <i class="fa-solid fa-lock ns-i" aria-hidden="true"></i> Lock Panel
 
             </button>
 
             <button onclick="downloadFullBackup()" class="apna-card bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl border border-sky-500 transition">
-              💾 Backup Data
+              <i class="fa-solid fa-floppy-disk ns-i" aria-hidden="true"></i> Backup Data
             </button>
             <button onclick="switchAdminSubTab('security')" class="apna-card bg-darkcard hover:border-emerald-500 text-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl border border-darkborder transition">
-              🔐 Change Password
+              <i class="fa-solid fa-lock ns-i" aria-hidden="true"></i> Change Password
             </button>
 
           </div>
@@ -2146,79 +2037,79 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <button onclick="switchAdminSubTab('ads')" id="adm-tab-ads" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
 
-          🖼️ Ad Posters & Pricing
+          <i class="fa-solid fa-image ns-i" aria-hidden="true"></i> Ad Posters & Pricing
 
         </button>
 
         <button onclick="switchAdminSubTab('welfare')" id="adm-tab-welfare" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
 
-          🩸 Blood & Needy Forms (<span id="adm-welfare-count">0</span>)
+          <i class="fa-solid fa-droplet ns-i" aria-hidden="true"></i> Blood & Needy Forms (<span id="adm-welfare-count">0</span>)
 
         </button>
 
         <button onclick="switchAdminSubTab('emergency')" id="adm-tab-emergency" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
 
-          🚨 Emergency Numbers
+          <i class="fa-solid fa-circle-exclamation ns-i" aria-hidden="true"></i> Emergency Numbers
 
         </button>
 
         <button onclick="switchAdminSubTab('centres')" id="adm-tab-centres" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
 
-          🏢 Service Centres
+          <i class="fa-solid fa-building ns-i" aria-hidden="true"></i> Service Centres
 
         </button>
 
         <button onclick="switchAdminSubTab('news')" id="adm-tab-news" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
 
-          📰 Manage News
+          <i class="fa-solid fa-newspaper ns-i" aria-hidden="true"></i> Manage News
 
         </button>
 
         <button onclick="switchAdminSubTab('live')" id="adm-tab-live" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
 
-          ✅ Live Listings
+          <i class="fa-solid fa-circle-check ns-i" aria-hidden="true"></i> Live Listings
 
         </button>
 
         <button onclick="switchAdminSubTab('inquiries')" id="adm-tab-inquiries" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
 
-          📩 Ad Inquiries
+          <i class="fa-solid fa-envelope ns-i" aria-hidden="true"></i> Ad Inquiries
 
         </button>
 
         <button onclick="switchAdminSubTab('contributors')" id="adm-tab-contributors" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
 
-          🤝 Contributors (<span id="adm-contrib-count">0</span>)
+          <i class="fa-solid fa-handshake ns-i" aria-hidden="true"></i> Contributors (<span id="adm-contrib-count">0</span>)
 
         </button>
 
         <button onclick="switchAdminSubTab('reviews')" id="adm-tab-reviews" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-          ⭐ Site Reviews
+          <i class="fa-solid fa-star ns-i" aria-hidden="true"></i> Site Reviews
         </button>
         <button onclick="switchAdminSubTab('suggestions')" id="adm-tab-suggestions" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-          💡 Suggestions
+          <i class="fa-solid fa-lightbulb ns-i" aria-hidden="true"></i> Suggestions
         </button>
         <button onclick="switchAdminSubTab('testimonials')" id="adm-tab-testimonials" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-          🎬 Testimonials
+          <i class="fa-solid fa-video ns-i" aria-hidden="true"></i> Testimonials
         </button>
         <button onclick="switchAdminSubTab('highlights')" id="adm-tab-highlights" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-          📢 Highlights Scroll
+          <i class="fa-solid fa-bullhorn ns-i" aria-hidden="true"></i> Highlights Scroll
         </button>
         <button onclick="switchAdminSubTab('security')" id="adm-tab-security" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-          🔐 Password
+          <i class="fa-solid fa-lock ns-i" aria-hidden="true"></i> Password
         </button>
         <button onclick="switchAdminSubTab('activity')" id="adm-tab-activity" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-          📜 Activity Log
+          <i class="fa-solid fa-scroll ns-i" aria-hidden="true"></i> Activity Log
         </button>
         <button onclick="switchAdminSubTab('backup')" id="adm-tab-backup" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-          💾 Data Backup
+          <i class="fa-solid fa-floppy-disk ns-i" aria-hidden="true"></i> Data Backup
         </button>
         <button onclick="switchAdminSubTab('categories')" id="adm-tab-categories" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-          🏷️ Categories
+          <i class="fa-solid fa-tag ns-i" aria-hidden="true"></i> Categories
         </button>
         <button onclick="switchAdminSubTab('analytics')" id="adm-tab-analytics" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
 
-          📊 Analytics
+          <i class="fa-solid fa-chart-simple ns-i" aria-hidden="true"></i> Analytics
 
         </button>
 
@@ -2230,7 +2121,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
       <div id="admin-panel-reviews" class="hidden space-y-4">
         <div class="apna-surface bg-darksurface border border-emerald-500/40 rounded-2xl p-4 sm:p-5">
-          <h3 class="apna-text-main text-base font-extrabold text-white">🔑 Verified Login (Google Sign-In)</h3>
+          <h3 class="apna-text-main text-base font-extrabold text-white"><i class="fa-solid fa-key ns-i" aria-hidden="true"></i> Verified Login (Google Sign-In)</h3>
           <p class="apna-text-sub text-xs text-slate-400 mt-1">Reviews need a verified email. With a Google Client ID, visitors on mobile just pick the Google account already signed in on their phone. Steps: Google Cloud Console → APIs &amp; Services → Credentials → Create OAuth client ID → <em>Web application</em> → add your website address under “Authorised JavaScript origins” → copy the Client ID here.</p>
           <div class="flex flex-wrap gap-2 mt-3">
             <input id="gcid-input" placeholder="xxxxxxxx.apps.googleusercontent.com" class="apna-input flex-1 min-w-[220px] px-3 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white" />
@@ -2239,46 +2130,46 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
           <p id="gcid-status" class="text-xs mt-2"></p>
         </div>
         <div class="apna-surface bg-darksurface border border-darkborder rounded-2xl p-4 sm:p-5">
-          <h3 class="apna-text-main text-sm font-extrabold text-white">⭐ Website Reviews</h3>
+          <h3 class="apna-text-main text-sm font-extrabold text-white"><i class="fa-solid fa-star ns-i" aria-hidden="true"></i> Website Reviews</h3>
           <div id="admin-reviews-list" class="mt-3 space-y-2"></div>
         </div>
       </div>
       <div id="admin-panel-suggestions" class="hidden space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div><h3 class="apna-text-main text-base font-extrabold text-white">💡 Suggestion Box</h3><p class="apna-text-sub text-xs text-slate-400">Messages sent from the Home page.</p></div>
+          <div><h3 class="apna-text-main text-base font-extrabold text-white"><i class="fa-solid fa-lightbulb ns-i" aria-hidden="true"></i> Suggestion Box</h3><p class="apna-text-sub text-xs text-slate-400">Messages sent from the Home page.</p></div>
           <select id="sug-filter" onchange="renderAdminSuggestions()" class="apna-input px-3 py-2 bg-darkcard border border-darkborder rounded-xl text-xs text-white"><option value="all">All</option><option value="unread">Unread only</option></select>
         </div>
         <div id="admin-sug-list" class="space-y-2"></div>
       </div>
       <div id="admin-panel-testimonials" class="hidden space-y-4">
         <div class="apna-surface bg-darksurface border border-purple-500/40 rounded-2xl p-4 sm:p-5">
-          <h3 class="apna-text-main text-base font-extrabold text-white">🎬 Testimonial Videos</h3>
+          <h3 class="apna-text-main text-base font-extrabold text-white"><i class="fa-solid fa-video ns-i" aria-hidden="true"></i> Testimonial Videos</h3>
           <p class="apna-text-sub text-xs text-slate-400 mt-1">Paste a YouTube link (watch, share, or Shorts) or a direct .mp4 link. It appears on the Home page in a “Testimonials” section.</p>
           <div class="grid grid-cols-1 sm:grid-cols-6 gap-2 mt-3">
             <input id="tm-title" maxlength="100" placeholder="Title" class="apna-input sm:col-span-2 px-3 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white" />
             <input id="tm-person" maxlength="60" placeholder="Person name (optional)" class="apna-input sm:col-span-2 px-3 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white" />
             <input id="tm-url" type="url" placeholder="Video link" class="apna-input sm:col-span-2 px-3 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white" />
           </div>
-          <button onclick="addTestimonial()" class="mt-3 bg-purple-600 hover:bg-purple-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">➕ Add Testimonial</button>
+          <button onclick="addTestimonial()" class="mt-3 bg-purple-600 hover:bg-purple-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl"><i class="fa-solid fa-plus ns-i" aria-hidden="true"></i> Add Testimonial</button>
           <div id="tm-list" class="mt-4 space-y-2"></div>
         </div>
       </div>
       <div id="admin-panel-highlights" class="hidden space-y-4">
         <div class="apna-surface bg-darksurface border border-amber-500/40 rounded-2xl p-4 sm:p-5">
-          <h3 class="apna-text-main text-base font-extrabold text-white">📢 Highlights Scroll Bar</h3>
+          <h3 class="apna-text-main text-base font-extrabold text-white"><i class="fa-solid fa-bullhorn ns-i" aria-hidden="true"></i> Highlights Scroll Bar</h3>
           <p class="apna-text-sub text-xs text-slate-400 mt-1">Messages added here scroll across the top of the Home page (notices, events, new features, alerts). Hover or touch to pause.</p>
           <div class="grid grid-cols-1 sm:grid-cols-6 gap-2 mt-3">
             <input id="hl-text" maxlength="200" placeholder="Highlight text (max 200 characters)" class="apna-input sm:col-span-3 px-3 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white" />
             <input id="hl-link" type="url" placeholder="Link (optional)" class="apna-input sm:col-span-2 px-3 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white" />
             <input id="hl-until" type="date" title="Show until (optional)" class="apna-input px-3 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white" />
           </div>
-          <button onclick="addHighlight()" class="mt-3 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl">➕ Add Highlight</button>
+          <button onclick="addHighlight()" class="mt-3 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl"><i class="fa-solid fa-plus ns-i" aria-hidden="true"></i> Add Highlight</button>
           <div id="hl-list" class="mt-4 space-y-2"></div>
         </div>
       </div>
       <div id="admin-panel-security" class="hidden space-y-4">
         <div class="apna-surface bg-darksurface border border-emerald-500/40 rounded-2xl p-4 sm:p-5 max-w-lg">
-          <h3 class="apna-text-main text-base font-extrabold text-white">🔐 Change Admin Password</h3>
+          <h3 class="apna-text-main text-base font-extrabold text-white"><i class="fa-solid fa-lock ns-i" aria-hidden="true"></i> Change Admin Password</h3>
           <p id="sec-status" class="text-xs text-slate-400 mt-1"></p>
           <div class="space-y-2 mt-3">
             <input id="sec-current" type="password" autocomplete="current-password" placeholder="Current password / PIN" class="apna-input w-full px-3 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white" />
@@ -2291,10 +2182,10 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
       </div>
       <div id="admin-panel-activity" class="hidden space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div><h3 class="apna-text-main text-base font-extrabold text-white">📜 Activity Log</h3>
+          <div><h3 class="apna-text-main text-base font-extrabold text-white"><i class="fa-solid fa-scroll ns-i" aria-hidden="true"></i> Activity Log</h3>
           <p class="apna-text-sub text-xs text-slate-400">Every admin action and public form submission is recorded here (latest 1000).</p></div>
           <div class="flex flex-wrap gap-2">
-            <input id="act-filter" oninput="renderActivityLog()" placeholder="🔍 Filter…" class="apna-input px-3 py-2 bg-darkcard border border-darkborder rounded-xl text-xs text-white" />
+            <input id="act-filter" oninput="renderActivityLog()" placeholder="Filter…" class="apna-input px-3 py-2 bg-darkcard border border-darkborder rounded-xl text-xs text-white" />
             <button onclick="exportActivityCSV()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-xl">⬇ Export CSV</button>
           </div>
         </div>
@@ -2304,7 +2195,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
       </div>
       <div id="admin-panel-backup" class="hidden space-y-4">
         <div class="apna-surface bg-darksurface border border-sky-500/40 rounded-2xl p-4 sm:p-5">
-          <h3 class="apna-text-main text-base font-extrabold text-white">💾 Data Backup &amp; Restore</h3>
+          <h3 class="apna-text-main text-base font-extrabold text-white"><i class="fa-solid fa-floppy-disk ns-i" aria-hidden="true"></i> Data Backup &amp; Restore</h3>
           <p class="apna-text-sub text-xs text-slate-400 mt-1">Download one file with everything: services, job seekers, blood donors, help requests, news, ads, centres, contributors, categories and analytics. Keep it somewhere safe (Google Drive / WhatsApp to yourself).</p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3" id="backup-stats"></div>
           <div class="flex flex-wrap gap-2 mt-4">
@@ -2318,12 +2209,12 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
       </div>
       <div id="admin-panel-categories" class="hidden space-y-4">
         <div class="apna-surface bg-darksurface border border-darkborder rounded-2xl p-4 sm:p-5">
-          <h3 class="apna-text-main text-base font-extrabold text-white">🏷️ Rename Categories</h3>
+          <h3 class="apna-text-main text-base font-extrabold text-white"><i class="fa-solid fa-tag ns-i" aria-hidden="true"></i> Rename Categories</h3>
           <p class="apna-text-sub text-xs text-slate-400 mt-1">Change a category's name or emoji. All existing listings move to the new name automatically, and special forms (Doctors, Schools, Temples, etc.) keep working.</p>
           <div id="admin-cat-list" class="mt-3 space-y-2"></div>
         </div>
         <div class="apna-surface bg-darksurface border border-emerald-500/30 rounded-2xl p-4 sm:p-5">
-          <h3 class="apna-text-main text-sm font-extrabold text-white">➕ Add a New Category</h3>
+          <h3 class="apna-text-main text-sm font-extrabold text-white"><i class="fa-solid fa-plus ns-i" aria-hidden="true"></i> Add a New Category</h3>
           <div class="flex flex-wrap gap-2 mt-2">
             <input id="admin-cat-new-emoji" maxlength="4" placeholder="🙂" class="apna-input w-16 px-3 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-center text-white" />
             <input id="admin-cat-new-name" maxlength="40" placeholder="Category name" class="apna-input flex-1 min-w-[160px] px-3 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white" />
@@ -2359,7 +2250,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
           <div class="apna-surface bg-darksurface rounded-2xl border border-amber-500/40 p-5">
 
-            <h3 class="apna-text-main text-base font-extrabold text-white mb-1">💰 Edit Advertisement Rate Card</h3>
+            <h3 class="apna-text-main text-base font-extrabold text-white mb-1"><i class="fa-solid fa-indian-rupee-sign ns-i" aria-hidden="true"></i> Edit Advertisement Rate Card</h3>
 
             <p class="apna-text-muted text-xs text-slate-400 mb-3">Update Home Page & Profile Page ad prices shown to advertisers.</p>
 
@@ -2834,20 +2725,20 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
       <div id="admin-panel-analytics" class="hidden space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h3 class="text-white text-lg font-extrabold">📊 Website Analytics</h3>
+            <h3 class="text-white text-lg font-extrabold"><i class="fa-solid fa-chart-simple ns-i" aria-hidden="true"></i> Website Analytics</h3>
             <p class="text-slate-400 text-xs mt-1">Page views, visits, searches, popular categories and profile views recorded on this browser.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="renderAnalytics()" class="px-3 py-2 rounded-lg bg-darkcard border border-darkborder text-slate-200 text-xs font-bold">↻ Refresh</button>
             <button onclick="exportAnalyticsCSV()" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">⬇ Export CSV</button>
-            <button onclick="backupAnalyticsJSON()" class="px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">💾 Backup Data</button>
+            <button onclick="backupAnalyticsJSON()" class="px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold"><i class="fa-solid fa-floppy-disk ns-i" aria-hidden="true"></i> Backup Data</button>
             <button onclick="document.getElementById('analytics-restore-file').click()" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">↥ Restore Backup</button>
             <input id="analytics-restore-file" type="file" accept="application/json,.json" class="hidden" onchange="restoreAnalyticsJSON(event)">
             <button onclick="resetAnalytics()" class="px-3 py-2 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold">Reset Analytics</button>
           </div>
         </div>
-        <div><h4 class="text-white text-sm font-extrabold mb-2">📦 Portal Counts</h4><div id="analytics-counts"></div></div>
-        <h4 class="text-white text-sm font-extrabold -mb-2">👁️ Website Visits</h4>
+        <div><h4 class="text-white text-sm font-extrabold mb-2"><i class="fa-solid fa-box ns-i" aria-hidden="true"></i> Portal Counts</h4><div id="analytics-counts"></div></div>
+        <h4 class="text-white text-sm font-extrabold -mb-2"><i class="fa-solid fa-eye ns-i" aria-hidden="true"></i> Website Visits</h4>
         <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3" id="analytics-kpis"></div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="apna-card bg-darkcard border border-darkborder rounded-xl p-4"><h4 class="text-white text-sm font-bold mb-3">Top Pages</h4><div id="analytics-pages" class="space-y-3"></div></div>
@@ -2870,130 +2761,58 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
 <!-- ==================== FOOTER ==================== -->
 
-<footer class="apna-surface bg-[#0d1117] text-slate-400 border-t border-darkborder mt-8">
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-
+<footer class="ns-footer">
+  <div class="ns-wrap">
+    <div class="ns-footer-grid">
       <div>
-
-        <div class="flex items-center gap-2 mb-3">
-
-          <span class="text-2xl">🏙️</span>
-
-          <span class="font-display font-extrabold text-lg text-emerald-400">NagarSaathi</span>
-
+        <div class="ns-brand" style="margin-bottom:12px">
+          <span class="ns-mark" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span>
+          <span class="ns-wordmark">NagarSaathi</span>
         </div>
-
-        <p class="text-xs text-slate-400 leading-relaxed mb-4">
-
-          Your hyperlocal city information portal starting in <strong class="text-slate-200">Tinsukia, Assam</strong> and built to scale across cities. Find verified Doctors, Physiotherapists, Rent a Car, Car Drivers, Technicians, Authorised Service Centres, City News, and Job Seekers.
-
-        </p>
-
-        <button onclick="openAdvertiseModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold px-4 py-2 rounded-xl transition">
-
-          📢 Advertise With Us
-
-        </button>
-
+        <p style="max-width:28rem;line-height:22px">A city directory that starts in Tinsukia, Assam. Find doctors, physiotherapists, cars and drivers, technicians, authorised service centres, city news and people looking for work.</p>
+        <button onclick="openAdvertiseModal()" class="ns-btn ns-btn-secondary" style="margin-top:16px;height:36px;font-size:14px">Advertise with us</button>
       </div>
-
-
-
       <div>
-
-        <h4 class="text-white font-bold text-sm mb-3">Navigation</h4>
-
-        <ul class="space-y-2 text-xs">
-
-          <li><button onclick="switchTab('home')" class="hover:text-emerald-400 transition">Home Categories</button></li>
-
-          <li><button onclick="switchTab('directory')" class="hover:text-emerald-400 transition">Find Services (18 Categories)</button></li>
-
-          <li><button onclick="switchTab('jobs')" class="hover:text-emerald-400 transition">Job Seekers Portal</button></li>
-
-          <li><button onclick="switchTab('centres')" class="hover:text-emerald-400 transition">Authorised Service Centres</button></li>
-
-          <li><button onclick="switchTab('news')" class="hover:text-emerald-400 transition">City News</button></li>
-
-          <li><button onclick="switchTab('cityguide')" class="hover:text-emerald-400 transition">Famous Places, Markets & Govt Offices</button></li>
-
+        <h4>Explore</h4>
+        <ul>
+          <li><button onclick="switchTab('home')">Home</button></li>
+          <li><button onclick="switchTab('directory')">Find services</button></li>
+          <li><button onclick="switchTab('jobs')">Job seekers</button></li>
+          <li><button onclick="switchTab('centres')">Service centres</button></li>
+          <li><button onclick="switchTab('news')">City news</button></li>
+          <li><button onclick="switchTab('cityguide')">Places, markets and offices</button></li>
         </ul>
-
       </div>
-
-
-
       <div>
-
-        <h4 class="text-white font-bold text-sm mb-3">Quick Searches</h4>
-
-        <ul class="space-y-2 text-xs">
-
-          <li><button onclick="applyQuickSearch('doctor in tinsukia')" class="hover:text-emerald-400 transition">Doctors in Tinsukia</button></li>
-
-          <li><button onclick="applyQuickSearch('dentist')" class="hover:text-emerald-400 transition">Dentist & Dental Clinics</button></li>
-
-          <li><button onclick="applyQuickSearch('physiotherapist')" class="hover:text-emerald-400 transition">Physiotherapists</button></li>
-
-          <li><button onclick="applyQuickSearch('rent a car')" class="hover:text-emerald-400 transition">Rent a Car & Drivers</button></li>
-
-          <li><button onclick="applyQuickSearch('servant')" class="hover:text-emerald-400 transition">Domestic Servants & Helpers</button></li>
-
+        <h4>Quick searches</h4>
+        <ul>
+          <li><button onclick="applyQuickSearch('doctor in tinsukia')">Doctors in Tinsukia</button></li>
+          <li><button onclick="applyQuickSearch('dentist')">Dentists</button></li>
+          <li><button onclick="applyQuickSearch('physiotherapist')">Physiotherapists</button></li>
+          <li><button onclick="applyQuickSearch('rent a car')">Rent a car and drivers</button></li>
+          <li><button onclick="applyQuickSearch('servant')">Domestic help</button></li>
         </ul>
-
       </div>
-
-
-
       <div>
-
-        <h4 class="text-white font-bold text-sm mb-3">Terms & Policies</h4>
-
-        <ul class="space-y-2 text-xs">
-
-          <li><button onclick="openLegalModal('terms')" class="hover:text-emerald-400 transition">Terms & Conditions</button></li>
-
-          <li><button onclick="openLegalModal('privacy')" class="hover:text-emerald-400 transition">Privacy Policy</button></li>
-
-          <li><button onclick="openLegalModal('verification')" class="hover:text-emerald-400 transition">Verification & Safety Policy</button></li>
-
-          <li class="pt-1 text-slate-500">Helpdesk: support@nagarsaathi.in</li>
-
+        <h4>Policies</h4>
+        <ul>
+          <li><button onclick="openLegalModal('terms')">Terms and conditions</button></li>
+          <li><button onclick="openLegalModal('privacy')">Privacy policy</button></li>
+          <li><button onclick="openLegalModal('verification')">Verification and safety</button></li>
+          <li style="color:var(--muted)">support@nagarsaathi.in</li>
         </ul>
-
       </div>
-
     </div>
-
-
-
-    <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-
-      <p>© 2026 NagarSaathi City Portal (Default: Tinsukia). All rights reserved.</p>
-
-      <p>Built for Citizens, Employers & Local Businesses.</p>
-
-    </div>
-
-  </div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 flex flex-wrap items-center gap-2">
-    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">Account</span>
-    <button onclick="openEmailLoginModal()" id="user-auth-btn" class="bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-2.5 sm:px-3 py-1.5 rounded-lg transition flex items-center gap-1 whitespace-nowrap">
-
-          <span>👤 Email Login</span>
-
-        </button>
-    <button onclick="switchTab('admin')" id="nav-admin" class="relative bg-darkcard hover:bg-slate-700 text-slate-200 border border-darkborder text-xs font-bold px-2.5 sm:px-3 py-1.5 rounded-lg transition flex items-center gap-1 whitespace-nowrap">
-
-          <span>🛡️ Admin</span>
-
+    <div class="ns-footer-base">
+      <p>© 2026 NagarSaathi. Made for Tinsukia citizens, employers and local businesses</p>
+      <div class="ns-footer-account">
+        <button onclick="openEmailLoginModal()" id="user-auth-btn" class="ns-chip-btn"><span><i class="fa-solid fa-user ns-i" aria-hidden="true"></i> Email login</span></button>
+        <button onclick="switchTab('admin')" id="nav-admin" class="ns-chip-btn">
+          <span><i class="fa-solid fa-shield-halved ns-i" aria-hidden="true"></i> Admin</span>
           <span id="pending-badge" class="hidden absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
-
         </button>
+      </div>
+    </div>
   </div>
 </footer>
 
@@ -3037,7 +2856,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <div class="flex items-center justify-between mb-2">
 
-          <span class="apna-text-muted text-[10px] font-bold uppercase tracking-wider text-slate-400">📢 Advertisement Poster</span>
+          <span class="apna-text-muted text-[10px] font-bold uppercase tracking-wider text-slate-400"><i class="fa-solid fa-bullhorn ns-i" aria-hidden="true"></i> Advertisement Poster</span>
 
           <button onclick="closeModal('profile-modal'); openAdvertiseModal();" class="text-[11px] font-semibold text-amber-400 hover:underline">Advertise Here</button>
 
@@ -3304,7 +3123,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <label class="block text-xs font-extrabold text-rose-300 mb-1">
 
-          🩺 Doctor Sub-Category / Specialization *
+          <i class="fa-solid fa-stethoscope ns-i" aria-hidden="true"></i> Doctor Sub-Category / Specialization *
 
         </label>
 
@@ -3342,7 +3161,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
       <div id="reg-school-fields-wrapper" class="hidden bg-sky-950/50 border border-sky-500/40 rounded-xl p-3.5 space-y-3">
 
-        <p class="text-xs font-extrabold text-sky-300">🏫 School Specific Details</p>
+        <p class="text-xs font-extrabold text-sky-300"><i class="fa-solid fa-school ns-i" aria-hidden="true"></i> School Specific Details</p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
@@ -3396,7 +3215,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
 
       <div id="reg-temple-fields-wrapper" class="hidden bg-amber-950/40 border border-amber-500/40 rounded-xl p-3.5 space-y-3">
-        <p class="text-xs font-extrabold text-amber-300">🛕 Temple Timings</p>
+        <p class="text-xs font-extrabold text-amber-300"><i class="fa-solid fa-gopuram ns-i" aria-hidden="true"></i> Temple Timings</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-300 mb-1">Opening Time *</label>
@@ -3428,7 +3247,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
       </div>
 
       <div id="reg-camera-fields-wrapper" class="hidden bg-violet-950/40 border border-violet-500/40 rounded-xl p-3.5 space-y-3">
-        <p class="text-xs font-extrabold text-violet-300">📷 Cameraman Details</p>
+        <p class="text-xs font-extrabold text-violet-300"><i class="fa-solid fa-camera ns-i" aria-hidden="true"></i> Cameraman Details</p>
         <p class="text-xs font-bold text-slate-300">Work setup — select one *</p>
         <label><input type="checkbox" id="reg-camera-single" class="camera-work-type" onchange="selectCameraWorkType(this)"> I work single</label>
         <label><input type="checkbox" id="reg-camera-team" class="camera-work-type" onchange="selectCameraWorkType(this)"> I have a team</label>
@@ -3480,7 +3299,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
 
       <div id="reg-map-wrapper">
-        <label class="block text-xs font-bold text-slate-300 mb-1">📍 Google Maps Link (Optional)</label>
+        <label class="block text-xs font-bold text-slate-300 mb-1"><i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i> Google Maps Link (Optional)</label>
         <input type="url" id="reg-map-link" placeholder="Paste your Google Maps share link" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500" />
         <p class="text-[11px] text-slate-400 mt-1">Open Google Maps → find your shop/office → Share → Copy link → paste here. Customers get a one-tap “Open in Maps” button.</p>
       </div>
@@ -3497,7 +3316,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <div class="flex flex-wrap items-center justify-between gap-2">
 
-          <label class="text-xs font-extrabold text-white">📸 Add Photos (2 Compulsory, Up to 5 Max) *</label>
+          <label class="text-xs font-extrabold text-white"><i class="fa-solid fa-camera ns-i" aria-hidden="true"></i> Add Photos (2 Compulsory, Up to 5 Max) *</label>
 
           <span id="reg-photos-counter" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
 
@@ -3517,7 +3336,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
       <div class="bg-cyan-950/40 border border-cyan-500/30 rounded-xl p-3.5">
 
-        <label class="block text-xs font-extrabold text-cyan-300 mb-1">🤝 Unique Contributor Name (Optional — Earn +10 Points)</label>
+        <label class="block text-xs font-extrabold text-cyan-300 mb-1"><i class="fa-solid fa-handshake ns-i" aria-hidden="true"></i> Unique Contributor Name (Optional — Earn +10 Points)</label>
 
         <input type="text" id="reg-contributor-handle" placeholder="e.g. @rahul_tsk01 (Leave blank if self-registering)" class="apna-input w-full px-3.5 py-2 bg-darkcard border border-cyan-500/30 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-400" />
 
@@ -3573,7 +3392,7 @@ html:not(.dark) body { background: #f8fafc !important; color: #1e293b !important
 
         <div class="flex items-center justify-between">
 
-          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">📋 Official Advertisement Price List</span>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400"><i class="fa-solid fa-clipboard ns-i" aria-hidden="true"></i> Official Advertisement Price List</span>
 
           <span class="text-[10px] text-slate-400">Admin Verified Rates</span>
 
@@ -4453,7 +4272,7 @@ const DEFAULT_LISTINGS = [];
 
     activeCity = cityName || 'Tinsukia';
 
-    document.getElementById('header-city-subtitle').textContent = `${activeCity} Edition`;
+    document.getElementById('header-city-subtitle').textContent = `${activeCity} edition`;
 
     document.querySelectorAll('.active-city-label').forEach(el => {
 
@@ -4489,13 +4308,13 @@ const DEFAULT_LISTINGS = [];
 
       htmlEl.classList.remove('dark');
 
-      btn.textContent = '🌙 Dark';
+      btn.textContent = 'Dark theme';
 
     } else {
 
       htmlEl.classList.add('dark');
 
-      btn.textContent = '☀️ Light';
+      btn.textContent = 'Light theme';
 
     }
 
@@ -4510,7 +4329,7 @@ const DEFAULT_LISTINGS = [];
     // Always start the public homepage in light mode; visitors can switch to dark mode.
     document.documentElement.classList.remove('dark');
     const initialThemeButton = document.getElementById('theme-toggle-btn');
-    if (initialThemeButton) initialThemeButton.textContent = '🌙 Dark';
+    if (initialThemeButton) initialThemeButton.textContent = 'Dark theme';
 
     loadAnalytics();
     trackAnalytics('page', 'home');
@@ -4526,7 +4345,7 @@ const DEFAULT_LISTINGS = [];
 
     if (citySelect) citySelect.value = activeCity;
 
-    document.getElementById('header-city-subtitle').textContent = `${activeCity} Edition`;
+    document.getElementById('header-city-subtitle').textContent = `${activeCity} edition`;
 
     document.querySelectorAll('.active-city-label').forEach(el => {
 
@@ -4623,13 +4442,13 @@ const DEFAULT_LISTINGS = [];
 
     if (loggedInUser && loggedInUser.email) {
 
-      if (headerBtn) headerBtn.innerHTML = `<span>👤 ${loggedInUser.email.split('@')[0]}</span>`;
+      if (headerBtn) headerBtn.innerHTML = `<span>${loggedInUser.email.split('@')[0]}</span>`;
 
-      if (forumBtn) forumBtn.innerHTML = `<span>✔ ${loggedInUser.email}</span>`;
+      if (forumBtn) forumBtn.innerHTML = `<span>${loggedInUser.email}</span>`;
 
       if (forumNote) {
 
-        forumNote.textContent = `✔ Logged in as ${loggedInUser.name} (${loggedInUser.email})`;
+        forumNote.textContent = `Logged in as ${loggedInUser.name} (${loggedInUser.email})`;
 
         forumNote.className = 'text-xs text-emerald-400 font-semibold mb-4';
 
@@ -4641,13 +4460,13 @@ const DEFAULT_LISTINGS = [];
 
     } else {
 
-      if (headerBtn) headerBtn.innerHTML = `<span>👤 Email Login</span>`;
+      if (headerBtn) headerBtn.innerHTML = `<span>Email Login</span>`;
 
-      if (forumBtn) forumBtn.innerHTML = `<span>👤 Login with Email to Post</span>`;
+      if (forumBtn) forumBtn.innerHTML = `<span>Login with Email to Post</span>`;
 
       if (forumNote) {
 
-        forumNote.textContent = '⚠️ Please login with your Email ID first to publish a post.';
+        forumNote.textContent = 'Please login with your Email ID first to publish a post.';
 
         forumNote.className = 'text-xs text-amber-400 font-semibold mb-4';
 
@@ -4898,7 +4717,7 @@ const DEFAULT_LISTINGS = [];
 
       opt1.value = cat.name;
 
-      opt1.textContent = `${cat.emoji} ${cat.name}`;
+      opt1.textContent = cat.name;
 
       dirCat.appendChild(opt1);
 
@@ -4908,7 +4727,7 @@ const DEFAULT_LISTINGS = [];
 
       opt2.value = cat.name;
 
-      opt2.textContent = `${cat.emoji} ${cat.name}`;
+      opt2.textContent = cat.name;
 
       regCat.appendChild(opt2);
 
@@ -5137,15 +4956,7 @@ const DEFAULT_LISTINGS = [];
 
       if (navBtn && t !== 'admin') {
 
-        navBtn.className = t === 'contributor'
-
-          ? 'nav-btn apna-nav-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-cyan-400 hover:bg-darkcard hover:text-cyan-300 transition-all whitespace-nowrap shrink-0'
-
-          : t === 'community'
-
-          ? 'nav-btn apna-nav-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-amber-400 hover:bg-darkcard hover:text-amber-300 transition-all whitespace-nowrap shrink-0'
-
-          : 'nav-btn apna-nav-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:bg-darkcard hover:text-white transition-all whitespace-nowrap shrink-0';
+        navBtn.classList.remove('is-active');
 
       }
 
@@ -5159,7 +4970,7 @@ const DEFAULT_LISTINGS = [];
 
     if (activeBtn && tabName !== 'admin') {
 
-      activeBtn.className = 'nav-btn apna-nav-pill-active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-emerald-950/90 text-emerald-400 border border-emerald-700/40 whitespace-nowrap shrink-0';
+      activeBtn.classList.add('is-active');
 
     }
 
@@ -5260,20 +5071,17 @@ const DEFAULT_LISTINGS = [];
 
   // 6. FRONT-PAGE 18 CATEGORIES GRID
 
+  const CATEGORY_ICONS = {"Doctors": "stethoscope", "Hospitals": "hospital", "Schools": "school", "Temples": "gopuram", "Pandit / Hindu Priest": "om", "Servants": "house-user", "Sweeper": "broom", "Engineers": "helmet-safety", "Technicians": "screwdriver-wrench", "Electronics Shops": "tv", "Cameraman": "camera", "Reel Makers": "video", "Decorators": "palette", "Event Management": "calendar-check", "Life Insurance": "shield-heart", "Internet Service Provider": "wifi", "Pest Control": "bug", "Home Bakers": "cake-candles", "Gift Hampers Curator": "gift", "Orphanages": "children", "General Insurance Agents": "file-shield", "Gardeners": "seedling", "Farmers": "wheat-awn", "Milkman": "cow", "Astrologer": "star", "Physiotherapist": "hand-holding-medical", "Rent a Car": "car", "Car Drivers": "id-card", "Travel Agent": "plane", "Movers and Packers": "box", "Courier Services": "envelope", "Transport": "truck", "Cinema Halls": "film"};
+
   function renderCategoriesGrid() {
 
     const container = document.getElementById('categories-grid');
 
     container.innerHTML = CATEGORIES.map(cat => `
-
-      <button onclick="filterByCategory('${cat.name}')" class="apna-card group bg-darkcard hover:bg-[#242e3b] border border-darkborder hover:border-emerald-500/60 rounded-xl py-6 px-3 text-center transition-all shadow-sm flex flex-col items-center justify-center gap-3">
-
-        <span class="text-4xl sm:text-[42px] leading-none group-hover:scale-110 transition-transform select-none">${cat.emoji}</span>
-
-        <span class="apna-text-main font-medium text-slate-100 text-sm sm:text-[15px] tracking-tight leading-snug">${cat.name}</span>
-
+      <button onclick="filterByCategory('${cat.name}')" class="ns-cat">
+        <span class="ns-cat-ic" aria-hidden="true"><i class="fa-solid fa-${CATEGORY_ICONS[cat.key || cat.name] || 'tag'}"></i></span>
+        <span class="ns-cat-name">${cat.name}</span>
       </button>
-
     `).join('');
 
   }
@@ -5317,9 +5125,9 @@ const DEFAULT_LISTINGS = [];
           <div class="shrink-0 w-12 h-12 rounded-full bg-rose-600 text-white font-extrabold flex items-center justify-center text-sm">${analyticsEscapeHtml(d.bloodGroup)}</div>
           <div class="min-w-0 flex-1">
             <p class="apna-text-main text-sm font-extrabold text-white truncate">${analyticsEscapeHtml(d.name)}</p>
-            <p class="text-[11px] text-slate-400 truncate">📍 ${analyticsEscapeHtml(d.address)}</p>
+            <p class="text-[11px] text-slate-400 truncate"><i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i> ${analyticsEscapeHtml(d.address)}</p>
           </div>
-          <a href="tel:${analyticsEscapeHtml(d.phone)}" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2 px-3 rounded-xl">📞 Call</a>
+          <a href="tel:${analyticsEscapeHtml(d.phone)}" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2 px-3 rounded-xl"><i class="fa-solid fa-phone ns-i" aria-hidden="true"></i> Call</a>
         </div>`).join('');
   }
   function renderHomeHelpRequests() {
@@ -5332,9 +5140,9 @@ const DEFAULT_LISTINGS = [];
       <div class="apna-card bg-darkcard border border-emerald-500/30 rounded-xl p-3">
         <p class="text-[11px] font-bold text-emerald-400">${analyticsEscapeHtml(r.extra)}</p>
         <p class="apna-text-main text-sm font-extrabold text-white mt-0.5">${analyticsEscapeHtml(r.name)}</p>
-        <p class="text-[11px] text-slate-400">📍 ${analyticsEscapeHtml(r.address)}</p>
+        <p class="text-[11px] text-slate-400"><i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i> ${analyticsEscapeHtml(r.address)}</p>
         ${r.notes ? `<p class="text-[11px] text-slate-300 mt-1">${analyticsEscapeHtml(r.notes)}</p>` : ''}
-        <a href="tel:${analyticsEscapeHtml(r.phone)}" class="inline-block mt-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-1.5 px-3 rounded-lg">📞 ${analyticsEscapeHtml(r.phone)}</a>
+        <a href="tel:${analyticsEscapeHtml(r.phone)}" class="inline-block mt-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-1.5 px-3 rounded-lg"><i class="fa-solid fa-phone ns-i" aria-hidden="true"></i> ${analyticsEscapeHtml(r.phone)}</a>
       </div>`).join('');
   }
   function approveWelfare(id) {
@@ -5432,7 +5240,7 @@ const DEFAULT_LISTINGS = [];
   }
   function addCategoryAdmin() {
     const name = document.getElementById('admin-cat-new-name').value.trim();
-    const emoji = document.getElementById('admin-cat-new-emoji').value.trim() || '📌';
+    const emoji = document.getElementById('admin-cat-new-emoji').value.trim() || '';
     if (name.length < 2) { showToast('Enter a category name.', 'error'); return; }
     if (CATEGORIES.some(x => x.name.toLowerCase() === name.toLowerCase())) { showToast('This category already exists.', 'error'); return; }
     const oldNames = CATEGORIES.map(x => x.name);
@@ -5448,18 +5256,18 @@ const DEFAULT_LISTINGS = [];
   // ---------- LIVE WEATHER (Open-Meteo, free, no API key) ----------
   let lastWeatherCity = null;
   const WMO = (c) => {
-    if (c === 0) return ['☀️', 'Clear sky'];
-    if (c === 1) return ['🌤️', 'Mostly clear'];
-    if (c === 2) return ['⛅', 'Partly cloudy'];
-    if (c === 3) return ['☁️', 'Overcast'];
-    if (c === 45 || c === 48) return ['🌫️', 'Fog'];
-    if (c >= 51 && c <= 57) return ['🌦️', 'Drizzle'];
-    if (c >= 61 && c <= 67) return ['🌧️', 'Rain'];
-    if (c >= 71 && c <= 77) return ['❄️', 'Snow'];
-    if (c >= 80 && c <= 82) return ['🌧️', 'Rain showers'];
-    if (c === 85 || c === 86) return ['❄️', 'Snow showers'];
-    if (c >= 95) return ['⛈️', 'Thunderstorm'];
-    return ['🌡️', 'Weather'];
+    if (c === 0) return ['fa-sun', 'Clear sky'];
+    if (c === 1) return ['fa-cloud-sun', 'Mostly clear'];
+    if (c === 2) return ['fa-cloud-sun', 'Partly cloudy'];
+    if (c === 3) return ['fa-cloud', 'Overcast'];
+    if (c === 45 || c === 48) return ['fa-smog', 'Fog'];
+    if (c >= 51 && c <= 57) return ['fa-cloud-sun-rain', 'Drizzle'];
+    if (c >= 61 && c <= 67) return ['fa-cloud-rain', 'Rain'];
+    if (c >= 71 && c <= 77) return ['fa-snowflake', 'Snow'];
+    if (c >= 80 && c <= 82) return ['fa-cloud-rain', 'Rain showers'];
+    if (c === 85 || c === 86) return ['fa-snowflake', 'Snow showers'];
+    if (c >= 95) return ['fa-cloud-bolt', 'Thunderstorm'];
+    return ['fa-temperature-half', 'Weather'];
   };
   async function getCityCoords(city) {
     if (/^tinsukia$/i.test(city)) return { lat: 27.4922, lon: 95.3468 };
@@ -5491,26 +5299,22 @@ const DEFAULT_LISTINGS = [];
       const [ce, ct] = WMO(cur.weather_code);
       const dayCard = (i) => {
         const [e, t] = WMO(d.weather_code[i]);
-        const label = i === 1 ? 'Tomorrow' : new Date(d.time[i] + 'T12:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
-        return `<div class="bg-black/20 rounded-lg p-2">
-          <p class="text-[10px] font-bold text-sky-300">${label}</p>
-          <p class="text-2xl leading-none my-1">${e}</p>
-          <p class="text-[11px] font-extrabold text-white">${Math.round(d.temperature_2m_max[i])}° <span class="text-slate-400 font-semibold">/ ${Math.round(d.temperature_2m_min[i])}°</span></p>
-          <p class="text-[10px] text-slate-300">${t}</p>
-          <p class="text-[10px] text-sky-300">☔ ${d.precipitation_probability_max[i] ?? 0}%</p>
+        const label = i === 1 ? 'Tomorrow' : new Date(d.time[i] + 'T12:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric' });
+        return `<div class="ns-wx">
+          <p class="ns-wx-day">${label}</p>
+          <p class="ns-wx-temp">${Math.round(d.temperature_2m_max[i])}° <small>${Math.round(d.temperature_2m_min[i])}°</small></p>
+          <p class="ns-wx-desc"><i class="fa-solid ${e}"></i>${d.precipitation_probability_max[i] ?? 0}% rain</p>
         </div>`;
       };
-      body.innerHTML = `<div class="bg-sky-500/15 border border-sky-400/30 rounded-lg p-2">
-          <p class="text-[10px] font-bold text-sky-300">Now</p>
-          <p class="text-2xl leading-none my-1">${ce}</p>
-          <p class="text-base font-extrabold text-white">${Math.round(cur.temperature_2m)}°C</p>
-          <p class="text-[10px] text-slate-300">${ct}</p>
-          <p class="text-[10px] text-slate-400">💧${cur.relative_humidity_2m}% · 💨${Math.round(cur.wind_speed_10m)} km/h</p>
+      body.innerHTML = `<div class="ns-wx">
+          <p class="ns-wx-day">Now</p>
+          <p class="ns-wx-temp">${Math.round(cur.temperature_2m)}°C</p>
+          <p class="ns-wx-desc"><i class="fa-solid ${ce}"></i>${ct}</p>
         </div>` + dayCard(1) + dayCard(2);
       const up = document.getElementById('weather-updated');
-      if (up) up.textContent = 'Updated ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + ' • Feels like ' + Math.round(cur.apparent_temperature) + '°C';
+      if (up) up.textContent = 'Feels like ' + Math.round(cur.apparent_temperature) + '°C · humidity ' + cur.relative_humidity_2m + '% · updated ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
     } catch (e) {
-      body.innerHTML = '<p class="col-span-3 text-[11px] text-slate-300 py-3">Live weather is unavailable right now. Tap “Details ↗” for the Google forecast.</p>';
+      body.innerHTML = '<p class="ns-meta" style="grid-column:1/-1">Weather is unavailable right now. Open the forecast for details</p>';
     }
   }
 
@@ -5569,7 +5373,7 @@ const DEFAULT_LISTINGS = [];
     const cards = [['Services', listings.length], ['Job Seekers', jobSeekers.length], ['Blood / Help Forms', welfareSubmissions.length], ['Backup Size', Math.max(1, Math.round(bytes / 1024)) + ' KB']];
     stats.innerHTML = cards.map(c => `<div class="bg-darkcard border border-darkborder rounded-xl p-3"><p class="text-slate-400 text-[11px]">${c[0]}</p><p class="text-lg font-extrabold text-white">${c[1]}</p></div>`).join('');
     let t = null; try { t = localStorage.getItem(BACKUP_META_KEY); } catch (e) {}
-    last.textContent = t ? 'Last backup downloaded: ' + new Date(t).toLocaleString('en-IN') : '⚠️ No backup has been downloaded yet.';
+    last.textContent = t ? 'Last backup downloaded: ' + new Date(t).toLocaleString('en-IN') : 'No backup has been downloaded yet.';
   }
 
   // ---------- ADMIN: PORTAL COUNTS (inside Analytics) ----------
@@ -5698,7 +5502,7 @@ const DEFAULT_LISTINGS = [];
   }
   function renderSecurityStatus() {
     const el = document.getElementById('sec-status');
-    if (el) el.textContent = adminPwIsCustom() ? '✅ Admin password is set.' : '⚠️ No admin password yet.';
+    if (el) el.textContent = adminPwIsCustom() ? 'Admin password is set.' : 'No admin password yet.';
   }
   function changeAdminPassword() {
     const cur = document.getElementById('sec-current').value;
@@ -5774,7 +5578,7 @@ const DEFAULT_LISTINGS = [];
     if (!bar || !sel) return;
     const cat = sel.value;
     if (!cat || cat === 'ALL') { bar.classList.add('hidden'); return; }
-    bar.innerHTML = `<a href="https://www.google.com/maps/search/${encodeURIComponent(cat + ' in ' + activeCity)}" target="_blank" rel="noopener noreferrer" class="inline-block bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-4 py-2 rounded-xl">🗺️ View ${analyticsEscapeHtml(cat)} on Google Maps ↗</a>`;
+    bar.innerHTML = `<a href="https://www.google.com/maps/search/${encodeURIComponent(cat + ' in ' + activeCity)}" target="_blank" rel="noopener noreferrer" class="inline-block bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-4 py-2 rounded-xl"><i class="fa-solid fa-map ns-i" aria-hidden="true"></i> View ${analyticsEscapeHtml(cat)} on Google Maps ↗</a>`;
     bar.classList.remove('hidden');
   }
   (function () { const f = window.renderDirectory; if (typeof f === 'function') window.renderDirectory = function () { const r = f.apply(this, arguments); updateDirMapLink(); return r; }; })();
@@ -5789,12 +5593,12 @@ const DEFAULT_LISTINGS = [];
     const sel = (label, key, opts, cur) => `<div><label class="block text-xs font-bold text-slate-300 mb-1">${label}</label><select data-k="${key}" class="apna-input w-full px-3 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white">${opts.map(o => `<option value="${E(o[0])}" ${String(o[0]) === String(cur) ? 'selected' : ''}>${E(o[1])}</option>`).join('')}</select></div>`;
     let title, fields;
     if (type === 'listing') {
-      const cats = CATEGORIES.map(c => [c.name, c.emoji + ' ' + c.name]);
+      const cats = CATEGORIES.map(c => [c.name, c.name]);
       if (!cats.some(c => c[0] === item.category)) cats.unshift([item.category, item.category]);
-      title = '✏️ Edit Service Profile';
+      title = 'Edit Service Profile';
       fields = [inp('Name', 'name'), sel('Category', 'category', cats, item.category), inp('Sub-category / Specialty', 'subCategory'), inp('Provider / Company (if any)', 'providerName'), inp('Locality / Address', 'locality'), inp('Phone', 'phone', 'tel'), inp('Google Maps Link', 'mapLink', 'url'), area('Description', 'bio'), sel('Status', 'status', [['approved', 'Approved (live)'], ['pending', 'Pending review']], item.status)];
     } else {
-      title = '✏️ Edit Job Seeker Profile';
+      title = 'Edit Job Seeker Profile';
       fields = [inp('Name', 'name'), inp('Phone', 'phone', 'tel'), inp('Address', 'address'), inp('Qualification', 'qualification'), sel('Driving Licence', 'drivingLicence', [['Yes', 'Yes'], ['No', 'No']], item.drivingLicence), inp('Languages', 'languages'), area('Past job info', 'pastJobInfo'), inp('Experience (years)', 'experienceYears', 'number'), sel('Currently doing a job?', 'doingJobNow', [['false', 'No — available'], ['true', 'Yes — employed']], String(!!item.doingJobNow)), sel('Status', 'status', [['approved', 'Approved (live)'], ['pending', 'Pending review']], item.status)];
     }
     let modal = document.getElementById('admin-edit-modal');
@@ -5832,15 +5636,7 @@ const DEFAULT_LISTINGS = [];
   // ================== HIGHLIGHTS SCROLL BAR ==================
   const HL_KEY = 'nagarsaathi_highlights_v1';
   (function () { const st = document.createElement('style'); st.textContent = `
-    .ns-ticker{display:flex;align-items:stretch;border-radius:12px;overflow:hidden;background:linear-gradient(90deg,#9a3412,#b45309);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-    .ns-ticker-label{flex:none;padding:8px 12px;background:rgba(0,0,0,.28);font:800 11px sans-serif;letter-spacing:.06em;display:flex;align-items:center;white-space:nowrap}
-    .ns-ticker-track{flex:1;overflow:hidden;position:relative}
-    .ns-ticker-inner{display:inline-block;white-space:nowrap;padding:9px 0 9px 100%;animation:nsTick var(--dur,30s) linear infinite;font:600 13px sans-serif}
-    .ns-ticker-track:hover .ns-ticker-inner,.ns-ticker-track:active .ns-ticker-inner{animation-play-state:paused}
-    .ns-ticker-inner a{color:#fde68a;text-decoration:underline}
-    .ns-ticker-inner .sep{margin:0 20px;opacity:.7}
-    @keyframes nsTick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-    @media (prefers-reduced-motion:reduce){.ns-ticker-inner{animation:none;padding-left:0}.ns-ticker-track{overflow-x:auto}}`; document.head.appendChild(st); })();
+    `; document.head.appendChild(st); })();
   function getHighlights() { try { return JSON.parse(localStorage.getItem(HL_KEY)) || []; } catch (e) { return []; } }
   function setHighlights(a) { try { localStorage.setItem(HL_KEY, JSON.stringify(a)); } catch (e) { showToast('Could not save highlights.', 'error'); } }
   function liveHighlights() { const today = new Date().toLocaleDateString('en-CA'); return getHighlights().filter(h => h.active !== false && (!h.until || h.until >= today)); }
@@ -5959,7 +5755,7 @@ const DEFAULT_LISTINGS = [];
     sum.innerHTML = all.length ? `<span class="text-amber-400 font-extrabold text-sm">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5 - Math.round(avg))}</span> <strong class="text-white">${avg.toFixed(1)}</strong> / 5 • ${all.length} verified review${all.length === 1 ? '' : 's'}` : 'Be the first to review NagarSaathi.';
     list.innerHTML = all.slice().sort((a, b) => b.ts - a.ts).slice(0, 30).map(r => `
       <div class="bg-darkcard border border-darkborder rounded-xl p-3">
-        <div class="flex items-center justify-between gap-2"><span class="text-amber-400 text-sm">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span><span class="text-[10px] text-emerald-400 font-bold">✔ Verified email</span></div>
+        <div class="flex items-center justify-between gap-2"><span class="text-amber-400 text-sm">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span><span class="text-[10px] text-emerald-400 font-bold"><i class="fa-solid fa-check ns-i" aria-hidden="true"></i> Verified email</span></div>
         <p class="text-xs text-slate-200 mt-1 break-words">${E(r.text)}</p>
         <p class="text-[10px] text-slate-500 mt-1">${E(r.name)} • ${new Date(r.ts).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
       </div>`).join('');
@@ -5972,14 +5768,14 @@ const DEFAULT_LISTINGS = [];
     if (loggedInUser && loggedInUser.verified) {
       const mine = nsGet(SR_KEY, []).find(r => r.email === loggedInUser.email);
       srRating = mine ? mine.rating : 0;
-      box.innerHTML = `<p class="text-xs text-emerald-400 font-semibold mb-2">✔ Verified: ${E(loggedInUser.name)} (${E(maskEmail(loggedInUser.email))}) <button onclick="handleEmailLogout()" class="ml-2 text-rose-400 underline">Not you?</button></p>
+      box.innerHTML = `<p class="text-xs text-emerald-400 font-semibold mb-2"><i class="fa-solid fa-check ns-i" aria-hidden="true"></i> Verified: ${E(loggedInUser.name)} (${E(maskEmail(loggedInUser.email))}) <button onclick="handleEmailLogout()" class="ml-2 text-rose-400 underline">Not you?</button></p>
         <div id="sr-stars" class="flex gap-1 mb-2">${[1, 2, 3, 4, 5].map(n => `<button type="button" onclick="setSrRating(${n})" data-n="${n}" class="text-2xl leading-none ${n <= srRating ? 'text-amber-400' : 'text-slate-600'}">★</button>`).join('')}</div>
         <textarea id="sr-text" rows="3" maxlength="400" placeholder="Write your feedback about NagarSaathi…" class="apna-input w-full px-3 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white">${mine ? E(mine.text) : ''}</textarea>
         <button onclick="postSiteReview()" class="mt-2 w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-sm">${mine ? 'Update My Review' : 'Post Review'}</button>`;
     } else {
       box.innerHTML = `<p class="text-xs text-slate-300 mb-2">${loggedInUser ? 'Your email is not verified. ' : ''}Sign in with a verified email to post a review. On mobile, just choose the Google account already signed in on your phone.</p>
         <div id="sr-google-btn" class="mb-2"></div>
-        <button onclick="openEmailLoginModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl">👤 Sign in to review</button>`;
+        <button onclick="openEmailLoginModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl"><i class="fa-solid fa-user ns-i" aria-hidden="true"></i> Sign in to review</button>`;
       mountGoogleButtons(false);
     }
   }
@@ -6001,7 +5797,7 @@ const DEFAULT_LISTINGS = [];
   function renderAdminReviews() {
     const E = analyticsEscapeHtml;
     const st = document.getElementById('gcid-status'), inp = document.getElementById('gcid-input');
-    if (st) { const c = getGoogleClientId(); st.innerHTML = c ? '<span class="text-emerald-400">✅ Verified Google sign-in is ACTIVE.</span>' : '<span class="text-amber-300">⚠️ Not active: visitors can only use basic (unverified) email login, which cannot post reviews.</span>'; if (inp && !inp.value) inp.value = c; }
+    if (st) { const c = getGoogleClientId(); st.innerHTML = c ? '<span class="text-emerald-400"><i class="fa-solid fa-circle-check ns-i" aria-hidden="true"></i> Verified Google sign-in is ACTIVE.</span>' : '<span class="text-amber-300"><i class="fa-solid fa-triangle-exclamation ns-i" aria-hidden="true"></i> Not active: visitors can only use basic (unverified) email login, which cannot post reviews.</span>'; if (inp && !inp.value) inp.value = c; }
     const box = document.getElementById('admin-reviews-list');
     if (!box) return;
     const arr = nsGet(SR_KEY, []).slice().sort((a, b) => b.ts - a.ts);
@@ -6041,7 +5837,7 @@ const DEFAULT_LISTINGS = [];
         <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-[11px] font-bold ${x.read ? 'text-slate-400' : 'text-sky-300'}">${E(x.type)}${x.read ? '' : ' • NEW'}</span><span class="text-[10px] text-slate-500">${new Date(x.ts).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span></div>
         <p class="text-xs text-slate-200 mt-1 break-words whitespace-pre-wrap">${E(x.text)}</p>
         <p class="text-[10px] text-slate-500 mt-1">${E(x.name || 'Anonymous')}${x.contact ? ' • ' + E(x.contact) : ''}</p>
-        <div class="flex gap-3 mt-2"><button onclick="toggleSuggestionRead('${x.id}')" class="text-xs font-bold text-emerald-400 hover:underline">${x.read ? 'Mark unread' : '✔ Mark read'}</button><button onclick="deleteSuggestion('${x.id}')" class="text-xs font-bold text-rose-400 hover:underline">Delete</button></div></div>`).join('') : '<p class="text-xs text-slate-400">No suggestions to show.</p>';
+        <div class="flex gap-3 mt-2"><button onclick="toggleSuggestionRead('${x.id}')" class="text-xs font-bold text-emerald-400 hover:underline">${x.read ? 'Mark unread' : '<i class="fa-solid fa-check ns-i" aria-hidden="true"></i> Mark read'}</button><button onclick="deleteSuggestion('${x.id}')" class="text-xs font-bold text-rose-400 hover:underline">Delete</button></div></div>`).join('') : '<p class="text-xs text-slate-400">No suggestions to show.</p>';
   }
   function toggleSuggestionRead(id) { const a = nsGet(SUG_KEY, []); const x = a.find(o => o.id === id); if (!x) return; x.read = !x.read; nsSet(SUG_KEY, a); renderAdminSuggestions(); }
   function deleteSuggestion(id) { const a = nsGet(SUG_KEY, []); nsSet(SUG_KEY, a.filter(o => o.id !== id)); logAdmin('Deleted suggestion', id); renderAdminSuggestions(); }
@@ -6308,7 +6104,7 @@ const DEFAULT_LISTINGS = [];
 
     if (topBarEl && emergencyContacts.length > 0) {
 
-      topBarEl.textContent = emergencyContacts.slice(0, 3).map(e => `${e.number} (${e.label})`).join(' • ');
+      topBarEl.textContent = emergencyContacts.slice(0, 3).map(e => `${e.number} ${e.label}`).join(' · ');
 
     }
 
@@ -6317,13 +6113,7 @@ const DEFAULT_LISTINGS = [];
     if (topHomePills && emergencyContacts.length > 0) {
 
       topHomePills.innerHTML = emergencyContacts.slice(0, 4).map(em => `
-
-        <a href="tel:${em.number.replace(/[^0-9+]/g, '')}" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
-
-          <span>📞 ${em.label}: <span class="text-amber-300">${em.number}</span></span>
-
-        </a>
-
+        <a href="tel:${em.number.replace(/[^0-9+]/g, '')}" class="ns-sos-row"><span class="ns-sos-label">${em.label}</span><span class="ns-sos-num">${em.number}</span><span class="ns-sos-call" aria-hidden="true"><i class="fa-solid fa-phone"></i></span></a>
       `).join('');
 
     }
@@ -6350,13 +6140,13 @@ const DEFAULT_LISTINGS = [];
 
       return `
 
-        <a href="tel:${em.number.replace(/[^0-9+]/g, '')}" class="apna-card bg-darkcard border ${accent} rounded-xl p-3.5 transition-all flex flex-col justify-between h-full hover:scale-[1.01]">
+        <a href="tel:${em.number.replace(/[^0-9+]/g, '')}" class="apna-card bg-darkcard border rounded-xl p-4 transition flex flex-col justify-between h-full">
 
           <div>
 
-            <span class="text-[11px] font-bold uppercase tracking-wider block">${em.label}</span>
+            <span class="text-sm text-slate-400 block">${em.label}</span>
 
-            <span class="apna-text-main text-xl sm:text-2xl font-display font-extrabold text-white mt-0.5 block">${em.number}</span>
+            <span class="apna-text-main ns-num text-xl sm:text-2xl text-white mt-0.5 block">${em.number}</span>
 
           </div>
 
@@ -6364,7 +6154,7 @@ const DEFAULT_LISTINGS = [];
 
             <span class="truncate">${em.dept}</span>
 
-            <span class="text-emerald-400 font-bold shrink-0">📞 Call</span>
+            <span class="text-emerald-400 font-bold shrink-0"><i class="fa-solid fa-phone ns-i" aria-hidden="true"></i> Call</span>
 
           </div>
 
@@ -6391,7 +6181,7 @@ const DEFAULT_LISTINGS = [];
     top.innerHTML = slots.map((ad, i) => ad ? `
       <div class="apna-card bg-darkcard rounded-2xl overflow-hidden border border-darkborder shadow-sm flex flex-col justify-between h-full">
         <div class="relative w-full h-32 sm:h-36 bg-slate-900 overflow-hidden">
-          <img src="${E(ad.imageUrl)}" alt="${E(ad.title)}" onerror="this.src='https://placehold.co/900x260/1e2630/34d399?text=ADVERTISE+IN+TINSUKIA'" class="w-full h-full object-cover">
+          <img src="${E(ad.imageUrl)}" alt="${E(ad.title)}" onerror="this.onerror=null;this.style.visibility='hidden'" class="w-full h-full object-cover">
           <span class="absolute top-2.5 right-2.5 bg-black/75 text-amber-400 text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">Ad</span>
         </div>
         <div class="p-3 flex items-center justify-between gap-2">
@@ -6464,7 +6254,7 @@ const DEFAULT_LISTINGS = [];
 
             <div class="relative h-16 rounded-lg overflow-hidden border border-darkborder bg-darksurface">
 
-              <img src="${src}" alt="${item.name} photo ${i + 1}" onerror="this.src='https://placehold.co/300x200/1e2630/34d399?text=PHOTO'" class="w-full h-full object-cover" />
+              <img src="${src}" alt="${item.name} photo ${i + 1}" onerror="this.onerror=null;this.style.visibility='hidden'" class="w-full h-full object-cover" />
 
               ${i === 2 && item.photos.length > 3 ? `<span class="absolute inset-0 bg-black/65 text-white text-[11px] font-extrabold flex items-center justify-center">+${item.photos.length - 3}</span>` : ''}
 
@@ -6502,7 +6292,7 @@ const DEFAULT_LISTINGS = [];
 
             <div class="flex flex-col items-end shrink-0">
 
-              <span class="text-[11px] font-bold text-emerald-400">✔ Verified</span>
+              <span class="text-[11px] font-bold text-emerald-400"><i class="fa-solid fa-check ns-i" aria-hidden="true"></i> Verified</span>
 
               ${ratingBadge}
 
@@ -6518,7 +6308,7 @@ const DEFAULT_LISTINGS = [];
 
           <h3 class="apna-text-main font-extrabold text-white text-base leading-snug mb-1">${item.name}</h3>
 
-          <p class="apna-text-muted text-xs font-medium text-slate-400 mb-2">📍 ${item.locality}, ${item.city || activeCity}</p>
+          <p class="apna-text-muted text-xs font-medium text-slate-400 mb-2"><i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i> ${item.locality}, ${item.city || activeCity}</p>
 
           <p class="apna-text-sub text-xs text-slate-300 line-clamp-2 mb-4 leading-relaxed">${item.bio}</p>
 
@@ -6534,8 +6324,8 @@ const DEFAULT_LISTINGS = [];
 
           </button>
 
-          ${!item.phone ? '' : `<a href="tel:${item.phone}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-3.5 rounded-xl transition shrink-0">📞 Call</a>`}
-          <a href="${analyticsEscapeHtml(mapUrlFor(item))}" target="_blank" rel="noopener noreferrer" title="Open in Maps" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition shrink-0">📍 Map</a>
+          ${!item.phone ? '' : `<a href="tel:${item.phone}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-3.5 rounded-xl transition shrink-0"><i class="fa-solid fa-phone ns-i" aria-hidden="true"></i> Call</a>`}
+          <a href="${analyticsEscapeHtml(mapUrlFor(item))}" target="_blank" rel="noopener noreferrer" title="Open in Maps" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition shrink-0"><i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i> Map</a>
 
         </div>
 
@@ -6551,9 +6341,9 @@ const DEFAULT_LISTINGS = [];
 
     const statusBadge = js.doingJobNow
 
-      ? `<span class="text-[11px] font-bold text-sky-400 bg-sky-500/15 border border-sky-500/30 px-2.5 py-0.5 rounded-full shrink-0">💼 Doing Job Now</span>`
+      ? `<span class="text-[11px] font-bold text-sky-400 bg-sky-500/15 border border-sky-500/30 px-2.5 py-0.5 rounded-full shrink-0"><i class="fa-solid fa-briefcase ns-i" aria-hidden="true"></i> Doing Job Now</span>`
 
-      : `<span class="text-[11px] font-bold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full shrink-0">⚡ Idle / Available</span>`;
+      : `<span class="text-[11px] font-bold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full shrink-0"><i class="fa-solid fa-bolt ns-i" aria-hidden="true"></i> Idle / Available</span>`;
 
 
 
@@ -6587,7 +6377,7 @@ const DEFAULT_LISTINGS = [];
 
           <h3 class="apna-text-main font-extrabold text-white text-base leading-snug mb-1">${js.name}</h3>
 
-          <p class="apna-text-muted text-xs text-slate-400 mb-2.5 line-clamp-1">📍 ${js.address}</p>
+          <p class="apna-text-muted text-xs text-slate-400 mb-2.5 line-clamp-1"><i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i> ${js.address}</p>
 
 
 
@@ -6597,7 +6387,7 @@ const DEFAULT_LISTINGS = [];
 
             <span class="apna-subbox text-[11px] font-medium text-slate-300 bg-darksurface border border-darkborder px-2 py-0.5 rounded line-clamp-1">
 
-              🗣️ ${js.languages}
+              ${js.languages}
 
             </span>
 
@@ -6625,7 +6415,7 @@ const DEFAULT_LISTINGS = [];
 
           <a href="tel:${js.phone}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-3.5 rounded-xl transition shrink-0">
 
-            📞 Hire / Call
+            Hire / Call
 
           </a>
 
@@ -6657,7 +6447,7 @@ const DEFAULT_LISTINGS = [];
 
             <span class="text-[10px] font-extrabold text-emerald-400 bg-emerald-500/15 px-2.5 py-0.5 rounded-full shrink-0">
 
-              ✔ Official
+              Official
 
             </span>
 
@@ -6669,11 +6459,11 @@ const DEFAULT_LISTINGS = [];
 
           <p class="text-xs font-semibold text-emerald-400 mb-2">${sc.category}</p>
 
-          <p class="apna-text-sub text-xs text-slate-300 mb-2 leading-relaxed">📍 ${sc.address}</p>
+          <p class="apna-text-sub text-xs text-slate-300 mb-2 leading-relaxed"><i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i> ${sc.address}</p>
 
           <p class="apna-subbox text-[11px] text-slate-400 bg-darksurface px-3 py-1.5 rounded-lg border border-darkborder mb-4">
 
-            🕒 ${sc.hours}
+            ${sc.hours}
 
           </p>
 
@@ -6687,7 +6477,7 @@ const DEFAULT_LISTINGS = [];
 
           <a href="tel:${sc.phone.replace(/[^0-9+]/g, '')}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2 px-3 rounded-xl transition shrink-0">
 
-            📞 Call
+            Call
 
           </a>
 
@@ -6733,7 +6523,7 @@ const DEFAULT_LISTINGS = [];
 
         <div class="pt-3 border-t border-darkborder flex items-center justify-between text-xs">
 
-          <span class="font-bold text-slate-300 truncate">📰 ${news.source}</span>
+          <span class="font-bold text-slate-300 truncate"><i class="fa-solid fa-newspaper ns-i" aria-hidden="true"></i> ${news.source}</span>
 
           <span class="font-bold text-emerald-400 shrink-0">Read Link ↗</span>
 
@@ -6812,7 +6602,7 @@ const DEFAULT_LISTINGS = [];
 
           <p class="text-xs text-slate-400 mt-1 mb-4">Start building the ${activeCity} directory by clicking List Service or registering as a Contributor!</p>
 
-          <button onclick="openServiceModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl">➕ List First Service</button>
+          <button onclick="openServiceModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl"><i class="fa-solid fa-plus ns-i" aria-hidden="true"></i> List First Service</button>
 
         </div>`
 
@@ -6946,7 +6736,7 @@ const DEFAULT_LISTINGS = [];
 
         <div class="rounded-xl overflow-hidden border border-darkborder bg-darkcard">
 
-          <img src="${selectedAd.imageUrl}" alt="${selectedAd.title}" onerror="this.src='https://placehold.co/800x240/1e2630/34d399?text=SPONSORED+POSTER'" class="w-full h-32 object-cover" />
+          <img src="${selectedAd.imageUrl}" alt="${selectedAd.title}" onerror="this.onerror=null;this.style.visibility='hidden'" class="w-full h-32 object-cover" />
 
           <div class="p-3 flex items-center justify-between gap-2">
 
@@ -7025,7 +6815,7 @@ const DEFAULT_LISTINGS = [];
 
         ${schoolHeaderBadge}
 
-        <span class="bg-emerald-500 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full">✔ Verified</span>
+        <span class="bg-emerald-500 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-check ns-i" aria-hidden="true"></i> Verified</span>
 
         <span class="bg-amber-500/20 text-amber-300 border border-amber-400/40 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
 
@@ -7037,10 +6827,10 @@ const DEFAULT_LISTINGS = [];
 
       <div class="flex items-start justify-between gap-2">
         <h2 class="text-xl font-extrabold">${item.name}</h2>
-        <button type="button" onclick="shareProfile('listing', '${item.id}', ${JSON.stringify(item.name).replace(/"/g, '&quot;')}, '${item.category}')" class="shrink-0 bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1.5 rounded-lg">🔗 Share</button>
+        <button type="button" onclick="shareProfile('listing', '${item.id}', ${JSON.stringify(item.name).replace(/"/g, '&quot;')}, '${item.category}')" class="shrink-0 bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1.5 rounded-lg"><i class="fa-solid fa-link ns-i" aria-hidden="true"></i> Share</button>
       </div>
 
-      <p class="text-emerald-200 text-xs mt-1">📍 ${item.locality}, ${item.city || activeCity}, Assam</p>
+      <p class="text-emerald-200 text-xs mt-1"><i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i> ${item.locality}, ${item.city || activeCity}, Assam</p>
 
     `;
 
@@ -7058,7 +6848,7 @@ const DEFAULT_LISTINGS = [];
 
             ${item.photos.map((src, idx) => `
 
-              <img src="${src}" alt="${item.name} photo ${idx + 1}" onerror="this.src='https://placehold.co/400x260/1e2630/34d399?text=PHOTO'" class="w-full h-28 object-cover rounded-xl border border-darkborder bg-darkcard" />
+              <img src="${src}" alt="${item.name} photo ${idx + 1}" onerror="this.onerror=null;this.style.visibility='hidden'" class="w-full h-28 object-cover rounded-xl border border-darkborder bg-darkcard" />
 
             `).join('')}
 
@@ -7105,13 +6895,13 @@ const DEFAULT_LISTINGS = [];
       ${catKey(item.category) === 'Courier Services' ? `<div class="bg-cyan-950/40 p-3.5 rounded-xl border border-cyan-500/30 text-xs"><strong>Parcel pickup from client location:</strong> ${item.courierClientPickup || 'Not specified'}</div>` : ''}
       ${item.providerName && PROVIDER_CONFIG[catKey(item.category)] ? `<div class="bg-sky-950/40 p-3.5 rounded-xl border border-sky-500/30 text-xs"><strong>${PROVIDER_CONFIG[catKey(item.category)].short}:</strong> ${analyticsEscapeHtml(item.providerName)}</div>` : ''}
       ${item.bio ? `<p class="apna-text-sub text-xs sm:text-sm text-slate-300 leading-relaxed">${item.bio}</p>` : ''}
-      <a href="${analyticsEscapeHtml(mapUrlFor(item))}" target="_blank" rel="noopener noreferrer" class="block bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 px-4 rounded-xl text-center text-xs sm:text-sm transition">📍 ${item.mapLink ? 'Open Location in Google Maps' : 'Find on Google Maps'}</a>
+      <a href="${analyticsEscapeHtml(mapUrlFor(item))}" target="_blank" rel="noopener noreferrer" class="block bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 px-4 rounded-xl text-center text-xs sm:text-sm transition"><i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i> ${item.mapLink ? 'Open Location in Google Maps' : 'Find on Google Maps'}</a>
 
       <div class="flex flex-wrap gap-3 pt-1">
 
-        ${!item.phone ? '' : `<a href="tel:${item.phone}" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl text-center text-xs sm:text-sm transition">📞 Call Now (${item.phone})</a>`}
+        ${!item.phone ? '' : `<a href="tel:${item.phone}" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl text-center text-xs sm:text-sm transition"><i class="fa-solid fa-phone ns-i" aria-hidden="true"></i> Call Now (${item.phone})</a>`}
 
-        ${!item.phone ? '' : `<a href="https://wa.me/91${item.phone.replace(/\D/g, '')}?text=${encodeURIComponent('Hello ' + item.name + ', I found your profile on NagarSaathi.') }" target="_blank" rel="noopener" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 px-4 rounded-xl text-center text-xs sm:text-sm transition">💬 WhatsApp</a>`}
+        ${!item.phone ? '' : `<a href="https://wa.me/91${item.phone.replace(/\D/g, '')}?text=${encodeURIComponent('Hello ' + item.name + ', I found your profile on NagarSaathi.') }" target="_blank" rel="noopener" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 px-4 rounded-xl text-center text-xs sm:text-sm transition"><i class="fa-solid fa-comment ns-i" aria-hidden="true"></i> WhatsApp</a>`}
 
       </div>
 
@@ -7185,7 +6975,7 @@ const DEFAULT_LISTINGS = [];
 
         <div class="bg-darkcard border border-amber-500/40 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
 
-          <p class="text-xs text-slate-300">🔐 <strong>Email ID login required</strong> to rate and leave a review.</p>
+          <p class="text-xs text-slate-300"><i class="fa-solid fa-lock ns-i" aria-hidden="true"></i> <strong>Email ID login required</strong> to rate and leave a review.</p>
 
           <button type="button" onclick="openEmailLoginModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-lg shrink-0">
 
@@ -7229,7 +7019,7 @@ const DEFAULT_LISTINGS = [];
 
       <div class="flex items-center justify-between">
 
-        <h3 class="apna-text-main text-sm font-extrabold text-white">⭐ Ratings & Citizen Reviews (${reviews.length})</h3>
+        <h3 class="apna-text-main text-sm font-extrabold text-white"><i class="fa-solid fa-star ns-i" aria-hidden="true"></i> Ratings & Citizen Reviews (${reviews.length})</h3>
 
       </div>
 
@@ -7469,11 +7259,11 @@ const DEFAULT_LISTINGS = [];
 
         <div class="pt-3 border-t border-darkborder space-y-1 text-xs text-slate-400">
 
-          <p>📍 <strong>Location:</strong> ${item.location}</p>
+          <p><strong>Location:</strong> ${item.location}</p>
 
-          <p>🕒 <strong>Timings:</strong> ${item.timing}</p>
+          <p><strong>Timings:</strong> ${item.timing}</p>
 
-          <p>📞 <strong>Info:</strong> ${item.contact}</p>
+          <p><strong>Info:</strong> ${item.contact}</p>
 
         </div>
 
@@ -7912,7 +7702,7 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
               <span class="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">${p.category}</span>
 
-              <span class="text-xs text-slate-400">📍 ${p.area}, ${p.city || activeCity}</span>
+              <span class="text-xs text-slate-400"><i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i> ${p.area}, ${p.city || activeCity}</span>
 
             </div>
 
@@ -7930,7 +7720,7 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
             <button onclick="upvoteCommunityPost('${p.id}')" class="bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold px-3 py-1 rounded-lg transition">
 
-              👍 Support (${p.upvotes || 1})
+              Support (${p.upvotes || 1})
 
             </button>
 
@@ -8045,11 +7835,11 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
     const typeLabels = {
 
-      donate_blood: '🩸 Blood Donor',
+      donate_blood: 'Blood Donor',
 
-      need_blood: '🆘 Urgent Blood Request',
+      need_blood: 'Urgent Blood Request',
 
-      need_help: '🆘 Help Request'
+      need_help: 'Help Request'
 
     };
 
@@ -8124,10 +7914,10 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
       <div class="flex items-start justify-between gap-2">
         <h2 class="text-xl font-extrabold">${js.name}</h2>
-        <button type="button" onclick="shareProfile('jobseeker', '${js.id}', ${JSON.stringify(js.name).replace(/"/g, '&quot;')}, 'Job Seeker')" class="shrink-0 bg-black/15 hover:bg-black/25 text-slate-950 text-xs font-bold px-3 py-1.5 rounded-lg">🔗 Share</button>
+        <button type="button" onclick="shareProfile('jobseeker', '${js.id}', ${JSON.stringify(js.name).replace(/"/g, '&quot;')}, 'Job Seeker')" class="shrink-0 bg-black/15 hover:bg-black/25 text-slate-950 text-xs font-bold px-3 py-1.5 rounded-lg"><i class="fa-solid fa-link ns-i" aria-hidden="true"></i> Share</button>
       </div>
 
-      <p class="text-emerald-200 text-xs mt-1">📍 ${js.address}</p>
+      <p class="text-emerald-200 text-xs mt-1"><i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i> ${js.address}</p>
 
     `;
 
@@ -8183,13 +7973,13 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
         <a href="tel:${js.phone}" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl text-center text-xs sm:text-sm transition">
 
-          📞 Call Candidate (${js.phone})
+          Call Candidate (${js.phone})
 
         </a>
 
         <a href="https://wa.me/91${js.phone.replace(/\D/g, '')}?text=${encodeURIComponent('Hello ' + js.name + ', I saw your job seeker profile on NagarSaathi.')}" target="_blank" rel="noopener" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 px-4 rounded-xl text-center text-xs sm:text-sm transition">
 
-          💬 WhatsApp
+          WhatsApp
 
         </a>
 
@@ -8397,7 +8187,7 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
           <p class="text-xs font-bold text-cyan-400 mt-0.5">${c.handle}</p>
 
-          <p class="text-[11px] text-slate-400 mt-0.5">📍 ${c.area} • ${c.approvedCount} Approved Form${c.approvedCount === 1 ? '' : 's'}</p>
+          <p class="text-[11px] text-slate-400 mt-0.5"><i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i> ${c.area} • ${c.approvedCount} Approved Form${c.approvedCount === 1 ? '' : 's'}</p>
 
         </div>
 
@@ -8781,7 +8571,7 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
       pendingContainer.innerHTML = pendingItems.length === 0
 
-        ? `<div class="col-span-full bg-darkcard rounded-2xl border border-darkborder p-8 text-center text-sm text-slate-400">✔ No pending service verifications.</div>`
+        ? `<div class="col-span-full bg-darkcard rounded-2xl border border-darkborder p-8 text-center text-sm text-slate-400"><i class="fa-solid fa-check ns-i" aria-hidden="true"></i> No pending service verifications.</div>`
 
         : pendingItems.map(item => `
 
@@ -8801,7 +8591,7 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
               <p class="text-xs font-bold text-emerald-400 mb-1">${item.locality} • ${item.phone}</p>
 
-              ${item.contributorHandle ? `<p class="text-[11px] font-bold text-cyan-400 mb-2">🤝 Contributor: ${item.contributorHandle} (+10 Pts on Approval)</p>` : ''}
+              ${item.contributorHandle ? `<p class="text-[11px] font-bold text-cyan-400 mb-2"><i class="fa-solid fa-handshake ns-i" aria-hidden="true"></i> Contributor: ${item.contributorHandle} (+10 Pts on Approval)</p>` : ''}
 
               <p class="apna-text-sub text-xs text-slate-300 mb-4">${item.bio}</p>
 
@@ -8811,11 +8601,11 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
               <button onclick="approveListing('${item.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-3 rounded-xl text-xs transition">
 
-                ✔ Verify & Make Live
+                Verify & Make Live
 
               </button>
 
-              <button onclick="openAdminEdit('listing','${item.id}')" class="bg-sky-500/20 hover:bg-sky-600 text-sky-300 hover:text-white font-bold py-2 px-3 rounded-xl text-xs transition">✏️ Edit</button>
+              <button onclick="openAdminEdit('listing','${item.id}')" class="bg-sky-500/20 hover:bg-sky-600 text-sky-300 hover:text-white font-bold py-2 px-3 rounded-xl text-xs transition"><i class="fa-solid fa-pen ns-i" aria-hidden="true"></i> Edit</button>
           <button onclick="deleteListing('${item.id}')" class="bg-rose-500/20 hover:bg-rose-600 text-rose-300 hover:text-white font-bold py-2 px-3 rounded-xl text-xs transition">
 
                 Reject
@@ -8842,7 +8632,7 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
       pendingJobsContainer.innerHTML = pendingJobsList.length === 0
 
-        ? `<div class="col-span-full bg-darkcard rounded-2xl border border-darkborder p-8 text-center text-sm text-slate-400">✔ No pending Job Seeker applications.</div>`
+        ? `<div class="col-span-full bg-darkcard rounded-2xl border border-darkborder p-8 text-center text-sm text-slate-400"><i class="fa-solid fa-check ns-i" aria-hidden="true"></i> No pending Job Seeker applications.</div>`
 
         : pendingJobsList.map(js => `
 
@@ -8874,11 +8664,11 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
               <button onclick="approveJobSeeker('${js.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-3 rounded-xl text-xs transition">
 
-                ✔ Verify & Make Live
+                Verify & Make Live
 
               </button>
 
-              <button onclick="openAdminEdit('jobseeker','${js.id}')" class="bg-sky-500/20 hover:bg-sky-600 text-sky-300 hover:text-white font-bold py-2 px-3 rounded-xl text-xs transition">✏️ Edit</button>
+              <button onclick="openAdminEdit('jobseeker','${js.id}')" class="bg-sky-500/20 hover:bg-sky-600 text-sky-300 hover:text-white font-bold py-2 px-3 rounded-xl text-xs transition"><i class="fa-solid fa-pen ns-i" aria-hidden="true"></i> Edit</button>
           <button onclick="deleteJobSeeker('${js.id}')" class="bg-rose-500/20 hover:bg-rose-600 text-rose-300 hover:text-white font-bold py-2 px-3 rounded-xl text-xs transition">
 
                 Reject
@@ -8921,7 +8711,7 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
               <h4 class="apna-text-main font-extrabold text-white text-base">${w.name} ${w.bloodGroup ? `(${w.bloodGroup})` : ''}</h4>
 
-              <p class="text-xs text-emerald-400 font-bold mt-0.5">📞 <a href="tel:${w.phone}">${w.phone}</a> • 📍 ${w.address}</p>
+              <p class="text-xs text-emerald-400 font-bold mt-0.5"><i class="fa-solid fa-phone ns-i" aria-hidden="true"></i> <a href="tel:${w.phone}">${w.phone}</a> • <i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i> ${w.address}</p>
 
               ${w.extra ? `<p class="text-xs text-slate-300 mt-1"><strong>Info:</strong> ${w.extra}</p>` : ''}
 
@@ -8931,7 +8721,7 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
             <div class="pt-3 mt-3 border-t border-darkborder">
 
-              ${w.type === 'need_help' && !w.approved ? `<button onclick="approveWelfare('${w.id}')" class="w-full mb-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-1.5 rounded-lg transition">✔ Approve for Social Workers</button>` : ''}<button onclick="deleteWelfareSubmission('${w.id}')" class="w-full bg-rose-500/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold py-1.5 rounded-lg transition">Remove Record</button>
+              ${w.type === 'need_help' && !w.approved ? `<button onclick="approveWelfare('${w.id}')" class="w-full mb-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-1.5 rounded-lg transition"><i class="fa-solid fa-check ns-i" aria-hidden="true"></i> Approve for Social Workers</button>` : ''}<button onclick="deleteWelfareSubmission('${w.id}')" class="w-full bg-rose-500/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold py-1.5 rounded-lg transition">Remove Record</button>
 
             </div>
 
@@ -9001,7 +8791,7 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
               <p class="text-xs text-slate-400 mt-1">${sc.address}</p>
 
-              <p class="text-xs font-bold text-slate-300 mt-1">📞 ${sc.phone}</p>
+              <p class="text-xs font-bold text-slate-300 mt-1"><i class="fa-solid fa-phone ns-i" aria-hidden="true"></i> ${sc.phone}</p>
 
             </div>
 
@@ -9073,7 +8863,7 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
           <button onclick="openProfileModal('${item.id}')" class="text-xs font-bold text-emerald-400 hover:underline">Preview</button>
 
-          <button onclick="openAdminEdit('listing','${item.id}')" class="text-xs font-bold text-sky-400 hover:underline">✏️ Edit</button>
+          <button onclick="openAdminEdit('listing','${item.id}')" class="text-xs font-bold text-sky-400 hover:underline"><i class="fa-solid fa-pen ns-i" aria-hidden="true"></i> Edit</button>
           <button onclick="deleteListing('${item.id}')" class="text-xs font-bold text-rose-400 hover:underline">Remove</button>
 
         </td>
@@ -9100,7 +8890,7 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
           <button onclick="openJobSeekerProfileModal('${js.id}')" class="text-xs font-bold text-emerald-400 hover:underline">Preview</button>
 
-          <button onclick="openAdminEdit('jobseeker','${js.id}')" class="text-xs font-bold text-sky-400 hover:underline">✏️ Edit</button>
+          <button onclick="openAdminEdit('jobseeker','${js.id}')" class="text-xs font-bold text-sky-400 hover:underline"><i class="fa-solid fa-pen ns-i" aria-hidden="true"></i> Edit</button>
           <button onclick="deleteJobSeeker('${js.id}')" class="text-xs font-bold text-rose-400 hover:underline">Remove</button>
 
         </td>
@@ -9221,7 +9011,7 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
               <p class="text-xs font-bold text-cyan-400">${c.handle}</p>
 
-              <p class="text-xs text-slate-400 mt-0.5">📞 ${c.phone} • 📍 ${c.area}</p>
+              <p class="text-xs text-slate-400 mt-0.5"><i class="fa-solid fa-phone ns-i" aria-hidden="true"></i> ${c.phone} • <i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i> ${c.area}</p>
 
             </div>
 

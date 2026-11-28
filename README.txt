@@ -23,3 +23,14 @@ BEFORE PUBLISHING (so Google can find the site)
  2. Add your domain in Google Search Console (search.google.com/search-console), verify it, and submit sitemap.xml.
  3. Create a Google Business Profile for NagarSaathi (Tinsukia) and link the website.
  4. For verified reviews: create a Google OAuth Client ID (Admin -> Site Reviews explains the steps).
+
+STYLES
+ The page uses a prebuilt Tailwind file (public/assets/tailwind.css) and a self-hosted
+ Font Awesome copy (public/vendor/fontawesome). After changing classes in index.html run:
+      npm install
+      npm run build:css
+
+VERCEL
+ vercel.json deploys public/ as a static site. The News Channel login (server.js) is not
+ deployed there: it needs a database before it can run on Vercel. Its button stays hidden
+ until /api/news answers.

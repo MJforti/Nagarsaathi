@@ -19,27 +19,30 @@
   const toast = (msg, kind) => { try { showToast(msg, kind || 'success'); } catch { alert(msg); } };
 
   // ---------- 1. Load shared news from the server into the site ----------
+  // The channel login only appears when the news API answers (it is absent on a static deploy).
+  let serverOk = false;
   async function loadNews() {
     try {
       const list = await api('/api/news');
+      if (!Array.isArray(list)) throw new Error('No news API');
       newsItems = list;           // global used by the existing site
       renderAll();
+      if (!serverOk) { serverOk = true; fab.hidden = false; buildAdminCard(); }
     } catch (e) { console.warn('News server not reachable:', e.message); }
   }
-  loadNews();
 
   // ---------- 2. News channel login + upload modal ----------
   const css = el('style', { textContent: `
-    .nc-fab{position:fixed;left:12px;bottom:12px;z-index:60;background:#0f766e;color:#fff;border:0;border-radius:999px;padding:9px 14px;font:700 12px sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
+    .nc-fab{position:fixed;left:16px;bottom:16px;z-index:60;background:var(--surface);color:var(--text);border:1px solid var(--line-strong);border-radius:10px;height:36px;padding:0 12px;font:500 13px Figtree,sans-serif;box-shadow:var(--shadow-lg);cursor:pointer}.nc-fab:hover{background:var(--raised)}.nc-fab[hidden]{display:none}
     .nc-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;display:none;align-items:center;justify-content:center;padding:12px}
-    .nc-box{background:#fff;color:#0f172a;width:100%;max-width:460px;max-height:92vh;overflow:auto;border-radius:16px;padding:18px;font:14px sans-serif}
-    .nc-box h3{margin:0 0 4px;font-size:17px} .nc-box p.sub{margin:0 0 12px;color:#475569;font-size:12px}
+    .nc-box{background:var(--surface);color:var(--text);width:100%;max-width:460px;max-height:92vh;overflow:auto;border-radius:16px;padding:18px;font:14px Figtree,sans-serif}
+    .nc-box h3{margin:0 0 4px;font-size:18px;font-weight:500} .nc-box p.sub{margin:0 0 12px;color:var(--text-2);font-size:13px}
     .nc-box input,.nc-box textarea{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:10px;padding:9px 10px;margin:4px 0 10px;font:14px sans-serif;color:#0f172a;background:#fff}
-    .nc-box label{font-size:12px;font-weight:700;color:#334155}
-    .nc-btn{background:#0f766e;color:#fff;border:0;border-radius:10px;padding:10px 14px;font:700 13px sans-serif;cursor:pointer}
-    .nc-btn.alt{background:#e2e8f0;color:#0f172a} .nc-btn.red{background:#dc2626}
+    .nc-box label{font-size:13px;font-weight:500;color:var(--text-2)}
+    .nc-btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:10px 16px;font:500 14px Figtree,sans-serif;cursor:pointer}
+    .nc-btn.alt{background:var(--raised);color:var(--text)} .nc-btn.red{background:var(--danger);color:#fff}
     .nc-row{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:12px}
-    .nc-admin{grid-column:1/-1;background:#fff;color:#0f172a;border:2px solid #0f766e;border-radius:14px;padding:14px;font:14px sans-serif}
+    .nc-admin{grid-column:1/-1;background:var(--surface);color:var(--text);border:1px solid var(--line-strong);border-radius:16px;padding:16px;font:14px Figtree,sans-serif}
     .nc-admin input{border:1px solid #cbd5e1;border-radius:8px;padding:8px;margin:3px 4px 3px 0;color:#0f172a;background:#fff}
   `});
   document.head.append(css);
@@ -49,7 +52,7 @@
   overlay.append(box);
   overlay.addEventListener('click', e => { if (e.target === overlay) overlay.style.display = 'none'; });
   document.body.append(overlay);
-  const fab = el('button', { className: 'nc-fab', textContent: '📰 News Channel Login', onclick: openChannel });
+  const fab = el('button', { className: 'nc-fab', textContent: 'News channel login', onclick: openChannel, hidden: true });
   document.body.append(fab);
 
   const session = () => JSON.parse(sessionStorage.getItem('nc_session') || 'null');
@@ -66,7 +69,7 @@
 
   function renderLogin() {
     box.replaceChildren(
-      el('h3', { textContent: '📰 News Channel Login' }),
+      el('h3', { textContent: 'News channel login' }),
       el('p', { className: 'sub', textContent: 'Use the username and password given to your channel by NagarSaathi admin.' }),
       ...field('Username', 'nc-user'), ...field('Password', 'nc-pass', 'password'),
       el('div', { style: 'display:flex;gap:8px' },
@@ -83,7 +86,7 @@
     const me = session();
     const list = el('div');
     box.replaceChildren(
-      el('h3', { textContent: '📰 ' + me.name }),
+      el('h3', { textContent: me.name }),
       el('p', { className: 'sub', textContent: 'Add a news link. It appears on the NagarSaathi homepage and News page.' }),
       ...field('News headline', 'nc-title', 'text', 'e.g. New bridge opens in Tinsukia'),
       ...field('News link (URL)', 'nc-url', 'url', 'https://...'),
@@ -93,7 +96,7 @@
         el('button', { className: 'nc-btn', textContent: 'Publish news', onclick: async () => {
           try {
             await api('/api/news', { method: 'POST', body: { title: $('#nc-title').value, url: $('#nc-url').value, summary: $('#nc-sum').value, city: $('#nc-city').value } }, auth());
-            toast('News published!'); renderDashboard(); loadNews();
+            toast('News published'); renderDashboard(); loadNews();
           } catch (e) { toast(e.message, 'error'); if (/log in/i.test(e.message)) { sessionStorage.removeItem('nc_session'); renderLogin(); } }
         } }),
         el('button', { className: 'nc-btn alt', textContent: 'Logout', onclick: () => { sessionStorage.removeItem('nc_session'); renderLogin(); } }),
@@ -117,7 +120,7 @@
   // ---------- 3. Admin: create / reset / delete channel accounts ----------
   function buildAdminCard() {
     const host = $('#admin-panel-news');
-    if (!host || $('#nc-admin-card')) return;
+    if (!serverOk || !host || $('#nc-admin-card')) return;
     const pw = el('input', { type: 'password', placeholder: 'Server admin password', id: 'nc-admin-pw' });
     const listBox = el('div');
     const H = () => ({ 'x-admin-password': $('#nc-admin-pw').value });
@@ -140,8 +143,8 @@
     }
     const nName = el('input', { placeholder: 'Channel name' }), nUser = el('input', { placeholder: 'Username' }), nPass = el('input', { placeholder: 'Password (8+ chars)' });
     const card = el('div', { className: 'nc-admin', id: 'nc-admin-card' },
-      el('h3', { textContent: '📰 News Channel Accounts', style: 'margin:0 0 4px' }),
-      el('p', { textContent: 'Create a username and password for each news channel. Give them these details; they log in with the “News Channel Login” button.', style: 'margin:0 0 8px;font-size:12px;color:#475569' }),
+      el('h3', { textContent: 'News channel accounts', style: 'margin:0 0 4px;font-weight:500' }),
+      el('p', { textContent: 'Create a username and password for each news channel. Give them these details; they log in with the “News channel login” button.', style: 'margin:0 0 8px;font-size:12px;color:#475569' }),
       pw, el('button', { className: 'nc-btn alt', textContent: 'Load channels', onclick: refresh }),
       el('div', { style: 'margin-top:8px' }, nName, nUser, nPass,
         el('button', { className: 'nc-btn', textContent: 'Create channel', onclick: async () => {
@@ -150,6 +153,6 @@
         } })), listBox);
     host.prepend(card);
   }
-  buildAdminCard();
+  loadNews();
   new MutationObserver(buildAdminCard).observe(document.body, { childList: true, subtree: true });
 })();
