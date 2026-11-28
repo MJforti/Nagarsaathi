@@ -433,6 +433,23 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 @keyframes nsTick { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: reduce) { .ns-ticker-inner { animation: none; padding-left: 0; } .ns-ticker-track { overflow-x: auto; } }
 
+
+/* ---- inner pages ---- */
+main > section[id^="view-"]:not(#view-home) { padding-top: 32px; padding-bottom: 48px; }
+.ns-page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.ns-page-eyebrow { font-size: 14px; line-height: 20px; color: var(--muted); margin-bottom: 8px; }
+.ns-page-title { font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 500; color: var(--text); }
+.ns-page-sub { margin-top: 12px; font-size: 16px; line-height: 24px; color: var(--text-2); max-width: 40rem; }
+.ns-page-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.ns-soon-card { max-width: 40rem; margin: 32px auto; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 48px 32px; }
+.ns-soon-ic { width: 48px; height: 48px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 20px; }
+.ns-step { width: 28px; height: 28px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; font-weight: 500; }
+html [class~="col-span-full"][class~="bg-darkcard"], html [class~="col-span-full"][class~="border-dashed"] { background: transparent; border: 1px dashed var(--line-strong); color: var(--muted); }
+.news-pill, .cg-tab { height: 36px; padding: 0 14px !important; border-radius: 999px !important; font-size: 14px !important; font-weight: 500 !important; }
+html .news-pill[class~="apna-card"], html .cg-tab[class~="apna-card"] { background: var(--surface); color: var(--text-2); }
+html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(--accent-soft); color: var(--accent-ink); --fg: var(--accent-ink); border: 1px solid transparent; }
+@media (max-width: 767px) { .ns-page-title { font-size: 28px; } .ns-page-head { align-items: flex-start; } }
+
 /* ---- footer ---- */
 .ns-footer { background: var(--surface); border-top: 1px solid var(--line); margin-top: 48px; color: var(--text-2); font-size: 14px; }
 .ns-footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding: 48px 0 32px; }
@@ -1176,26 +1193,14 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 
   <section id="view-directory" class="hidden fade-in max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-7">
 
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-
+    <header class="ns-page-head">
       <div>
-
-        <h1 class="apna-text-main text-xl sm:text-3xl font-extrabold text-white"><i class="fa-solid fa-magnifying-glass ns-i" aria-hidden="true"></i> Find Services & Professionals in Tinsukia</h1>
-
-        <p class="apna-text-sub text-xs sm:text-sm text-slate-400 mt-1">Filter across all 28 categories, Doctor specializations, and Tinsukia localities.</p>
-
+        <p class="ns-page-eyebrow">Directory</p>
+        <h1 class="ns-page-title">Find services in <span class="active-city-label">Tinsukia</span></h1>
+        <p class="ns-page-sub">Search across every category, doctor speciality and locality</p>
       </div>
-
-      <button onclick="openServiceModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl self-start md:self-auto shrink-0">
-
-        <i class="fa-solid fa-plus ns-i" aria-hidden="true"></i> Register Your Service
-
-      </button>
-
-    </div>
-
-
-
+      <div class="ns-page-actions"><button onclick="openServiceModal()" class="ns-btn ns-btn-primary"><i class="fa-solid fa-plus" aria-hidden="true"></i>List your service</button></div>
+    </header>
     <!-- Filter Bar -->
 
     <div class="apna-surface bg-darksurface p-4 rounded-2xl border border-darkborder mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -1204,13 +1209,13 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 
         <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm"><i class="fa-solid fa-magnifying-glass ns-i" aria-hidden="true"></i> </span>
 
-        <input type="text" id="dir-search" oninput="renderDirectory()" placeholder="Search name, ENT, veterinary, dentist..." class="apna-input w-full pl-10 pr-4 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500" />
+        <input type="text" id="dir-search" oninput="renderDirectory()" placeholder="Name, ENT, vet, dentist" class="apna-input w-full pl-10 pr-4 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500" />
 
       </div>
 
       <select id="dir-category" onchange="handleDirectoryCategoryFilter()" class="apna-input px-3.5 py-2 bg-darkcard border border-darkborder rounded-xl text-sm font-medium text-slate-200 focus:outline-none focus:border-emerald-500">
 
-        <option value="ALL">All Categories</option>
+        <option value="ALL">All categories</option>
 
       </select>
 
@@ -1244,7 +1249,7 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 
       <select id="dir-locality" onchange="renderDirectory()" class="apna-input px-3.5 py-2 bg-darkcard border border-darkborder rounded-xl text-sm font-medium text-slate-200 focus:outline-none focus:border-emerald-500">
 
-        <option value="ALL">All Tinsukia Localities</option>
+        <option value="ALL">All localities</option>
 
         <option value="Thana Chariali">Thana Chariali</option>
 
@@ -1274,9 +1279,9 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 
       <div class="flex items-center gap-3">
 
-        <button onclick="renderDirectory()" class="text-xs font-bold text-amber-400 hover:underline"><i class="fa-solid fa-shuffle ns-i" aria-hidden="true"></i> Shuffle Profiles</button>
+        <button onclick="renderDirectory()" class="text-xs font-bold text-amber-400 hover:underline"><i class="fa-solid fa-shuffle ns-i" aria-hidden="true"></i> Shuffle</button>
 
-        <button onclick="resetDirectoryFilters()" class="text-xs font-bold text-emerald-400 hover:underline">Reset Filters</button>
+        <button onclick="resetDirectoryFilters()" class="text-xs font-bold text-emerald-400 hover:underline">Clear filters</button>
 
       </div>
 
@@ -1298,11 +1303,12 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
   <!-- ==================== VIEW 2C: COMMUNITY PROBLEM FORUM ==================== -->
 
   <section id="view-community" class="hidden fade-in max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-7">
-    <div class="max-w-xl mx-auto text-center apna-surface bg-darksurface border border-amber-500/40 rounded-2xl p-8 shadow-md">
-      <div class="text-5xl mb-3"><i class="fa-solid fa-person-digging ns-i" aria-hidden="true"></i> </div>
-      <h2 class="apna-text-main text-xl font-extrabold text-white">Community Forum — Coming Soon</h2>
-      <p class="apna-text-sub text-sm text-slate-300 mt-2">We are building a space where citizens can raise road, drainage, electricity and other civic problems and discuss solutions. It will open very soon.</p>
-      <button onclick="switchTab('home')" class="mt-5 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold px-5 py-2.5 rounded-xl">← Back to Home</button>
+    <div class="ns-soon-card">
+      <span class="ns-soon-ic" aria-hidden="true"><i class="fa-solid fa-comments"></i></span>
+      <p class="ns-page-eyebrow">Coming soon</p>
+      <h1 class="ns-page-title"><span class="active-city-label">Tinsukia</span> community forum</h1>
+      <p class="ns-page-sub" style="margin-inline:auto">A place to raise road, drainage, electricity and other civic problems with your neighbours and follow them until they are fixed</p>
+      <button onclick="switchTab('home')" class="ns-btn ns-btn-secondary" style="margin-top:24px"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Back to home</button>
     </div>
     <div class="hidden" aria-hidden="true">
 
@@ -1451,39 +1457,21 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 
   <section id="view-centres" class="hidden fade-in max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-7">
 
-    <div class="apna-surface bg-darksurface rounded-2xl border border-darkborder p-6 mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-
+    <header class="ns-page-head">
       <div>
-
-        <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase">Official Warranty & Care</span>
-
-        <h1 class="apna-text-main text-xl sm:text-3xl font-extrabold text-white mt-2"><i class="fa-solid fa-building ns-i" aria-hidden="true"></i> Authorised Service Centres in Tinsukia</h1>
-
-        <p class="apna-text-sub text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
-
-          Official brand-authorised service centres for laptops, printers, smartphones, appliances, and vehicles. Maintained strictly by City Admin.
-
-        </p>
-
+        <p class="ns-page-eyebrow">Brand warranty and repairs</p>
+        <h1 class="ns-page-title">Authorised service centres in <span class="active-city-label">Tinsukia</span></h1>
+        <p class="ns-page-sub">Brand-authorised centres for laptops, printers, phones, appliances and vehicles, kept up to date by the city admin</p>
       </div>
-
-      <button onclick="switchTab('admin'); switchAdminSubTab('centres')" class="apna-card bg-darkcard hover:border-emerald-500 border border-darkborder text-slate-200 text-xs font-bold px-4 py-2.5 rounded-xl transition whitespace-nowrap shrink-0">
-
-        <i class="fa-solid fa-shield-halved ns-i" aria-hidden="true"></i> Admin: Manage Centres
-
-      </button>
-
-    </div>
-
-
-
+      <div class="ns-page-actions"><button onclick="switchTab('admin'); switchAdminSubTab('centres')" class="ns-textlink">Manage centres</button></div>
+    </header>
     <div class="apna-surface bg-darksurface p-4 rounded-2xl border border-darkborder mb-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
 
-      <input type="text" id="centre-search" oninput="renderServiceCentres()" placeholder="Search brand (HP, Lenovo, Epson, Canon, Samsung, Maruti)..." class="apna-input px-4 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500" />
+      <input type="text" id="centre-search" oninput="renderServiceCentres()" placeholder="Brand, such as HP, Canon or Maruti" class="apna-input px-4 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500" />
 
       <select id="centre-category-filter" onchange="renderServiceCentres()" class="apna-input px-3.5 py-2 bg-darkcard border border-darkborder rounded-xl text-sm font-medium text-slate-200 focus:outline-none focus:border-emerald-500">
 
-        <option value="ALL">All Brand Categories</option>
+        <option value="ALL">All brand categories</option>
 
         <option value="Laptops & Computers">Laptops & Computers</option>
 
@@ -1515,49 +1503,31 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 
   <section id="view-jobs" class="hidden fade-in max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-7">
 
-    <div class="apna-surface bg-darksurface rounded-2xl border border-amber-500/30 p-6 mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-
+    <header class="ns-page-head">
       <div>
-
-        <span class="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase">Independent Candidate Portal</span>
-
-        <h1 class="apna-text-main text-xl sm:text-3xl font-extrabold text-white mt-2"><i class="fa-solid fa-user-group ns-i" aria-hidden="true"></i> Hire Staff — Registered Job Seekers in Tinsukia</h1>
-
-        <p class="apna-text-sub text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
-
-          Browse all registered profiles of people who need a job. Filter candidates by qualification, driving licence, languages known, experience, and current employment status (Idle vs Doing Job Now).
-
-        </p>
-
+        <p class="ns-page-eyebrow">Jobs</p>
+        <h1 class="ns-page-title">Hire staff in <span class="active-city-label">Tinsukia</span></h1>
+        <p class="ns-page-sub">People looking for work, with their qualification, driving licence, languages, experience and whether they are free to start now</p>
       </div>
-
-      <button onclick="openJobSeekerModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-5 py-3 rounded-xl whitespace-nowrap text-xs sm:text-sm shrink-0">
-
-        <i class="fa-solid fa-file-pen ns-i" aria-hidden="true"></i> Fill the form now
-
-      </button>
-
-    </div>
-
-
-
+      <div class="ns-page-actions"><button onclick="openJobSeekerModal()" class="ns-btn ns-btn-secondary">Looking for work</button></div>
+    </header>
     <div class="apna-surface bg-darksurface p-4 rounded-2xl border border-darkborder mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
 
-      <input type="text" id="job-search" oninput="renderJobSeekers()" placeholder="Search name, skill, language..." class="apna-input px-4 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500" />
+      <input type="text" id="job-search" oninput="renderJobSeekers()" placeholder="Name, skill or language" class="apna-input px-4 py-2 bg-darkcard border border-darkborder rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500" />
 
       <select id="job-filter-status" onchange="renderJobSeekers()" class="apna-input px-3.5 py-2 bg-darkcard border border-darkborder rounded-xl text-sm font-medium text-slate-200 focus:outline-none focus:border-emerald-500">
 
-        <option value="ALL">All Employment Status</option>
+        <option value="ALL">Any employment status</option>
 
-        <option value="Idle">Currently Idle / Available Immediately</option>
+        <option value="Idle">Free to start now</option>
 
-        <option value="Employed">Currently Doing a Job Now</option>
+        <option value="Employed">Currently employed</option>
 
       </select>
 
       <select id="job-filter-dl" onchange="renderJobSeekers()" class="apna-input px-3.5 py-2 bg-darkcard border border-darkborder rounded-xl text-sm font-medium text-slate-200 focus:outline-none focus:border-emerald-500">
 
-        <option value="ALL">Driving Licence: Any</option>
+        <option value="ALL">Any driving licence</option>
 
         <option value="Yes">Has Driving Licence (Yes)</option>
 
@@ -1567,7 +1537,7 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 
       <select id="job-filter-qual" onchange="renderJobSeekers()" class="apna-input px-3.5 py-2 bg-darkcard border border-darkborder rounded-xl text-sm font-medium text-slate-200 focus:outline-none focus:border-emerald-500">
 
-        <option value="ALL">All Qualifications</option>
+        <option value="ALL">Any qualification</option>
 
         <option value="Under 10th">Under 10th</option>
 
@@ -1601,31 +1571,17 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 
   <section id="view-news" class="hidden fade-in max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-7">
 
-    <div class="apna-surface bg-darksurface rounded-2xl border border-darkborder p-6 mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-
+    <header class="ns-page-head">
       <div>
-
-        <span class="bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase">Tinsukia Bulletin</span>
-
-        <h1 class="apna-text-main text-xl sm:text-3xl font-extrabold text-white mt-2"><i class="fa-solid fa-newspaper ns-i" aria-hidden="true"></i> City News, Notices & Headlines</h1>
-
-        <p class="apna-text-sub text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">Curated local news links, civic updates, job notifications, and weather alerts managed by the Admin.</p>
-
+        <p class="ns-page-eyebrow"><span class="active-city-label">Tinsukia</span> bulletin</p>
+        <h1 class="ns-page-title">City news and notices</h1>
+        <p class="ns-page-sub">Local news links, civic updates, job notices and weather alerts collected by the admin</p>
       </div>
-
-      <button onclick="switchTab('admin'); switchAdminSubTab('news')" class="apna-card bg-darkcard hover:border-emerald-500 border border-darkborder text-slate-200 text-xs font-bold px-4 py-2.5 rounded-xl transition shrink-0">
-
-        <i class="fa-solid fa-plus ns-i" aria-hidden="true"></i> Admin: Add News Link
-
-      </button>
-
-    </div>
-
-
-
+      <div class="ns-page-actions"><button onclick="switchTab('admin'); switchAdminSubTab('news')" class="ns-textlink">Add a news link</button></div>
+    </header>
     <div class="flex flex-wrap gap-2 mb-6">
 
-      <button onclick="filterNews('ALL')" id="news-pill-ALL" class="news-pill px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white">All News</button>
+      <button onclick="filterNews('ALL')" id="news-pill-ALL" class="news-pill px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white">All</button>
 
       <button onclick="filterNews('Civic')" id="news-pill-Civic" class="news-pill apna-card px-4 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">Civic</button>
 
@@ -1653,25 +1609,22 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 
   <section id="view-cityguide" class="hidden fade-in max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-7">
 
-    <div class="mb-6">
-
-      <h1 class="apna-text-main text-xl sm:text-3xl font-extrabold text-white"><i class="fa-solid fa-map ns-i" aria-hidden="true"></i> Tinsukia City Information Guide</h1>
-
-      <p class="apna-text-sub text-xs sm:text-sm text-slate-400 mt-1">Famous tourist places, local markets & bazaars, and government office contact details.</p>
-
-    </div>
-
-
-
+    <header class="ns-page-head">
+      <div>
+        <p class="ns-page-eyebrow">City guide</p>
+        <h1 class="ns-page-title">Getting around <span class="active-city-label">Tinsukia</span></h1>
+        <p class="ns-page-sub">Places worth a visit, market days and timings, and the government offices you are likely to need</p>
+      </div>
+    </header>
     <div class="flex flex-wrap gap-2 mb-6">
 
-      <button onclick="filterCityGuide('all')" id="cg-tab-all" class="cg-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white">All Information</button>
+      <button onclick="filterCityGuide('all')" id="cg-tab-all" class="cg-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white">All</button>
 
-      <button onclick="filterCityGuide('places')" id="cg-tab-places" class="cg-tab apna-card px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-darkcard border border-darkborder text-slate-300">Famous Places</button>
+      <button onclick="filterCityGuide('places')" id="cg-tab-places" class="cg-tab apna-card px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-darkcard border border-darkborder text-slate-300">Places</button>
 
-      <button onclick="filterCityGuide('markets')" id="cg-tab-markets" class="cg-tab apna-card px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-darkcard border border-darkborder text-slate-300">Markets & Bazaars</button>
+      <button onclick="filterCityGuide('markets')" id="cg-tab-markets" class="cg-tab apna-card px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-darkcard border border-darkborder text-slate-300">Markets</button>
 
-      <button onclick="filterCityGuide('govt')" id="cg-tab-govt" class="cg-tab apna-card px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-darkcard border border-darkborder text-slate-300">Government Offices</button>
+      <button onclick="filterCityGuide('govt')" id="cg-tab-govt" class="cg-tab apna-card px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-darkcard border border-darkborder text-slate-300">Government offices</button>
 
     </div>
 
@@ -1691,55 +1644,23 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 
   <section id="view-contributor" class="hidden fade-in max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-7">
 
-    <!-- Top Hero Banner -->
-
-    <div class="apna-surface bg-gradient-to-r from-cyan-950 via-darksurface to-emerald-950 rounded-2xl border border-cyan-500/40 p-6 mb-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-
+    <header class="ns-page-head">
       <div>
-
-        <span class="bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase">
-
-          <i class="fa-solid fa-handshake ns-i" aria-hidden="true"></i> NagarSaathi Data Champions
-
-        </span>
-
-        <h1 class="apna-text-main text-xl sm:text-3xl font-extrabold text-white mt-2">
-
-          Become a Contributor — Help Us Adding Information
-
-        </h1>
-
-        <p class="apna-text-sub text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
-
-          Register once to get your <strong class="text-cyan-300">Unique Contributor Name</strong>. Whenever you add a Service Provider using your Contributor Name and Admin approves it, you automatically earn <strong class="text-amber-400">+10 Points</strong>!
-
-        </p>
-
+        <p class="ns-page-eyebrow">Contribute</p>
+        <h1 class="ns-page-title">Help keep the directory accurate</h1>
+        <p class="ns-page-sub">Register once for a contributor name. Each time an admin approves a listing you add, you earn 10 points on the leaderboard</p>
       </div>
-
-      <div class="flex flex-wrap gap-2.5 shrink-0">
-
-        <button onclick="openServiceModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition">
-
-          <i class="fa-solid fa-plus ns-i" aria-hidden="true"></i> Add Service (+10 Pts)
-
-        </button>
-
-      </div>
-
-    </div>
-
-
-
+      <div class="ns-page-actions"><button onclick="openServiceModal()" class="ns-btn ns-btn-primary"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add a listing</button></div>
+    </header>
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
       <!-- Registration Form & Instant Unique Contributor Name Card -->
 
       <div class="apna-surface bg-darksurface rounded-2xl border border-darkborder p-5 sm:p-6 h-fit">
 
-        <h2 class="apna-text-main text-lg font-extrabold text-white mb-1">1. Register as a Contributor</h2>
+        <h2 class="apna-text-main text-lg font-extrabold text-white mb-1">Register as a contributor</h2>
 
-        <p class="apna-text-muted text-xs text-slate-400 mb-4">Fill your details to generate your Unique Contributor Name immediately.</p>
+        <p class="apna-text-muted text-xs text-slate-400 mb-4">Your contributor name is created as soon as you submit</p>
 
 
 
@@ -1747,7 +1668,7 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 
           <div>
 
-            <label class="block text-xs font-bold text-slate-300 mb-1">Your Full Name *</label>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Full name</label>
 
             <input type="text" id="contrib-name" required placeholder="e.g. Rahul Sharma" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-cyan-500" />
 
@@ -1755,7 +1676,7 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 
           <div>
 
-            <label class="block text-xs font-bold text-slate-300 mb-1">Phone / WhatsApp Number *</label>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Phone or WhatsApp number</label>
 
             <input type="tel" id="contrib-phone" required placeholder="e.g. 9854012345" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-cyan-500" />
 
@@ -1763,7 +1684,7 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 
           <div>
 
-            <label class="block text-xs font-bold text-slate-300 mb-1">Your Area / Locality in Tinsukia *</label>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Area or locality</label>
 
             <input type="text" id="contrib-area" required placeholder="e.g. Thana Chariali, Hijuguri" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-cyan-500" />
 
@@ -1771,7 +1692,7 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 
           <button type="submit" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold py-3 rounded-xl text-sm transition">
 
-            Generate Unique Contributor Name
+            Get my contributor name
 
           </button>
 
@@ -1819,31 +1740,31 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 
           <div class="apna-card bg-darkcard border border-darkborder rounded-2xl p-4">
 
-            <span class="text-2xl">1️⃣</span>
+            <span class="ns-step">1</span>
 
-            <h3 class="apna-text-main font-extrabold text-white text-sm mt-1.5">Register & Get Handle</h3>
+            <h3 class="apna-text-main font-extrabold text-white text-sm mt-1.5">Register for a name</h3>
 
-            <p class="apna-text-muted text-xs text-slate-400 mt-1">Enter your name to receive a unique handle (e.g. <span class="text-cyan-400 font-semibold">@rahul_tsk01</span>).</p>
-
-          </div>
-
-          <div class="apna-card bg-darkcard border border-darkborder rounded-2xl p-4">
-
-            <span class="text-2xl">2️⃣</span>
-
-            <h3 class="apna-text-main font-extrabold text-white text-sm mt-1.5">Collect Local Data</h3>
-
-            <p class="apna-text-muted text-xs text-slate-400 mt-1">Add verified shops, doctors, drivers, or job seekers and enter your Contributor Name.</p>
+            <p class="apna-text-muted text-xs text-slate-400 mt-1">Enter your name to get a handle such as <span class="ns-num">@rahul_tsk01</span></p>
 
           </div>
 
           <div class="apna-card bg-darkcard border border-darkborder rounded-2xl p-4">
 
-            <span class="text-2xl"><i class="fa-solid fa-trophy ns-i" aria-hidden="true"></i> </span>
+            <span class="ns-step">2</span>
 
-            <h3 class="apna-text-main font-extrabold text-white text-sm mt-1.5">+10 Points Per Approval</h3>
+            <h3 class="apna-text-main font-extrabold text-white text-sm mt-1.5">Add local listings</h3>
 
-            <p class="apna-text-muted text-xs text-slate-400 mt-1">Every approved service adds <strong class="text-amber-400">10 Points</strong> to your leaderboard score.</p>
+            <p class="apna-text-muted text-xs text-slate-400 mt-1">Add shops, doctors, drivers or job seekers and include your contributor name</p>
+
+          </div>
+
+          <div class="apna-card bg-darkcard border border-darkborder rounded-2xl p-4">
+
+            <span class="ns-step">3</span>
+
+            <h3 class="apna-text-main font-extrabold text-white text-sm mt-1.5">Earn 10 points per approval</h3>
+
+            <p class="apna-text-muted text-xs text-slate-400 mt-1">Every approved listing adds 10 points to your leaderboard score</p>
 
           </div>
 
@@ -1857,9 +1778,9 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 
             <div>
 
-              <h2 class="apna-text-main text-lg font-extrabold text-white"><i class="fa-solid fa-trophy ns-i" aria-hidden="true"></i> Registered Contributors & Points Leaderboard</h2>
+              <h2 class="apna-text-main text-lg font-extrabold text-white"><i class="fa-solid fa-trophy ns-i" aria-hidden="true"></i> Contributor leaderboard</h2>
 
-              <p class="apna-text-muted text-xs text-slate-400">10 Points awarded automatically after Admin approves each submitted form</p>
+              <p class="apna-text-muted text-xs text-slate-400">10 points for each listing an admin approves</p>
 
             </div>
 
@@ -1895,7 +1816,7 @@ html button[class*="hover:text-rose"]:hover { color: var(--danger-ink); }
 
       <div class="text-4xl mb-3"><i class="fa-solid fa-shield-halved ns-i" aria-hidden="true"></i> </div>
 
-      <h2 class="apna-text-main text-xl sm:text-2xl font-extrabold text-white">Admin Backend Access</h2>
+      <h2 class="apna-text-main text-xl sm:text-2xl font-extrabold text-white">Admin sign in</h2>
 
       <p id="admin-lock-hint" class="apna-text-sub text-xs sm:text-sm text-slate-400 mt-1 mb-5">Authorised staff only.</p>
 
@@ -6691,11 +6612,11 @@ const DEFAULT_LISTINGS = [];
 
         <div class="col-span-full bg-darkcard rounded-2xl border border-darkborder p-10 text-center">
 
-          <p class="font-bold text-white text-lg">No matching profiles found</p>
+          <p class="font-bold text-white text-lg">No matching listings</p>
 
-          <p class="text-sm text-slate-400 mt-1 mb-4">Try resetting your filters or register a new service.</p>
+          <p class="text-sm text-slate-400 mt-1 mb-4">Clear the filters, or add the service if you know one</p>
 
-          <button onclick="resetDirectoryFilters()" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl">Reset Filters</button>
+          <button onclick="resetDirectoryFilters()" class="ns-btn ns-btn-secondary" style="height:36px;font-size:14px">Clear filters</button>
 
         </div>
 
@@ -7126,7 +7047,7 @@ const DEFAULT_LISTINGS = [];
 
     container.innerHTML = filtered.length === 0
 
-      ? `<div class="col-span-full bg-darkcard p-8 rounded-2xl border border-darkborder text-center text-sm text-slate-400">No matching authorised service centres found.</div>`
+      ? `<div class="col-span-full bg-darkcard p-8 rounded-2xl border border-darkborder text-center text-sm text-slate-400">No matching service centres</div>`
 
       : filtered.map(sc => createServiceCentreCardHTML(sc)).join('');
 
@@ -7176,7 +7097,7 @@ const DEFAULT_LISTINGS = [];
 
     container.innerHTML = filtered.length === 0
 
-      ? `<div class="col-span-full bg-darkcard p-8 rounded-2xl border border-darkborder text-center text-sm text-slate-400">No matching job seekers found.</div>`
+      ? `<div class="col-span-full bg-darkcard p-8 rounded-2xl border border-darkborder text-center text-sm text-slate-400">No matching job seekers</div>`
 
       : filtered.map(js => createJobSeekerCardHTML(js)).join('');
 
@@ -7216,7 +7137,7 @@ const DEFAULT_LISTINGS = [];
 
     container.innerHTML = filtered.length === 0
 
-      ? `<div class="col-span-full bg-darkcard p-8 rounded-2xl border border-darkborder text-center text-sm text-slate-400">No news items available yet.</div>`
+      ? `<div class="col-span-full bg-darkcard p-8 rounded-2xl border border-darkborder text-center text-sm text-slate-400">No news yet</div>`
 
       : filtered.map(n => createNewsCardHTML(n)).join('');
 
