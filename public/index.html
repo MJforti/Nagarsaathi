@@ -450,6 +450,56 @@ html .news-pill[class~="apna-card"], html .cg-tab[class~="apna-card"] { backgrou
 html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(--accent-soft); color: var(--accent-ink); --fg: var(--accent-ink); border: 1px solid transparent; }
 @media (max-width: 767px) { .ns-page-title { font-size: 28px; } .ns-page-head { align-items: flex-start; } }
 
+
+/* ---- modals ---- */
+html .ns-overlay { background: rgba(24,20,16,.46); }
+html.dark .ns-overlay { background: rgba(0,0,0,.62); }
+html .ns-modal { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 24px 64px rgba(24,20,16,.18); }
+.ns-modal-head { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 24px; border-bottom: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.ns-modal-head-profile { display: block; padding-right: 64px; }
+.ns-modal-head-profile .ns-modal-close { position: absolute; top: 16px; right: 16px; }
+.ns-modal-eyebrow { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.ns-modal-title { font-size: 20px; line-height: 28px; font-weight: 500; color: var(--text); }
+.ns-modal-sub { font-size: 14px; color: var(--text-2); margin-top: 2px; }
+.ns-modal-close { width: 36px; height: 36px; flex: none; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-2); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+.ns-modal-close:hover { background: var(--raised); color: var(--text); }
+html .ns-modal label { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--text-2); }
+html .ns-modal input:not([type=checkbox]):not([type=radio]):not([type=file]), html .ns-modal select, html .ns-modal textarea { border-radius: 10px; font-size: 15px; }
+html .ns-modal input:focus, html .ns-modal select:focus, html .ns-modal textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+html .ns-modal button[type=submit]:not(.ns-btn) { height: 44px; border-radius: 10px; font-size: 15px; font-weight: 500; }
+.ns-btn-danger { background: var(--danger); color: #fff; }
+.ns-btn-danger:hover { background: var(--danger-hover); }
+
+/* ---- admin ---- */
+.ns-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 24px; }
+.ns-stat { padding: 16px 20px; border-left: 1px solid var(--line); }
+.ns-stat:first-child { border-left: 0; }
+.ns-stat-label { font-size: 13px; color: var(--muted); }
+html .ns-stat-num { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 28px; line-height: 36px; font-weight: 500; color: var(--text); margin-top: 4px; }
+.ns-admin-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: start; }
+.ns-admin-nav { position: sticky; top: 80px; display: flex; flex-direction: column; gap: 20px; }
+.ns-admin-group { display: flex; flex-direction: column; gap: 2px; }
+.ns-admin-group-label { font-size: 12px; color: var(--muted); padding: 0 12px 6px; }
+.ns-admin-link { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px; border-radius: 8px; border: 0; background: transparent; color: var(--text-2); font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+.ns-admin-link i { width: 16px; text-align: center; font-size: 13px; color: var(--muted); }
+.ns-admin-link span:first-of-type { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ns-admin-link:hover { background: var(--raised); color: var(--text); }
+.ns-admin-link.is-active { background: var(--accent-soft); color: var(--accent-ink); }
+.ns-admin-link.is-active i { color: var(--accent-ink); }
+.ns-count { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ns-admin-main { min-width: 0; }
+@media (max-width: 1023px) {
+  .ns-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ns-stat:nth-child(4) { border-left: 0; }
+  .ns-stat:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .ns-admin-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .ns-admin-nav { position: static; flex-direction: row; overflow-x: auto; gap: 16px; padding-bottom: 4px; }
+  .ns-admin-group { flex-direction: row; align-items: center; flex: none; }
+  .ns-admin-group-label { display: none; }
+  .ns-admin-link { flex: none; }
+}
+@media (max-width: 640px) { .ns-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ns-stat { border-left: 0 !important; border-top: 1px solid var(--line); } .ns-stat:nth-child(-n+2) { border-top: 0; } .ns-stat:nth-child(even) { border-left: 1px solid var(--line) !important; } }
+
 /* ---- footer ---- */
 .ns-footer { background: var(--surface); border-top: 1px solid var(--line); margin-top: 48px; color: var(--text-2); font-size: 14px; }
 .ns-footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding: 48px 0 32px; }
@@ -1852,198 +1902,22 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
     <div id="admin-workspace" class="hidden">
 
-      <div class="apna-surface bg-darksurface rounded-2xl border border-darkborder p-5 sm:p-7 mb-6">
-
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-
-          <div>
-
-            <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3 py-0.5 rounded-full text-[11px] font-bold">
-
-              <i class="fa-solid fa-lock-open ns-i" aria-hidden="true"></i> Admin Control Center Unlocked
-
-            </span>
-
-            <h1 class="apna-text-main text-xl sm:text-2xl font-extrabold text-white mt-2">NagarSaathi Backend & Verification</h1>
-
-            <p class="apna-text-sub text-xs sm:text-sm text-slate-400 mt-0.5">Verify Service Providers & Job Seekers, upload Ad Posters, update Helplines, Service Centres & News.</p>
-
-          </div>
-
-          <div class="flex flex-wrap gap-2 self-start md:self-auto shrink-0">
-
-            <button onclick="lockAdmin()" class="apna-card bg-darkcard hover:border-amber-500 text-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl border border-darkborder transition">
-
-              <i class="fa-solid fa-lock ns-i" aria-hidden="true"></i> Lock Panel
-
-            </button>
-
-            <button onclick="downloadFullBackup()" class="apna-card bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl border border-sky-500 transition">
-              <i class="fa-solid fa-floppy-disk ns-i" aria-hidden="true"></i> Backup Data
-            </button>
-            <button onclick="switchAdminSubTab('security')" class="apna-card bg-darkcard hover:border-emerald-500 text-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl border border-darkborder transition">
-              <i class="fa-solid fa-lock ns-i" aria-hidden="true"></i> Change Password
-            </button>
-
-          </div>
-
+      <header class="ns-page-head">
+        <div>
+          <p class="ns-page-eyebrow"><i class="fa-solid fa-lock-open ns-i" aria-hidden="true"></i> Signed in as admin</p>
+          <h1 class="ns-page-title">Control panel</h1>
+          <p class="ns-page-sub">Review new listings and job seekers, and keep posters, helplines, service centres and news up to date</p>
         </div>
-
-
-
-        <!-- Admin KPI Stats -->
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-5 pt-5 border-t border-darkborder">
-
-          <div class="apna-subbox bg-darkcard border border-darkborder rounded-xl p-3">
-
-            <p class="apna-text-muted text-[11px] text-slate-400">Pending Services</p>
-
-            <p id="stat-pending-services" class="text-xl font-extrabold text-amber-400 mt-0.5">0</p>
-
-          </div>
-
-          <div class="apna-subbox bg-darkcard border border-darkborder rounded-xl p-3">
-
-            <p class="apna-text-muted text-[11px] text-slate-400">Pending Job Seekers</p>
-
-            <p id="stat-pending-jobs" class="text-xl font-extrabold text-rose-400 mt-0.5">0</p>
-
-          </div>
-
-          <div class="apna-subbox bg-darkcard border border-darkborder rounded-xl p-3">
-
-            <p class="apna-text-muted text-[11px] text-slate-400">Live Profiles & Jobs</p>
-
-            <p id="stat-live" class="text-xl font-extrabold text-emerald-400 mt-0.5">0</p>
-
-          </div>
-
-          <div class="apna-subbox bg-darkcard border border-darkborder rounded-xl p-3">
-
-            <p class="apna-text-muted text-[11px] text-slate-400">Auth. Centres</p>
-
-            <p id="stat-centres" class="text-xl font-extrabold text-cyan-400 mt-0.5">0</p>
-
-          </div>
-
-          <div class="apna-subbox bg-darkcard border border-darkborder rounded-xl p-3">
-
-            <p class="apna-text-muted text-[11px] text-slate-400">Published News</p>
-
-            <p id="stat-news" class="text-xl font-extrabold text-sky-400 mt-0.5">0</p>
-
-          </div>
-
-          <div class="apna-subbox bg-darkcard border border-darkborder rounded-xl p-3">
-
-            <p class="apna-text-muted text-[11px] text-slate-400">Active Ad Posters</p>
-
-            <p id="stat-ads" class="text-xl font-extrabold text-purple-400 mt-0.5">0</p>
-
-          </div>
-
+        <div class="ns-page-actions">
+          <button onclick="downloadFullBackup()" class="ns-btn ns-btn-secondary"><i class="fa-solid fa-download" aria-hidden="true"></i>Back up data</button>
+          <button onclick="lockAdmin()" class="ns-btn ns-btn-secondary"><i class="fa-solid fa-lock" aria-hidden="true"></i>Lock</button>
         </div>
+      </header>
+      <div class="ns-stats"><div class="ns-stat"><p class="ns-stat-label">Pending services</p><p id="stat-pending-services" class="ns-stat-num">0</p></div><div class="ns-stat"><p class="ns-stat-label">Pending job seekers</p><p id="stat-pending-jobs" class="ns-stat-num">0</p></div><div class="ns-stat"><p class="ns-stat-label">Live listings</p><p id="stat-live" class="ns-stat-num">0</p></div><div class="ns-stat"><p class="ns-stat-label">Service centres</p><p id="stat-centres" class="ns-stat-num">0</p></div><div class="ns-stat"><p class="ns-stat-label">Published news</p><p id="stat-news" class="ns-stat-num">0</p></div><div class="ns-stat"><p class="ns-stat-label">Active posters</p><p id="stat-ads" class="ns-stat-num">0</p></div></div>
+      <div class="ns-admin-grid">
+      <nav class="ns-admin-nav" aria-label="Admin sections"><div class="ns-admin-group"><p class="ns-admin-group-label">Review</p><button onclick="switchAdminSubTab('approvals')" id="adm-tab-approvals" class="adm-subtab ns-admin-link is-active"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>Pending services</span><span class="ns-count" id="adm-pending-count">0</span></button><button onclick="switchAdminSubTab('pending-jobs')" id="adm-tab-pending-jobs" class="adm-subtab ns-admin-link"><i class="fa-solid fa-user-clock" aria-hidden="true"></i><span>Pending job seekers</span><span class="ns-count" id="adm-pending-jobs-count">0</span></button><button onclick="switchAdminSubTab('welfare')" id="adm-tab-welfare" class="adm-subtab ns-admin-link"><i class="fa-solid fa-droplet" aria-hidden="true"></i><span>Blood and help forms</span><span class="ns-count" id="adm-welfare-count">0</span></button><button onclick="switchAdminSubTab('contributors')" id="adm-tab-contributors" class="adm-subtab ns-admin-link"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span>Contributors</span><span class="ns-count" id="adm-contrib-count">0</span></button></div><div class="ns-admin-group"><p class="ns-admin-group-label">Content</p><button onclick="switchAdminSubTab('live')" id="adm-tab-live" class="adm-subtab ns-admin-link"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Live listings</span></button><button onclick="switchAdminSubTab('news')" id="adm-tab-news" class="adm-subtab ns-admin-link"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>News</span></button><button onclick="switchAdminSubTab('centres')" id="adm-tab-centres" class="adm-subtab ns-admin-link"><i class="fa-solid fa-building" aria-hidden="true"></i><span>Service centres</span></button><button onclick="switchAdminSubTab('emergency')" id="adm-tab-emergency" class="adm-subtab ns-admin-link"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>Emergency numbers</span></button><button onclick="switchAdminSubTab('highlights')" id="adm-tab-highlights" class="adm-subtab ns-admin-link"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span>Highlights ticker</span></button><button onclick="switchAdminSubTab('categories')" id="adm-tab-categories" class="adm-subtab ns-admin-link"><i class="fa-solid fa-tag" aria-hidden="true"></i><span>Categories</span></button></div><div class="ns-admin-group"><p class="ns-admin-group-label">Advertising</p><button onclick="switchAdminSubTab('ads')" id="adm-tab-ads" class="adm-subtab ns-admin-link"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Posters and pricing</span></button><button onclick="switchAdminSubTab('inquiries')" id="adm-tab-inquiries" class="adm-subtab ns-admin-link"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Ad enquiries</span></button></div><div class="ns-admin-group"><p class="ns-admin-group-label">Feedback</p><button onclick="switchAdminSubTab('reviews')" id="adm-tab-reviews" class="adm-subtab ns-admin-link"><i class="fa-solid fa-star" aria-hidden="true"></i><span>Site reviews</span></button><button onclick="switchAdminSubTab('suggestions')" id="adm-tab-suggestions" class="adm-subtab ns-admin-link"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><span>Suggestions</span></button><button onclick="switchAdminSubTab('testimonials')" id="adm-tab-testimonials" class="adm-subtab ns-admin-link"><i class="fa-solid fa-video" aria-hidden="true"></i><span>Testimonials</span></button></div><div class="ns-admin-group"><p class="ns-admin-group-label">System</p><button onclick="switchAdminSubTab('analytics')" id="adm-tab-analytics" class="adm-subtab ns-admin-link"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i><span>Analytics</span></button><button onclick="switchAdminSubTab('activity')" id="adm-tab-activity" class="adm-subtab ns-admin-link"><i class="fa-solid fa-scroll" aria-hidden="true"></i><span>Activity log</span></button><button onclick="switchAdminSubTab('backup')" id="adm-tab-backup" class="adm-subtab ns-admin-link"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>Data backup</span></button><button onclick="switchAdminSubTab('security')" id="adm-tab-security" class="adm-subtab ns-admin-link"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Password</span></button></div></nav>
+      <div class="ns-admin-main">
 
-      </div>
-
-
-
-      <!-- Admin Navigation Tabs -->
-
-      <div class="flex flex-wrap items-center gap-2 pb-2 mb-6">
-
-        <button onclick="switchAdminSubTab('approvals')" id="adm-tab-approvals" class="adm-subtab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white">
-
-          Pending Services (<span id="adm-pending-count">0</span>)
-
-        </button>
-
-        <button onclick="switchAdminSubTab('pending-jobs')" id="adm-tab-pending-jobs" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-
-          Pending Job Seekers (<span id="adm-pending-jobs-count">0</span>)
-
-        </button>
-
-        <button onclick="switchAdminSubTab('ads')" id="adm-tab-ads" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-
-          <i class="fa-solid fa-image ns-i" aria-hidden="true"></i> Ad Posters & Pricing
-
-        </button>
-
-        <button onclick="switchAdminSubTab('welfare')" id="adm-tab-welfare" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-
-          <i class="fa-solid fa-droplet ns-i" aria-hidden="true"></i> Blood & Needy Forms (<span id="adm-welfare-count">0</span>)
-
-        </button>
-
-        <button onclick="switchAdminSubTab('emergency')" id="adm-tab-emergency" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-
-          <i class="fa-solid fa-circle-exclamation ns-i" aria-hidden="true"></i> Emergency Numbers
-
-        </button>
-
-        <button onclick="switchAdminSubTab('centres')" id="adm-tab-centres" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-
-          <i class="fa-solid fa-building ns-i" aria-hidden="true"></i> Service Centres
-
-        </button>
-
-        <button onclick="switchAdminSubTab('news')" id="adm-tab-news" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-
-          <i class="fa-solid fa-newspaper ns-i" aria-hidden="true"></i> Manage News
-
-        </button>
-
-        <button onclick="switchAdminSubTab('live')" id="adm-tab-live" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-
-          <i class="fa-solid fa-circle-check ns-i" aria-hidden="true"></i> Live Listings
-
-        </button>
-
-        <button onclick="switchAdminSubTab('inquiries')" id="adm-tab-inquiries" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-
-          <i class="fa-solid fa-envelope ns-i" aria-hidden="true"></i> Ad Inquiries
-
-        </button>
-
-        <button onclick="switchAdminSubTab('contributors')" id="adm-tab-contributors" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-
-          <i class="fa-solid fa-handshake ns-i" aria-hidden="true"></i> Contributors (<span id="adm-contrib-count">0</span>)
-
-        </button>
-
-        <button onclick="switchAdminSubTab('reviews')" id="adm-tab-reviews" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-          <i class="fa-solid fa-star ns-i" aria-hidden="true"></i> Site Reviews
-        </button>
-        <button onclick="switchAdminSubTab('suggestions')" id="adm-tab-suggestions" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-          <i class="fa-solid fa-lightbulb ns-i" aria-hidden="true"></i> Suggestions
-        </button>
-        <button onclick="switchAdminSubTab('testimonials')" id="adm-tab-testimonials" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-          <i class="fa-solid fa-video ns-i" aria-hidden="true"></i> Testimonials
-        </button>
-        <button onclick="switchAdminSubTab('highlights')" id="adm-tab-highlights" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-          <i class="fa-solid fa-bullhorn ns-i" aria-hidden="true"></i> Highlights Scroll
-        </button>
-        <button onclick="switchAdminSubTab('security')" id="adm-tab-security" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-          <i class="fa-solid fa-lock ns-i" aria-hidden="true"></i> Password
-        </button>
-        <button onclick="switchAdminSubTab('activity')" id="adm-tab-activity" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-          <i class="fa-solid fa-scroll ns-i" aria-hidden="true"></i> Activity Log
-        </button>
-        <button onclick="switchAdminSubTab('backup')" id="adm-tab-backup" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-          <i class="fa-solid fa-floppy-disk ns-i" aria-hidden="true"></i> Data Backup
-        </button>
-        <button onclick="switchAdminSubTab('categories')" id="adm-tab-categories" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-          <i class="fa-solid fa-tag ns-i" aria-hidden="true"></i> Categories
-        </button>
-        <button onclick="switchAdminSubTab('analytics')" id="adm-tab-analytics" class="adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300">
-
-          <i class="fa-solid fa-chart-simple ns-i" aria-hidden="true"></i> Analytics
-
-        </button>
-
-      </div>
 
 
 
@@ -2679,6 +2553,8 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
         <p class="text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl p-3 text-xs leading-relaxed"><strong>Storage note:</strong> Analytics are automatically saved in this browser on this device. Use <strong>Backup Data</strong> to download a JSON copy and <strong>Restore Backup</strong> to merge a saved copy later. Because this website is currently a standalone HTML file using local browser storage, visits from friends’ phones are not sent to this Admin page. For combined public visitor counts across all devices, the site must be connected to a shared analytics service or backend.</p>
       </div>
 
+      </div>
+      </div>
     </div>
 
   </section>
@@ -2750,17 +2626,13 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
 <!-- ==================== MODAL 1: PROFILE DETAIL + RATINGS/REVIEWS + ADVERTISEMENT POSTER ==================== -->
 
-<div id="profile-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+<div id="profile-modal" class="hidden fixed inset-0 z-50 ns-overlay flex items-center justify-center p-4 overflow-y-auto">
 
-  <div class="apna-surface bg-darksurface border border-darkborder rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl my-8 fade-in">
+  <div class="ns-modal apna-surface max-w-2xl w-full overflow-hidden shadow-2xl my-8 fade-in">
 
-    <div class="relative bg-gradient-to-r from-slate-900 to-emerald-950 p-6 text-white border-b border-darkborder">
+    <div class="ns-modal-head ns-modal-head-profile">
 
-      <button onclick="closeModal('profile-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
-
-        ✕
-
-      </button>
+      <button type="button" onclick="closeModal('profile-modal')" class="ns-modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
 
       <div id="profile-modal-header"></div>
 
@@ -2806,26 +2678,22 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
 <!-- ==================== MODAL 2A: SEPARATE JOB SEEKER APPLICATION FORM ==================== -->
 
-<div id="jobseeker-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+<div id="jobseeker-modal" class="hidden fixed inset-0 z-50 ns-overlay flex items-center justify-center p-4 overflow-y-auto">
 
-  <div class="apna-surface bg-darksurface border border-darkborder rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl my-8 fade-in">
+  <div class="ns-modal apna-surface max-w-2xl w-full overflow-hidden shadow-2xl my-8 fade-in">
 
-    <div class="bg-amber-500 p-5 text-slate-950 flex items-center justify-between gap-3">
+    <div class="ns-modal-head">
 
       <div>
 
-        <span class="bg-slate-950 text-amber-400 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Separate Job Seeker Portal</span>
+        <p class="ns-modal-eyebrow">Jobs</p>
 
-        <h3 class="text-lg sm:text-xl font-extrabold mt-1">Are you searching for a job?</h3>
-        <p class="text-xs font-semibold mt-0.5">Fill up the form now so that employers can find you.</p>
+        <h3 class="ns-modal-title">Looking for work</h3>
+        <p class="ns-modal-sub">Add your details so employers in Tinsukia can find you</p>
 
       </div>
 
-      <button onclick="closeModal('jobseeker-modal')" class="w-9 h-9 rounded-full bg-black/15 hover:bg-black/25 flex items-center justify-center font-bold shrink-0">
-
-        ✕
-
-      </button>
+      <button type="button" onclick="closeModal('jobseeker-modal')" class="ns-modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
 
     </div>
 
@@ -2837,7 +2705,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <div>
 
-          <label class="block text-xs font-bold text-slate-300 mb-1">1. Full Name *</label>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Full name *</label>
 
           <input type="text" id="js-name" required placeholder="e.g. Rina Devi / Bikram Chetry" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500" />
 
@@ -2845,7 +2713,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <div>
 
-          <label class="block text-xs font-bold text-slate-300 mb-1">5. Contact Details (Phone / WhatsApp) *</label>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Contact details (Phone / WhatsApp) *</label>
 
           <input type="tel" id="js-phone" required placeholder="e.g. 9854012345" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500" />
 
@@ -2857,7 +2725,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
       <div>
 
-        <label class="block text-xs font-bold text-slate-300 mb-1">2. Full Address *</label>
+        <label class="block text-xs font-bold text-slate-300 mb-1">Full address *</label>
 
         <input type="text" id="js-address" required placeholder="e.g. House No. 14, Hijuguri, Tinsukia" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500" />
 
@@ -2869,7 +2737,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <div>
 
-          <label class="block text-xs font-bold text-slate-300 mb-1">3. Qualification *</label>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Qualification *</label>
 
           <select id="js-qualification" required class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
 
@@ -2895,7 +2763,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <div>
 
-          <label class="block text-xs font-bold text-slate-300 mb-1">4. Driving Licence *</label>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Driving licence *</label>
 
           <div class="grid grid-cols-2 gap-2">
 
@@ -2931,7 +2799,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <div>
 
-          <label class="block text-xs font-bold text-slate-300 mb-1">8. Experience (Years) *</label>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Experience (Years) *</label>
 
           <input type="number" id="js-experience-years" min="0" max="50" required value="0" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500" />
 
@@ -2943,7 +2811,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
       <div>
 
-        <label class="block text-xs font-bold text-slate-300 mb-1">6. Languages Known *</label>
+        <label class="block text-xs font-bold text-slate-300 mb-1">Languages known *</label>
 
         <input type="text" id="js-languages" required placeholder="e.g. Assamese, Hindi, Bengali, English" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500" />
 
@@ -2953,7 +2821,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
       <div>
 
-        <label class="block text-xs font-bold text-slate-300 mb-1">7. Past Job Info *</label>
+        <label class="block text-xs font-bold text-slate-300 mb-1">Past job info *</label>
 
         <textarea id="js-past-job" rows="2" required placeholder="Previous job role & workplace details (or write Fresher)..." class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500"></textarea>
 
@@ -2963,7 +2831,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
       <div class="apna-subbox bg-darkcard border border-darkborder rounded-xl p-4">
 
-        <label class="block text-xs font-bold text-slate-300 mb-2">9. Are you doing job now or idle? *</label>
+        <label class="block text-xs font-bold text-slate-300 mb-2">Are you doing job now or idle? *</label>
 
         <label class="flex items-center gap-3 cursor-pointer select-none">
 
@@ -2985,7 +2853,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
       <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-3 rounded-xl transition text-sm">
 
-        Submit Candidate Application for Verification
+        Submit for verification
 
       </button>
 
@@ -2999,25 +2867,21 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
 <!-- ==================== MODAL 2B: SERVICE PROVIDER REGISTRATION FORM ==================== -->
 
-<div id="service-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+<div id="service-modal" class="hidden fixed inset-0 z-50 ns-overlay flex items-center justify-center p-4 overflow-y-auto">
 
-  <div class="apna-surface bg-darksurface border border-darkborder rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl my-8 fade-in">
+  <div class="ns-modal apna-surface max-w-xl w-full overflow-hidden shadow-2xl my-8 fade-in">
 
-    <div class="bg-emerald-600 p-5 text-white flex items-center justify-between gap-3">
+    <div class="ns-modal-head">
 
       <div>
 
-        <span class="bg-white/20 text-white text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">All Service & City Categories</span>
+        <p class="ns-modal-eyebrow">Directory listing</p>
 
-        <h3 class="text-lg sm:text-xl font-extrabold mt-1">Register Your Service, School, Temple or Business</h3>
+        <h3 class="ns-modal-title">List your service</h3>
 
       </div>
 
-      <button onclick="closeModal('service-modal')" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold shrink-0">
-
-        ✕
-
-      </button>
+      <button type="button" onclick="closeModal('service-modal')" class="ns-modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
 
     </div>
 
@@ -3029,7 +2893,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <div>
 
-          <label id="reg-name-label" class="block text-xs font-bold text-slate-300 mb-1">Full Name / Business Name *</label>
+          <label id="reg-name-label" class="block text-xs font-bold text-slate-300 mb-1">Full name / business name *</label>
 
           <input type="text" id="reg-name" required placeholder="e.g. Dr. Pranab Gogoi / Star Electronics" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500" />
 
@@ -3037,7 +2901,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <div>
 
-          <label class="block text-xs font-bold text-slate-300 mb-1">Select Category *</label>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Select category *</label>
 
           <select id="reg-category" onchange="handleCategorySpecificFields(this.value)" required class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-slate-200 focus:outline-none focus:border-emerald-500"></select>
 
@@ -3053,7 +2917,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <label class="block text-xs font-extrabold text-rose-300 mb-1">
 
-          <i class="fa-solid fa-stethoscope ns-i" aria-hidden="true"></i> Doctor Sub-Category / Specialization *
+          <i class="fa-solid fa-stethoscope ns-i" aria-hidden="true"></i> Doctor Sub-Category / specialization *
 
         </label>
 
@@ -3097,7 +2961,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
           <div>
 
-            <label class="block text-xs font-bold text-slate-300 mb-1">Classes Covered *</label>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Classes covered *</label>
 
             <select id="reg-school-classes" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-sky-500/40 rounded-xl text-sm text-white focus:outline-none focus:border-sky-400">
 
@@ -3121,7 +2985,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
           <div>
 
-            <label class="block text-xs font-bold text-slate-300 mb-1">Is Playhouse Available? *</label>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Is playhouse available? *</label>
 
             <select id="reg-school-playhouse" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-sky-500/40 rounded-xl text-sm text-white focus:outline-none focus:border-sky-400">
 
@@ -3135,7 +2999,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
           </div>
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-300 mb-1">Established On Date *</label>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Established on date *</label>
             <input type="date" id="reg-school-established-date" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-sky-500/40 rounded-xl text-sm text-white focus:outline-none focus:border-sky-400" />
           </div>
         </div>
@@ -3148,11 +3012,11 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
         <p class="text-xs font-extrabold text-amber-300"><i class="fa-solid fa-gopuram ns-i" aria-hidden="true"></i> Temple Timings</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1">Opening Time *</label>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Opening time *</label>
             <input type="time" id="reg-temple-open-time" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-amber-500/40 rounded-xl text-sm text-white" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1">Closing Time *</label>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Closing time *</label>
             <input type="time" id="reg-temple-close-time" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-amber-500/40 rounded-xl text-sm text-white" />
           </div>
           <div class="sm:col-span-2">
@@ -3165,11 +3029,11 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
           </div>
           <div id="reg-temple-break-times" class="hidden sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Daytime Closing Time *</label>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Daytime closing time *</label>
               <input type="time" id="reg-temple-break-start" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-amber-500/40 rounded-xl text-sm text-white" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Daytime Reopening Time *</label>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Daytime reopening time *</label>
               <input type="time" id="reg-temple-break-end" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-amber-500/40 rounded-xl text-sm text-white" />
             </div>
           </div>
@@ -3188,7 +3052,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
         <label><input type="checkbox" class="camera-service-option" value="Still Photos and Video Both"> Still photos and video both</label>
       </div>
       <div id="reg-driver-fields-wrapper" class="hidden bg-amber-950/40 border border-amber-500/40 rounded-xl p-3.5">
-        <label class="block text-xs font-bold text-amber-300 mb-1">Expected Amount Per Day (₹) *</label>
+        <label class="block text-xs font-bold text-amber-300 mb-1">Expected amount per day (₹) *</label>
         <input type="number" id="reg-driver-day-amount" min="0" step="1" placeholder="Enter expected daily amount" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-amber-500/40 rounded-xl text-sm text-white">
       </div>
       <div id="reg-astrologer-fields-wrapper" class="hidden bg-indigo-950/40 border border-indigo-500/40 rounded-xl p-3.5">
@@ -3205,12 +3069,12 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
       </div>
 
       <div id="reg-provider-fields-wrapper" class="hidden bg-sky-950/40 border border-sky-500/40 rounded-xl p-3.5">
-        <label id="reg-provider-label" class="block text-xs font-bold text-sky-300 mb-1">Select Company *</label>
+        <label id="reg-provider-label" class="block text-xs font-bold text-sky-300 mb-1">Select company *</label>
         <select id="reg-provider" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-sky-500/40 rounded-xl text-sm text-white"></select>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label id="reg-locality-label" class="block text-xs font-bold text-slate-300 mb-1">Address / Locality in Tinsukia *</label>
+          <label id="reg-locality-label" class="block text-xs font-bold text-slate-300 mb-1">Address / locality in Tinsukia *</label>
 
           <input type="text" id="reg-locality" required placeholder="e.g. Makum Road, Thana Chariali" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500" />
 
@@ -3218,7 +3082,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <div>
 
-          <label id="reg-phone-label" class="block text-xs font-bold text-slate-300 mb-1">Contact Number / WhatsApp *</label>
+          <label id="reg-phone-label" class="block text-xs font-bold text-slate-300 mb-1">Contact number / WhatsApp *</label>
           <input type="tel" id="reg-phone" required placeholder="e.g. 9854012345" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500" />
 
         </div>
@@ -3229,12 +3093,12 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
 
       <div id="reg-map-wrapper">
-        <label class="block text-xs font-bold text-slate-300 mb-1"><i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i> Google Maps Link (Optional)</label>
+        <label class="block text-xs font-bold text-slate-300 mb-1"><i class="fa-solid fa-location-dot ns-i" aria-hidden="true"></i> Google Maps link (Optional)</label>
         <input type="url" id="reg-map-link" placeholder="Paste your Google Maps share link" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500" />
         <p class="text-[11px] text-slate-400 mt-1">Open Google Maps → find your shop/office → Share → Copy link → paste here. Customers get a one-tap “Open in Maps” button.</p>
       </div>
       <div id="reg-bio-wrapper">
-        <label id="reg-bio-label" class="block text-xs font-bold text-slate-300 mb-1">Services Offered & Full Description *</label>
+        <label id="reg-bio-label" class="block text-xs font-bold text-slate-300 mb-1">Services offered & full description *</label>
         <textarea id="reg-bio" rows="2" required placeholder="Describe your clinic, shop, school, vehicles, or skills..." class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500"></textarea>
       </div>
 
@@ -3246,7 +3110,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <div class="flex flex-wrap items-center justify-between gap-2">
 
-          <label class="text-xs font-extrabold text-white"><i class="fa-solid fa-camera ns-i" aria-hidden="true"></i> Add Photos (2 Compulsory, Up to 5 Max) *</label>
+          <label class="text-xs font-extrabold text-white"><i class="fa-solid fa-camera ns-i" aria-hidden="true"></i> Add photos (2 compulsory, up to 5 max) *</label>
 
           <span id="reg-photos-counter" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
 
@@ -3266,7 +3130,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
       <div class="bg-cyan-950/40 border border-cyan-500/30 rounded-xl p-3.5">
 
-        <label class="block text-xs font-extrabold text-cyan-300 mb-1"><i class="fa-solid fa-handshake ns-i" aria-hidden="true"></i> Unique Contributor Name (Optional — Earn +10 Points)</label>
+        <label class="block text-xs font-extrabold text-cyan-300 mb-1"><i class="fa-solid fa-handshake ns-i" aria-hidden="true"></i> Unique contributor name (Optional — earn +10 points)</label>
 
         <input type="text" id="reg-contributor-handle" placeholder="e.g. @rahul_tsk01 (Leave blank if self-registering)" class="apna-input w-full px-3.5 py-2 bg-darkcard border border-cyan-500/30 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-400" />
 
@@ -3290,25 +3154,21 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
 <!-- ==================== MODAL 3: ADVERTISE WITH US (WITH LIVE PRICE LIST) ==================== -->
 
-<div id="advertise-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+<div id="advertise-modal" class="hidden fixed inset-0 z-50 ns-overlay flex items-center justify-center p-4 overflow-y-auto">
 
-  <div class="apna-surface bg-darksurface border border-darkborder rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl my-8 fade-in">
+  <div class="ns-modal apna-surface max-w-lg w-full overflow-hidden shadow-2xl my-8 fade-in">
 
-    <div class="bg-slate-900 p-5 text-white flex items-center justify-between gap-3 border-b border-darkborder">
+    <div class="ns-modal-head">
 
       <div>
 
-        <span class="bg-amber-500 text-slate-950 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Promote Your Business</span>
+        <p class="ns-modal-eyebrow">Advertising</p>
 
-        <h3 class="text-lg font-extrabold mt-1">Advertise With Us on NagarSaathi</h3>
+        <h3 class="ns-modal-title">Advertise on NagarSaathi</h3>
 
       </div>
 
-      <button onclick="closeModal('advertise-modal')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center shrink-0">
-
-        ✕
-
-      </button>
+      <button type="button" onclick="closeModal('advertise-modal')" class="ns-modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
 
     </div>
 
@@ -3370,7 +3230,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <div>
 
-          <label class="block text-xs font-bold text-slate-300 mb-1">Business / Brand Name *</label>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Business / brand name *</label>
 
           <input type="text" id="inq-business" required placeholder="e.g. Tinsukia Grand Hotel" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500" />
 
@@ -3380,7 +3240,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
           <div>
 
-            <label class="block text-xs font-bold text-slate-300 mb-1">Contact Person *</label>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Contact person *</label>
 
             <input type="text" id="inq-name" required placeholder="Your Name" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500" />
 
@@ -3388,7 +3248,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
           <div>
 
-            <label class="block text-xs font-bold text-slate-300 mb-1">Phone Number *</label>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Phone number *</label>
 
             <input type="tel" id="inq-phone" required placeholder="98540-XXXXX" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500" />
 
@@ -3398,7 +3258,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <div>
 
-          <label class="block text-xs font-bold text-slate-300 mb-1">Select Plan & Placement *</label>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Select plan & placement *</label>
 
           <select id="inq-slot" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
 
@@ -3414,7 +3274,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <div>
 
-          <label class="block text-xs font-bold text-slate-300 mb-1">Campaign Details / Message</label>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Campaign details / message</label>
 
           <textarea id="inq-msg" rows="2" placeholder="Tell us about your offer or duration..." class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500"></textarea>
 
@@ -3422,7 +3282,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-3 rounded-xl transition text-sm">
 
-          Request Ad Slot Callback
+          Request a callback
 
         </button>
 
@@ -3438,25 +3298,21 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
 <!-- ==================== MODAL 5: EMAIL LOGIN MODAL (FOR RATINGS/REVIEWS & COMMUNITY FORUM) ==================== -->
 
-<div id="email-login-modal" class="hidden fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+<div id="email-login-modal" class="hidden fixed inset-0 z-[60] ns-overlay flex items-center justify-center p-4 overflow-y-auto">
 
-  <div class="apna-surface bg-darksurface border border-darkborder rounded-2xl max-w-md w-full overflow-hidden shadow-2xl my-8 fade-in">
+  <div class="ns-modal apna-surface max-w-md w-full overflow-hidden shadow-2xl my-8 fade-in">
 
-    <div class="bg-emerald-700 p-5 text-white flex items-center justify-between gap-3">
+    <div class="ns-modal-head">
 
       <div>
 
-        <span class="bg-white/20 text-white text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Citizen Verification</span>
+        <p class="ns-modal-eyebrow">Account</p>
 
-        <h3 class="text-lg font-extrabold mt-1">Login with Email ID</h3>
+        <h3 class="ns-modal-title">Sign in with email</h3>
 
       </div>
 
-      <button onclick="closeModal('email-login-modal')" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold shrink-0">
-
-        ✕
-
-      </button>
+      <button type="button" onclick="closeModal('email-login-modal')" class="ns-modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
 
     </div>
 
@@ -3490,7 +3346,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <div>
 
-          <label class="block text-xs font-bold text-slate-300 mb-1">Your Display Name *</label>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Your display name *</label>
 
           <input type="text" id="login-user-name" required placeholder="e.g. Amitabh Borah" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500" />
 
@@ -3506,7 +3362,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 rounded-xl text-sm transition">
 
-          Continue with Email ID
+          Continue
 
         </button>
 
@@ -3522,25 +3378,21 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
 <!-- ==================== MODAL 6: BLOOD DONATION, NEED BLOOD & HELP NEEDY FORM ==================== -->
 
-<div id="welfare-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+<div id="welfare-modal" class="hidden fixed inset-0 z-50 ns-overlay flex items-center justify-center p-4 overflow-y-auto">
 
-  <div class="apna-surface bg-darksurface border border-darkborder rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl my-8 fade-in">
+  <div class="ns-modal apna-surface max-w-lg w-full overflow-hidden shadow-2xl my-8 fade-in">
 
-    <div id="welfare-modal-header" class="bg-rose-600 p-5 text-white flex items-center justify-between gap-3">
+    <div id="welfare-modal-header" class="ns-modal-head">
 
       <div>
 
-        <span id="welfare-modal-badge" class="bg-white/20 text-white text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Citizen Welfare</span>
+        <p id="welfare-modal-badge" class="ns-modal-eyebrow">Citizen welfare</p>
 
-        <h3 id="welfare-modal-title" class="text-lg font-extrabold mt-1">Donate Blood Form</h3>
+        <h3 id="welfare-modal-title" class="ns-modal-title">Donate Blood Form</h3>
 
       </div>
 
-      <button onclick="closeModal('welfare-modal')" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold shrink-0">
-
-        ✕
-
-      </button>
+      <button type="button" onclick="closeModal('welfare-modal')" class="ns-modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
 
     </div>
 
@@ -3556,7 +3408,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <div>
 
-          <label class="block text-xs font-bold text-slate-300 mb-1">Full Name *</label>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Full name *</label>
 
           <input type="text" id="wf-name" required placeholder="Your Full Name" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500" />
 
@@ -3564,7 +3416,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <div>
 
-          <label class="block text-xs font-bold text-slate-300 mb-1">Phone / WhatsApp Number *</label>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Phone / WhatsApp number *</label>
 
           <input type="tel" id="wf-phone" required placeholder="e.g. 9854012345" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500" />
 
@@ -3578,7 +3430,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <div>
 
-          <label class="block text-xs font-bold text-slate-300 mb-1">Blood Group *</label>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Blood group *</label>
 
           <select id="wf-blood-group" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-rose-500">
 
@@ -3604,7 +3456,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
         <div>
 
-          <label id="wf-extra-label" class="block text-xs font-bold text-slate-300 mb-1">Age / Hospital Name *</label>
+          <label id="wf-extra-label" class="block text-xs font-bold text-slate-300 mb-1">Age / hospital name *</label>
 
           <input type="text" id="wf-extra" placeholder="e.g. 28 Years / Civil Hospital" class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-rose-500" />
 
@@ -3649,7 +3501,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
       <div>
 
-        <label class="block text-xs font-bold text-slate-300 mb-1">Additional Details / Message</label>
+        <label class="block text-xs font-bold text-slate-300 mb-1">Additional details / message</label>
 
         <textarea id="wf-notes" rows="2" placeholder="Any urgency, units needed, or how you would like to help..." class="apna-input w-full px-3.5 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500"></textarea>
 
@@ -3677,19 +3529,15 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
 <!-- ==================== MODAL 4: TERMS & POLICIES ==================== -->
 
-<div id="legal-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+<div id="legal-modal" class="hidden fixed inset-0 z-50 ns-overlay flex items-center justify-center p-4 overflow-y-auto">
 
-  <div class="apna-surface bg-darksurface border border-darkborder rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl my-8 fade-in">
+  <div class="ns-modal apna-surface max-w-2xl w-full overflow-hidden shadow-2xl my-8 fade-in">
 
-    <div class="bg-slate-900 p-5 text-white flex items-center justify-between gap-3 border-b border-darkborder">
+    <div class="ns-modal-head">
 
-      <h3 id="legal-modal-title" class="text-lg font-extrabold">Terms & Policies</h3>
+      <h3 id="legal-modal-title" class="ns-modal-title">Terms and policies</h3>
 
-      <button onclick="closeModal('legal-modal')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center shrink-0">
-
-        ✕
-
-      </button>
+      <button type="button" onclick="closeModal('legal-modal')" class="ns-modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
 
     </div>
 
@@ -3697,7 +3545,7 @@ html .news-pill:not(.apna-card), html .cg-tab:not(.apna-card) { background: var(
 
     <div class="p-4 bg-darkcard border-t border-darkborder text-right">
 
-      <button onclick="closeModal('legal-modal')" class="bg-emerald-600 text-white text-xs font-bold px-5 py-2 rounded-xl">I Understand</button>
+      <button onclick="closeModal('legal-modal')" class="bg-emerald-600 text-white text-xs font-bold px-5 py-2 rounded-xl">Done</button>
 
     </div>
 
@@ -7695,56 +7543,56 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
     consent.checked = false;
     if (type === 'donate_blood') {
 
-      header.className = 'bg-rose-600 p-5 text-white flex items-center justify-between gap-3';
+      header.className = 'ns-modal-head';
 
-      badge.textContent = 'Blood Donor Registry';
+      badge.textContent = 'Blood donors';
 
-      title.textContent = 'Donate Blood — Registration Form';
+      title.textContent = 'Register as a blood donor';
 
       bloodFields.classList.remove('hidden');
 
       needyWrapper.classList.add('hidden');
 
-      extraLabel.textContent = 'Donor Age & Last Donation Date *';
+      extraLabel.textContent = 'Age and last donation date *';
 
-      submitBtn.className = 'w-full bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-3 rounded-xl text-sm transition';
+      submitBtn.className = 'ns-btn ns-btn-danger w-full';
 
-      submitBtn.textContent = 'Register as Blood Donor';
+      submitBtn.textContent = 'Register as a donor';
       consentWrap.classList.remove('hidden'); consent.required = true; consentText.textContent = 'I agree that my name, blood group, locality and phone number are shown publicly on the NagarSaathi homepage so patients can contact me.';
 
     } else if (type === 'need_blood') {
 
-      header.className = 'bg-amber-500 p-5 text-slate-950 flex items-center justify-between gap-3';
+      header.className = 'ns-modal-head';
 
-      badge.textContent = 'Urgent Blood Request';
+      badge.textContent = 'Urgent request';
 
-      title.textContent = 'Need Blood — Emergency Request Form';
+      title.textContent = 'Request blood';
 
       bloodFields.classList.remove('hidden');
 
       needyWrapper.classList.add('hidden');
 
-      extraLabel.textContent = 'Hospital Name & Units Required *';
+      extraLabel.textContent = 'Hospital and units needed *';
 
-      submitBtn.className = 'w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-3 rounded-xl text-sm transition';
+      submitBtn.className = 'ns-btn ns-btn-danger w-full';
 
-      submitBtn.textContent = 'Submit Urgent Blood Request';
+      submitBtn.textContent = 'Send blood request';
       consentWrap.classList.add('hidden'); consent.required = false;
 
     } else {
 
-      header.className = 'bg-emerald-600 p-5 text-white flex items-center justify-between gap-3';
+      header.className = 'ns-modal-head';
 
-      badge.textContent = 'Social Workers Can Find You';
-      title.textContent = 'I Need Help — Fill the Form';
+      badge.textContent = 'Help request';
+      title.textContent = 'Ask for help';
 
       bloodFields.classList.add('hidden');
 
       needyWrapper.classList.remove('hidden');
 
-      submitBtn.className = 'w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 rounded-xl text-sm transition';
+      submitBtn.className = 'ns-btn ns-btn-primary w-full';
 
-      submitBtn.textContent = 'Submit Help Request';
+      submitBtn.textContent = 'Send help request';
       consentWrap.classList.remove('hidden'); consent.required = true; consentText.textContent = 'I agree to share these details with verified social workers on NagarSaathi so they can contact me.';
 
     }
@@ -8404,13 +8252,13 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 
       const btn = document.getElementById(`adm-tab-${t}`);
 
-      btn.className = 'adm-subtab apna-card shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-darkcard border border-darkborder text-slate-300';
+      btn.classList.remove('is-active');
 
     });
 
     document.getElementById(`admin-panel-${subTab}`).classList.remove('hidden');
 
-    document.getElementById(`adm-tab-${subTab}`).className = 'adm-subtab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white';
+    document.getElementById(`adm-tab-${subTab}`).classList.add('is-active');
     if (subTab === 'analytics') renderAnalytics();
     if (subTab === 'categories') renderAdminCategories();
     if (subTab === 'backup') renderBackupInfo();
