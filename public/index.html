@@ -7106,15 +7106,20 @@ const DEFAULT_LISTINGS = [];
       const reader = new FileReader();
 
       reader.onload = function(e) {
-
-        if (selectedServicePhotos.length < 5) {
-
-          selectedServicePhotos.push(e.target.result);
-
-          renderServicePhotosPreview();
-
-        }
-
+        // Shrink phone photos (often 3-8 MB) so a listing with five photos stays well under the upload limit.
+        const img = new Image();
+        img.onload = function() {
+          const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          if (selectedServicePhotos.length < 5) {
+            selectedServicePhotos.push(canvas.toDataURL('image/jpeg', 0.8));
+            renderServicePhotosPreview();
+          }
+        };
+        img.onerror = function() { showToast('This photo could not be read. Try a JPEG or PNG.', 'error'); };
+        img.src = e.target.result;
       };
 
       reader.readAsDataURL(file);
@@ -9350,6 +9355,7 @@ if (catKey(selectedCategory) === 'Doctors' && !selectedSubCategory) {
 </script>
 
 <script src="/news-channels.js"></script>
+<script src="/server-sync.js"></script>
 </body>
 
 </html>

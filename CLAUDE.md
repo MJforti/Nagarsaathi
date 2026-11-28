@@ -22,7 +22,9 @@ City directory for Tinsukia, Assam. A static single-page site in `public/` (all 
 
 ## Backend
 
-- The news-channel API lives in `lib/app.js` (Express). On Vercel it runs as the function `api/index.js`; `vercel.json` rewrites `/api/*` to it. Locally `npm start` runs `server.js`, which serves `public/` plus the same API.
-- Storage (`lib/store.js`) is a private Vercel Blob store (`nagarsaathi-news`, Mumbai) holding one JSON file, used whenever `BLOB_READ_WRITE_TOKEN` is set. Otherwise it falls back to `data.json`. Writes use ETag checks and retry on conflict.
-- Production needs the `ADMIN_PASSWORD` and `TOKEN_SECRET` environment variables (set as sensitive on the Vercel project). Without them, admin and login routes return 503. Locally the admin password defaults to `admin123`.
-- Everything else on the site (listings, job seekers, donors) is still stored in each visitor's browser.
+- The API lives in `lib/app.js` (Express: news channels) and `lib/content.js` (service listings, reviews, blood/help forms, photos). On Vercel it runs as the function `api/index.js`; `vercel.json` rewrites `/api/*` to it. Locally `npm start` runs `server.js`, which serves `public/` plus the same API.
+- Storage (`lib/store.js`) is a private Vercel Blob store (`nagarsaathi-news`, Mumbai): one JSON file for all records plus one file per listing photo, served through `/api/photos/:name`. Used whenever `BLOB_READ_WRITE_TOKEN` is set; otherwise `data.json` and `uploads/`. Writes use ETag checks and retry on conflict.
+- `public/server-sync.js` connects the page to the API: it loads listings and forms from the server, sends submissions and admin actions there, and switches admin sign-in to the server password. If `/api` is unreachable it does nothing and the site falls back to browser storage.
+- The public API only returns approved listings (without reviewer emails), donors who consented, and approved help requests. Pending items and blood requests are admin-only. The server escapes `<>"'` in all submitted text because the page inserts it into HTML unescaped.
+- Production needs the `ADMIN_PASSWORD` and `TOKEN_SECRET` environment variables (set as sensitive on the Vercel project). `ADMIN_PASSWORD` is also the admin panel password. Without them, admin and login routes return 503. Locally the admin password defaults to `admin123`.
+- Still stored per browser: job seekers, service centres, emergency numbers, ads, contributors and their points, site reviews, suggestions, analytics.

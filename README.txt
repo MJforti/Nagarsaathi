@@ -32,6 +32,8 @@ STYLES
 
 VERCEL
  vercel.json deploys public/ as a static site plus one function, api/index.js, which runs
- the News Channel API from lib/app.js. Channels and news are stored in a private Vercel Blob
- store. The project needs ADMIN_PASSWORD and TOKEN_SECRET environment variables; change the
- admin password in Vercel: Project > Settings > Environment Variables, then redeploy.
+ the API from lib/. News channels, news, service listings (with photos), reviews and the
+ blood/help forms are stored in a private Vercel Blob store, so every visitor sees the same
+ data. The project needs ADMIN_PASSWORD and TOKEN_SECRET environment variables;
+ ADMIN_PASSWORD is the admin panel password. Change it in Vercel: Project > Settings >
+ Environment Variables, then redeploy.

@@ -33,7 +33,7 @@
 
   // ---------- 2. News channel login + upload modal ----------
   const css = el('style', { textContent: `
-    .nc-fab{position:fixed;left:16px;bottom:16px;z-index:60;background:var(--surface);color:var(--text);border:1px solid var(--line-strong);border-radius:10px;height:36px;padding:0 12px;font:500 13px Figtree,sans-serif;box-shadow:var(--shadow-lg);cursor:pointer}.nc-fab:hover{background:var(--raised)}.nc-fab[hidden]{display:none}
+    .nc-fab{position:fixed;left:16px;bottom:16px;z-index:60;background:var(--surface);color:var(--text);border:1px solid var(--line-strong);border-radius:10px;height:36px;padding:0 12px;font:500 13px Figtree,sans-serif;box-shadow:var(--shadow-lg);cursor:pointer}.nc-fab:hover{background:var(--raised)}.nc-fab[hidden],.ns-chip-btn[hidden]{display:none}
     .nc-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;display:none;align-items:center;justify-content:center;padding:12px}
     .nc-box{background:var(--surface);color:var(--text);width:100%;max-width:460px;max-height:92vh;overflow:auto;border-radius:16px;padding:18px;font:14px Figtree,sans-serif}
     .nc-box h3{margin:0 0 4px;font-size:18px;font-weight:500} .nc-box p.sub{margin:0 0 12px;color:var(--text-2);font-size:13px}
@@ -52,8 +52,11 @@
   overlay.append(box);
   overlay.addEventListener('click', e => { if (e.target === overlay) overlay.style.display = 'none'; });
   document.body.append(overlay);
-  const fab = el('button', { className: 'nc-fab', textContent: 'News channel login', onclick: openChannel, hidden: true });
-  document.body.append(fab);
+  // Sits in the footer account row next to "Email login" and "Admin"; floats only if that row is missing.
+  const footerRow = document.querySelector('.ns-footer-account');
+  const fab = el('button', { className: footerRow ? 'ns-chip-btn' : 'nc-fab', type: 'button', onclick: openChannel, hidden: true });
+  fab.innerHTML = '<i class="fa-solid fa-newspaper ns-i" aria-hidden="true"></i> News channel login';
+  footerRow ? footerRow.prepend(fab) : document.body.append(fab);
 
   const session = () => JSON.parse(sessionStorage.getItem('nc_session') || 'null');
   const auth = () => ({ Authorization: 'Bearer ' + session().token });
@@ -121,9 +124,9 @@
   function buildAdminCard() {
     const host = $('#admin-panel-news');
     if (!serverOk || !host || $('#nc-admin-card')) return;
-    const pw = el('input', { type: 'password', placeholder: 'Server admin password', id: 'nc-admin-pw' });
+    const pw = el('input', { type: 'password', placeholder: 'Admin password (not needed if you are signed in)', id: 'nc-admin-pw' });
     const listBox = el('div');
-    const H = () => ({ 'x-admin-password': $('#nc-admin-pw').value });
+    const H = () => { let saved = ''; try { saved = sessionStorage.getItem('ns_admin_pw') || ''; } catch {} return { 'x-admin-password': $('#nc-admin-pw').value || saved }; };
     async function refresh() {
       try {
         const chs = await api('/api/admin/channels', {}, H());
