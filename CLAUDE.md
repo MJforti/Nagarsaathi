@@ -19,6 +19,7 @@ City directory for Tinsukia, Assam. A static single-page site in `public/` (all 
 - Type is Figtree for the interface and IBM Plex Mono for phone numbers and figures. Use weights 400 to 600 and sentence case.
 - Icons are Font Awesome. Don't add emoji to the interface.
 - Inner pages use the `ns-page-head` header pattern. The home hero has an inline SVG tea-garden scene coloured by `--scene-*` variables.
+- `public/hero-crowd.js` draws townspeople walking across that scene on a canvas, with need and "Found" bubbles drawn from real categories and localities (no invented businesses or counts). It holds a still frame for reduced motion and pauses when the hero is off-screen or the tab is hidden.
 
 ## Backend
 
